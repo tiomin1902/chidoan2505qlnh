@@ -11,7 +11,7 @@
  window.QLNH_ACL_PAGE=page=>!pagePerm[page]||window.QLNH_ACL_HAS(pagePerm[page]);
  function applyAcl(){for(const n of document.querySelectorAll('[data-page]')){const deny=!window.QLNH_ACL_PAGE(n.dataset.page);n.classList.toggle('qlnh-acl-hidden',deny);}for(const [id,perm] of [['homeEvents','activities'],['homeNotices','news'],['v17Upcoming','exams']]){const n=$(id);if(n)n.classList.toggle('qlnh-acl-hidden',!window.QLNH_ACL_HAS(perm));}}
  const accessSig=x=>JSON.stringify(Array.isArray(x?.allowed)?[...x.allowed].sort():null);
- async function checkAcl(){if(!token||!me||me.mustChange||document.hidden||aclPollBusy)return;aclPollBusy=true;try{const next=(await request('/api/me')).student;if(next&&accessSig(next)!==accessSig(me)){location.reload();}}catch(e){if(e.status===401){token='';me=null;storageDrop();location.reload();}}finally{aclPollBusy=false;}}
+ async function checkAcl(){if(!token||!me||me.mustChange||document.hidden||aclPollBusy)return;aclPollBusy=true;try{const next=(await request('/api/me')).student;if(next&&accessSig(next)!==accessSig(me)){location.reload();}}catch(e){if(e.status===401){window.QLNH_B56_CLEAR?.();token='';me=null;storageDrop();location.reload();}}finally{aclPollBusy=false;}}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkAcl();});setInterval(checkAcl,45000);
  window.addEventListener('qlnh-acl-denied',checkAcl);
  window.QLNH_GUEST=false;
@@ -87,7 +87,7 @@
    pendingTarget=null;
    // Do not consume a direct content route before app scripts and authentication are ready.
    try{await window.QLNH_V192_HANDLE_URL?.(location.href);}catch(e){console.warn('Không mở được nội dung trực tiếp:',e);}
-   window.QLNH_ENG39_REFRESH?.();window.QLNH_ENG39_LINK?.();
+   window.QLNH_ENG39_REFRESH?.();window.QLNH_ENG39_LINK?.();window.QLNH_B56_REFRESH?.();
  }
  function requestStudentLogin(page){
    pendingTarget=typeof page==='string'&&['activities','attendance','pushPrefs','notificationCenter','ballot','doan','hoi','exams','documents','funds'].includes(page)?page:'home';
