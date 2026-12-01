@@ -1,0 +1,32 @@
+{
+  "id": "/chidoan2505qlnh/",
+  "name": "LỚP 2505QLNH",
+  "short_name": "2505QLNH",
+  "description": "Cổng thông tin Lớp, Chi đoàn và Chi hội 2505QLNH",
+  "lang": "vi",
+  "start_url": "/chidoan2505qlnh/",
+  "scope": "/chidoan2505qlnh/",
+  "display": "standalone",
+  "background_color": "#FFF8FA",
+  "theme_color": "#EEC3D3",
+  "icons": [
+    {
+      "src": "./icon-2011-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-2011-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-2011-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
