@@ -17,6 +17,7 @@
   withdrawn:'Tài liệu',exam:'Lịch thi',exam_batch:'Lịch thi',exam_group:'Kỳ thi',
   reminder:'Nhắc hẹn',report:'Phản ánh thi'};
  const svgPaths={
+  cake:'<path d="M4 13h16v8H4zM4 16q2 3 4 0t4 0 4 0 4 0M8 13V9m4 4V9m4 4V9M8 6v.5M12 6v.5M16 6v.5"/>',
   bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9M10 21h4"/>',
   camera:'<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3"/><path d="m8 6 1-2h6l1 2"/>',
   calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>',
@@ -73,16 +74,16 @@
    const unread=!read(n.id);const article=el('article','nuInboxItem'+(unread?' nuUnread':'')+(expanded===n.id?' is-open':'')+(menuFor===n.id?' has-open-menu':''));article.dataset.id=n.id;
    const button=el('button','nuInboxHeadButton');button.type='button';button.setAttribute('aria-expanded',String(expanded===n.id));button.setAttribute('aria-label',txt(n.title)+' – '+(expanded===n.id?'thu gọn':'mở để đọc'));
    const marker=el('span','nuInboxMarker');marker.setAttribute('aria-hidden','true');
-   const k=/attendance/i.test(n.target)?'camera':/activity|exam|reminder/i.test(n.target)?'calendar':/doc|news|notice/i.test(n.target)?'file':'bell';marker.append(icon(k));
+   const birthday=/^V59_BIRTHDAY_/.test(n.kind||'');const k=birthday?'cake':/attendance/i.test(n.target)?'camera':/activity|exam|reminder/i.test(n.target)?'calendar':/doc|news|notice/i.test(n.target)?'file':'bell';marker.append(icon(k));
    const head=el('span','nuInboxHead');head.append(el('strong','nuInboxTitle',n.title));
-   const meta=el('span','nuInboxMeta');meta.append(el('span','nuInboxCategory',types[n.target]||'Thông báo'));
+   const meta=el('span','nuInboxMeta');meta.append(el('span','nuInboxCategory',birthday?'Sinh nhật':types[n.target]||'Thông báo'));
    const when=dateTime(n.time);if(when)meta.append(el('span','nuInboxDate',when));head.append(meta);
    const caret=el('span','nuInboxCaret');caret.setAttribute('aria-hidden','true');caret.append(icon('chevron'));
    button.append(marker,head);if(unread)button.append(el('span','nuInboxUnreadDot'));button.append(caret);
    const body=el('div','nuInboxBody');body.hidden=expanded!==n.id;
    body.append(el('p','nuInboxMessage',n.body||'Không có nội dung bổ sung.'));
    const footer=el('div','nuInboxFooter');
-   if(n.url){
+   if(n.url&&!birthday){
     const link=el('button','nuInboxPrimary',resolveTarget(n.url));link.type='button';
     link.onclick=async()=>{
      if(!read(n.id)){setRead(n.id,true);updateCount();}

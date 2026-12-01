@@ -11,7 +11,7 @@
  window.QLNH_ACL_PAGE=page=>!pagePerm[page]||window.QLNH_ACL_HAS(pagePerm[page]);
  function applyAcl(){for(const n of document.querySelectorAll('[data-page]')){const deny=!window.QLNH_ACL_PAGE(n.dataset.page);n.classList.toggle('qlnh-acl-hidden',deny);}for(const [id,perm] of [['homeEvents','activities'],['homeNotices','news'],['v17Upcoming','exams']]){const n=$(id);if(n)n.classList.toggle('qlnh-acl-hidden',!window.QLNH_ACL_HAS(perm));}}
  const accessSig=x=>JSON.stringify(Array.isArray(x?.allowed)?[...x.allowed].sort():null);
- async function checkAcl(){if(!token||!me||me.mustChange||document.hidden||aclPollBusy)return;aclPollBusy=true;try{const next=(await request('/api/me')).student;if(next&&accessSig(next)!==accessSig(me)){location.reload();}}catch(e){if(e.status===401){window.QLNH_B56_CLEAR?.();token='';me=null;storageDrop();location.reload();}}finally{aclPollBusy=false;}}
+ async function checkAcl(){if(!token||!me||me.mustChange||document.hidden||aclPollBusy)return;aclPollBusy=true;try{const next=(await request('/api/me')).student;if(next&&accessSig(next)!==accessSig(me)){location.reload();}}catch(e){if(e.status===401){token='';me=null;storageDrop();location.reload();}}finally{aclPollBusy=false;}}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkAcl();});setInterval(checkAcl,45000);
  window.addEventListener('qlnh-acl-denied',checkAcl);
  window.QLNH_GUEST=false;
@@ -42,11 +42,11 @@
  async function loadApp(privateMode){
    const load=async src=>new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=src;script.onload=resolve;script.onerror=()=>reject(Error('Không tải được '+src));document.body.append(script);});
    if(!baseLoaded){
-     for(const src of ['./config.js','./app.js?v=41.0.0','./qlnh-v28-interface.js?v=28.1.0','./news.js?v=25.0.0','./qlnh-notices-v25.js?v=25.0.0','./qlnh-calendar-v26.js?v=28.0.0','./grand-civic-v14.js?v=16.3.1','./qlnh-document-viewer.js?v=23.0.0','./v17-student.js?v=19.7.0','./qlnh-deeplink.js?v=40.0-alpha','./fund-student.js?v=19.7.0','./eng39.js?v=39.0-alpha'])await load(src);
+     for(const src of ['./config.js','./app.js?v=41.0.0','./qlnh-v28-interface.js?v=28.1.0','./news.js?v=25.0.0','./qlnh-notices-v25.js?v=25.0.0','./qlnh-calendar-v26.js?v=28.0.0','./grand-civic-v14.js?v=16.3.1','./qlnh-document-viewer.js?v=23.0.0','./v17-student.js?v=19.7.0','./qlnh-deeplink.js?v=59.0.0','./fund-student.js?v=19.7.0','./eng39.js?v=39.0-alpha'])await load(src);
      baseLoaded=true;
    }
    if(privateMode&&!privateLoaded){
-     for(const src of ['./push-config.js','./push.js?v=21.3.0','./notification-center.js?v=28.1.0'])await load(src);
+     for(const src of ['./push-config.js','./push.js?v=21.3.0','./notification-center.js?v=59.0.0'])await load(src);
      privateLoaded=true;
    }
  }
@@ -87,7 +87,7 @@
    pendingTarget=null;
    // Do not consume a direct content route before app scripts and authentication are ready.
    try{await window.QLNH_V192_HANDLE_URL?.(location.href);}catch(e){console.warn('Không mở được nội dung trực tiếp:',e);}
-   window.QLNH_ENG39_REFRESH?.();window.QLNH_ENG39_LINK?.();window.QLNH_B56_REFRESH?.();
+   window.QLNH_ENG39_REFRESH?.();window.QLNH_ENG39_LINK?.();
  }
  function requestStudentLogin(page){
    pendingTarget=typeof page==='string'&&['activities','attendance','pushPrefs','notificationCenter','ballot','doan','hoi','exams','documents','funds'].includes(page)?page:'home';
