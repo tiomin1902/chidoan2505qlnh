@@ -37,8 +37,17 @@
    async write(action,payload={}){if(window.QLNH_GUEST){requestStudentLogin('activities');throw Error('Vui lòng đăng nhập để sử dụng chức năng này');}return request('/api/write',{method:'POST',data:{...payload,action}})},
    async uploadAttendancePhoto(payload={}){if(window.QLNH_GUEST||!token){requestStudentLogin('attendance');throw Error('Vui lòng đăng nhập để điểm danh');}return request('/api/attendance/photo',{method:'POST',data:payload})}
  };
- function showLogin(){if($('studentGuestBtn'))$('studentGuestBtn').hidden=false;document.getElementById('drawer')?.classList.remove('open');document.body.classList.remove('qlnh-drawer-open');if(document.getElementById('shade'))document.getElementById('shade').hidden=true;window.QLNH_GUEST=false;document.documentElement.classList.remove('qlnh-authenticated','qlnh-guest','qlnh-session-pending');gate.hidden=false;loginForm.hidden=false;changeForm.hidden=true;btn.hidden=true;}
- function showChange(){if($('studentGuestBtn'))$('studentGuestBtn').hidden=true;document.documentElement.classList.remove('qlnh-authenticated','qlnh-session-pending');gate.hidden=false;loginForm.hidden=true;changeForm.hidden=false;btn.hidden=false;say('Lần đầu đăng nhập: hãy tự đặt mật khẩu mới (tối thiểu 12 ký tự).');}
+  // V60: opt-in general usage. No page names, clicks, key values or device identifiers sent.
+ let v60Pref=null,v60Last=0,v60Busy=false,v60Owner='',v60Epoch=0;
+ const v60SafePages=new Set(['home','news','newsDetail','notices','documents','class','doan','hoi']);
+ function v60Eligible(){return token&&me&&!me.mustChange&&!window.QLNH_GUEST&&!document.hidden&&v60SafePages.has(document.body.getAttribute('data-current-page')||document.querySelector('.page.current')?.id||'');}
+ async function v60Sample(){if(!v60Eligible()||!v60Pref?.enabled||!v60Pref?.allowed||v60Busy||Date.now()-v60Last<900000)return;v60Last=Date.now();v60Busy=true;const owner=token,epoch=v60Epoch;try{await request('/api/v60/sample',{method:'POST',data:{},credential:owner});}catch(_){}finally{if(epoch===v60Epoch)v60Busy=false;}}
+ function v60Clear(){v60Epoch++;v60Pref=null;v60Last=0;v60Busy=false;v60Owner='';const e=$('v60Privacy');if(e)e.remove();}
+ async function v60Init(){v60Clear();const epoch=v60Epoch,owner=token;if(!owner||!me||me.mustChange)return;v60Owner=owner;try{const r=await request('/api/v60/preferences',{method:'POST',data:{},credential:owner});if(epoch!==v60Epoch||token!==owner)return;v60Pref=r;const footer=document.querySelector('.drawerFooter');if(!footer)return;const d=document.createElement('details');d.id='v60Privacy';d.style.cssText='width:100%;font-size:13px;line-height:1.5;';const s=document.createElement('summary');s.textContent='Quyền riêng tư · Thống kê sử dụng';const p=document.createElement('p');p.textContent='Tự nguyện cho phép ghi nhận hoạt động chung của website lớp, tối đa một mẫu mỗi 15 phút. Không ghi nội dung, trang riêng tư, vị trí hoặc thông tin thiết bị. Admin chính xem tổng hợp theo ngày, giữ tối đa 30 ngày. Từ chối không ảnh hưởng sử dụng website.';const status=document.createElement('p');status.setAttribute('role','status');const b=document.createElement('button');b.type='button';b.style.cssText='padding:8px;white-space:normal;';function draw(){status.textContent=(v60Pref.allowed?'Đã đồng ý.':'Chưa đồng ý.')+(v60Pref.enabled?'':' Admin đang tắt thu thập.');b.textContent=v60Pref.allowed?'Rút lại đồng ý và xóa số liệu của tôi':'Đồng ý thống kê';b.disabled=!v60Pref.enabled&&!v60Pref.allowed;}b.onclick=async()=>{b.disabled=true;try{const allowed=!v60Pref.allowed;const z=await request('/api/v60/consent',{method:'POST',data:{allowed},credential:owner});if(epoch!==v60Epoch||token!==owner)return;v60Pref.allowed=z.allowed;draw();if(z.allowed)v60Sample();}catch(_){if(epoch===v60Epoch){draw();status.textContent='Không thể lưu lựa chọn. Thử lại.';}}};d.append(s,p,status,b);footer.append(d);draw();if(r.enabled&&r.allowed)v60Sample();}catch(_){/* prior worker or unavailable service must never block login */}}
+ document.addEventListener('pointerdown',v60Sample,{passive:true});document.addEventListener('keydown',v60Sample,{passive:true});
+
+ function showLogin(){v60Clear();if($('studentGuestBtn'))$('studentGuestBtn').hidden=false;document.getElementById('drawer')?.classList.remove('open');document.body.classList.remove('qlnh-drawer-open');if(document.getElementById('shade'))document.getElementById('shade').hidden=true;window.QLNH_GUEST=false;document.documentElement.classList.remove('qlnh-authenticated','qlnh-guest','qlnh-session-pending');gate.hidden=false;loginForm.hidden=false;changeForm.hidden=true;btn.hidden=true;}
+ function showChange(){v60Clear();if($('studentGuestBtn'))$('studentGuestBtn').hidden=true;document.documentElement.classList.remove('qlnh-authenticated','qlnh-session-pending');gate.hidden=false;loginForm.hidden=true;changeForm.hidden=false;btn.hidden=false;say('Lần đầu đăng nhập: hãy tự đặt mật khẩu mới (tối thiểu 12 ký tự).');}
  async function loadApp(privateMode){
    const load=async src=>new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=src;script.onload=resolve;script.onerror=()=>reject(Error('Không tải được '+src));document.body.append(script);});
    if(!baseLoaded){
@@ -73,7 +82,7 @@
    document.documentElement.classList.add('qlnh-authenticated');gate.hidden=true;btn.hidden=false;
    try{localStorage.removeItem(GUEST_PREF);}catch(_){}
    const n=$('studentAccountName');if(n)n.textContent=student.name||student.mssv;
-   await loadApp(true);applyAcl();
+   await loadApp(true);applyAcl();v60Init().catch(()=>{});
    const deepLink=!!new URL(location.href).searchParams.toString().match(/(?:^|&)(activity|series|vote|congress|proposal|results|attendance)=/);
    if(deepLink&&typeof v8DeepLinkDone!=='undefined')v8DeepLinkDone=false;
    if(typeof window.refresh==='function')await window.refresh(false,true);
@@ -161,7 +170,7 @@
      return;
    }
    try{await request('/api/logout',{method:'POST',data:{}})}catch(e){}
-   token='';me=null;storageDrop();window.QLNH_STUDENT=null;window.QLNH_GUEST=false;
+   v60Clear();token='';me=null;storageDrop();window.QLNH_STUDENT=null;window.QLNH_GUEST=false;
    try{localStorage.removeItem(GUEST_PREF)}catch(_){}
    // Explicitly logged-out users no longer receive targeted student notifications;
    // an existing browser permission is preserved for their next authorized login.
