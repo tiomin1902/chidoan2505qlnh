@@ -2,7 +2,7 @@
 .theme-newyear :is(.page-ribbon,.content-page-head,.v17-page-head,.branch-banner){border-radius:0!important;background:#14263c!important;color:#F6F5F1!important;border:0!important;border-bottom:4px solid #8e8e8e!important;box-shadow:none!important;padding:clamp(24px,4vw,52px)!important}
 .theme-newyear :is(.page-ribbon,.content-page-head,.v17-page-head,.branch-banner) :is(h1,h2){color:#f5f5f5!important;font:400 italic clamp(30px,4vw,54px)/1.06 var(--ed-serif)!important;letter-spacing:-.04em}
 .theme-newyear :is(.page-ribbon,.content-page-head,.v17-page-head,.branch-banner) :is(p,small,span){color:#d8d8d8}
-.theme-newyear :is(.surface-panel,.panel,.attendancePanel,.infoCard,.seriesCard,.congress,.regForm,.org-intro,.v17-card,.v17-doc-detail,.push-panel,.student-auth-card,.qv26-shell,.qv26-calendar,.qv26-agenda,.fund-student-activity,.fund-student-report){background:#F6F5F1!important;color:#090909!important;border:1px solid #c9c9c9!important;border-radius:0!important;box-shadow:none!important;min-width:0}
+
 .theme-newyear :is(.panel-heading,.section-title,.news-article-heading) :is(h1,h2,h3){font:400 clamp(24px,3.2vw,40px)/1.12 var(--ed-serif)!important;color:#B5122D!important;letter-spacing:-.025em}
 .theme-newyear .panel-heading{border-bottom:1px solid #b7b7b7!important;padding-bottom:12px!important;align-items:center}
 .theme-newyear .panel-heading svg{color:#B5122D!important}
@@ -21,7 +21,7 @@
 .theme-newyear #attendanceList{border:2px dashed #8e8e8e!important;padding:clamp(16px,4vw,38px)!important;background:#F6F5F1!important}
 .theme-newyear #ballotContent{padding:clamp(18px,4vw,42px)!important}
 .theme-newyear #ballotTitle{font-family:var(--ed-serif)!important;color:#B5122D!important}
-.theme-newyear .qv26-day{border-radius:0!important;background:#F6F5F1!important;color:#090909!important;border-color:#d1d1d1!important}
+
 .theme-newyear .qv26-today{outline:2px solid #B5122D;outline-offset:-2px}
 .theme-newyear .qv26-selected{background:#B5122D!important;color:white!important}
 .theme-newyear .qv26-month{font:400 30px var(--ed-serif)!important;color:#B5122D!important}
@@ -71,7 +71,7 @@ html.theme-newyear #newsDetailBody{font:400 17px/1.85 var(--ed-sans)!important}
 html.theme-newyear #newsDetailBody h1{font:italic 500 clamp(34px,5vw,64px)/1.08 var(--ed-serif)!important}
 html.theme-newyear :is(#qlnhNoticeList,#nuFeedList)>*{border-bottom:1px solid #a8abb2!important}
 html.theme-newyear .qv26-month{font:italic 500 34px/1.1 var(--ed-serif)!important;color:#090909!important}
-html.theme-newyear .qv26-day{background:#F6F5F1!important;color:#090909!important;border-color:#d3d1cd!important}
+
 html.theme-newyear .qv26-selected{background:#B5122D!important;color:#fff!important}
 html.theme-newyear #v17ExamsList .v17-card{border:0!important;border-top:3px solid #B5122D!important;border-bottom:1px solid #a8abb2!important}
 html.theme-newyear #v17DocList>*{border-bottom:1px solid #a8abb2!important}
@@ -107,8 +107,8 @@ html.theme-newyear #attendance .att-status.rejected{background:#FBE2E7!important
 html.theme-newyear #voteStandalone .ballotStandaloneInner{max-width:880px;margin:auto;background:#F6F5F1!important;color:#090909!important;border:0!important;box-shadow:none!important;padding:clamp(14px,4vw,48px)!important}
 html.theme-newyear #voteStandalone :is(input[type=checkbox],input[type=radio]),html.theme-newyear #ballot :is(input[type=checkbox],input[type=radio]){accent-color:#B5122D;min-width:20px;min-height:20px}
 html.theme-newyear :is(#ballot,#voteStandalone) label{overflow-wrap:anywhere}
-html.theme-newyear #calendar .qv26-shell{background:#F6F5F1!important;border:0!important;border-radius:0!important;box-shadow:none!important}
-html.theme-newyear #calendar .qv26-day{border-radius:0!important;min-width:0;min-height:44px}
+
+
 html.theme-newyear #documents .v17-docitem{border:0!important;border-top:1px solid #a8abb2!important;background:#F6F5F1!important;box-shadow:none!important;border-radius:0!important;padding:18px 0!important;gap:14px}
 html.theme-newyear #documents .v17-docicon{background:#090909!important;color:#F6F5F1!important;border-radius:0!important}
 html.theme-newyear #exams .v17-card{border:0!important;border-top:1px solid #090909!important;background:#F6F5F1!important;box-shadow:none!important;border-radius:0!important}

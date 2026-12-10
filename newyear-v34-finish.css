@@ -2,7 +2,7 @@
 html.theme-newyear .ny31-stage .ny33-city{background:#090909!important;overflow:hidden;isolation:isolate}
 html.theme-newyear .ny34-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;filter:saturate(.65) contrast(1.08)}
 html.theme-newyear .ny34-photo[hidden],html.theme-newyear .ny34-reflection[hidden]{display:none!important}
-html.theme-newyear .ny33-city::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#090909e3 0%,#09090978 42%,#0909090d 78%),linear-gradient(0deg,#090909d9,transparent 58%);pointer-events:none}
+html.theme-newyear .ny33-city::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090909e3 0%,#09090978 42%,#0909090d 78%),linear-gradient(0deg,#090909d9,transparent 58%);pointer-events:none}
 html.theme-newyear .ny31-stage .ny34-sky{mask-image:none;z-index:1;pointer-events:none}
 html.theme-newyear .ny31-stage:not(.ny34-photo-ready) .ny34-sky{mask-image:linear-gradient(#000 0%,#000 48%,transparent 92%)}
 html.theme-newyear .ny31-stage .ny34-reflection{z-index:1;pointer-events:none;opacity:.8;filter:blur(2px);mask-image:linear-gradient(transparent 0%,#000 60%,transparent 100%)}
@@ -42,8 +42,8 @@ html.theme-newyear #attendance .att-status.rejected{background:#FBE2E7!important
 html.theme-newyear #voteStandalone .ballotStandaloneInner{max-width:880px;margin:auto;background:#F6F5F1!important;color:#090909!important;border:0!important;box-shadow:none!important;padding:clamp(14px,4vw,48px)!important}
 html.theme-newyear #voteStandalone :is(input[type=checkbox],input[type=radio]),html.theme-newyear #ballot :is(input[type=checkbox],input[type=radio]){accent-color:#B5122D;min-width:20px;min-height:20px}
 html.theme-newyear :is(#ballot,#voteStandalone) label{overflow-wrap:anywhere}
-html.theme-newyear #calendar .qv26-shell{background:#F6F5F1!important;border:0!important;border-radius:0!important;box-shadow:none!important}
-html.theme-newyear #calendar .qv26-day{border-radius:0!important;min-width:0;min-height:44px}
+
+
 html.theme-newyear #documents .v17-docitem{border:0!important;border-top:1px solid #a8abb2!important;background:#F6F5F1!important;box-shadow:none!important;border-radius:0!important;padding:18px 0!important;gap:14px}
 html.theme-newyear #documents .v17-docicon{background:#090909!important;color:#F6F5F1!important;border-radius:0!important}
 html.theme-newyear #exams .v17-card{border:0!important;border-top:1px solid #090909!important;background:#F6F5F1!important;box-shadow:none!important;border-radius:0!important}
@@ -91,16 +91,16 @@ html.theme-newyear .ny35-edition{grid-column:1/-1;display:grid;grid-template-col
 html.theme-newyear .ny35-edition section{position:relative;overflow:hidden;isolation:isolate;min-width:0;padding:clamp(22px,3.2vw,50px);min-height:215px;box-sizing:border-box}
 html.theme-newyear .ny35-edition section[hidden]{display:none!important}
 html.theme-newyear .ny35-letter-card{background:#090909;color:#F6F5F1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
-html.theme-newyear .ny35-envelope-art{position:absolute;inset:0 0 0 42%;z-index:-1;background:linear-gradient(90deg,#090909,transparent 40%),url('./assets/themes/newyear-2027/envelope-body.svg') center/contain no-repeat;opacity:.65;display:grid;place-items:center}
+html.theme-newyear .ny35-envelope-art{position:absolute;inset:0 0 0 42%;z-index:-1;background:linear-gradient(90deg,#090909,transparent 40%),url("./assets/themes/newyear-2027/envelope-body.svg") center/contain no-repeat;opacity:.65;display:grid;place-items:center}
 html.theme-newyear .ny35-envelope-art span{font:700 22px Georgia,serif;background:#B5122D;color:#F6F5F1;box-shadow:0 2px 7px #000;border-radius:50%;padding:16px 10px;transform:rotate(-12deg)}
 html.theme-newyear .ny35-wish-card{background:#F6F5F1;color:#090909;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;border-left:1px solid #090909}
-html.theme-newyear .ny35-wish-card::after{content:'27';position:absolute;z-index:-1;right:1%;bottom:-20%;font:italic 500 clamp(140px,22vw,300px)/1 Georgia,serif;color:#b5122d13;pointer-events:none}
-html.theme-newyear .ny35-edition h2{font:italic 500 clamp(30px,4vw,60px)/1.1 Georgia,'Times New Roman',serif!important;letter-spacing:-.05em;margin:12px 0;color:inherit!important}
+html.theme-newyear .ny35-wish-card::after{content:"27";position:absolute;z-index:-1;right:1%;bottom:-20%;font:italic 500 clamp(140px,22vw,300px)/1 Georgia,serif;color:#b5122d13;pointer-events:none}
+html.theme-newyear .ny35-edition h2{font:italic 500 clamp(30px,4vw,60px)/1.1 Georgia,"Times New Roman",serif!important;letter-spacing:-.05em;margin:12px 0;color:inherit!important}
 html.theme-newyear .ny35-edition p{font:400 14px/1.6 var(--ed-sans);max-width:30ch;margin:0 0 12px;color:inherit!important}
 html.theme-newyear .ny35-edition small{font:600 10px/1.4 var(--ed-sans);letter-spacing:.18em;color:#A8ABB2}
 html.theme-newyear .ny35-wish-card small{color:#B5122D}
 html.theme-newyear .ny35-wish-card button{background:#B5122D!important;border:0!important;color:white!important}
 html.theme-newyear .ny35-letter-lock{font-size:11px!important;color:#d5d5d5!important}
-html.theme-newyear .ny31-year .ny33-twenty{font-family:Georgia,'Times New Roman',serif!important;font-style:italic!important;font-weight:400!important}
+html.theme-newyear .ny31-year .ny33-twenty{font-family:Georgia,"Times New Roman",serif!important;font-style:italic!important;font-weight:400!important}
 html.theme-newyear .ny31-year .ny33-seven{font-family:Arial,sans-serif!important;font-weight:900!important;font-style:normal!important}
 @media(max-width:650px){html.theme-newyear .ny35-edition{grid-template-columns:1fr}html.theme-newyear .ny35-edition section{min-height:180px}html.theme-newyear .ny35-wish-card{border-left:0;border-top:1px solid #090909}html.theme-newyear.qlnh-authenticated body:not(.qlnh-drawer-open) .v17-bottom-nav:not([hidden]){background:#090909!important;border-color:#A8ABB2!important}}

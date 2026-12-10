@@ -12,10 +12,10 @@
  const txt=x=>String(x??'');
  const types={qlnh_news_feed:'Bản tin',qlnh_notice:'Thông báo chung',qlnh_news_lop:'Lớp',
   qlnh_news_doan:'Chi đoàn',qlnh_news_hoi:'Chi hội',qlnh_activity:'Hoạt động',
-  qlnh_attendance:'Điểm danh',qlnh_reminder:'Nhắc hẹn',qlnh_congress_doan:'Chi đoàn',
+  qlnh_attendance:'Điểm danh',qlnh_reminder:'Thông báo tự động',qlnh_congress_doan:'Chi đoàn',
   qlnh_congress_hoi:'Chi hội',qlnh_election:'Bầu cử',doc:'Tài liệu',doc_batch:'Tài liệu',
   withdrawn:'Tài liệu',exam:'Lịch thi',exam_batch:'Lịch thi',exam_group:'Kỳ thi',
-  reminder:'Nhắc hẹn',report:'Phản ánh thi'};
+  reminder:'Nhắc lịch thi',report:'Phản ánh thi'};
  const svgPaths={
   cake:'<path d="M4 13h16v8H4zM4 16q2 3 4 0t4 0 4 0 4 0M8 13V9m4 4V9m4 4V9M8 6v.5M12 6v.5M16 6v.5"/>',
   bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9M10 21h4"/>',
