@@ -81,7 +81,12 @@
    const caret=el('span','nuInboxCaret');caret.setAttribute('aria-hidden','true');caret.append(icon('chevron'));
    button.append(marker,head);if(unread)button.append(el('span','nuInboxUnreadDot'));button.append(caret);
    const body=el('div','nuInboxBody');body.hidden=expanded!==n.id;
-   body.append(el('p','nuInboxMessage',n.body||'Không có nội dung bổ sung.'));
+   const message=el('p','nuInboxMessage',n.body||'Không có nội dung bổ sung.');body.append(message);
+   if(n.kind==='V64_ACTIVITY_PUBLICATION'){
+    message.style.whiteSpace='pre-wrap';const fold=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
+    const searchBox=el('input','nuInboxSearch');searchBox.type='search';searchBox.placeholder='Tìm tên trong nội dung';searchBox.setAttribute('aria-label','Tìm tên trong thông báo');const result=el('div','nuInboxMessage');result.hidden=true;result.style.whiteSpace='pre-wrap';searchBox.oninput=()=>{const q=fold(searchBox.value.trim());result.hidden=!q;result.textContent=q?(String(n.publicationList||n.body||'').split('\n').filter(l=>fold(l).includes(q)).join('\n')||'Không tìm thấy nội dung phù hợp.'):'';};body.append(searchBox,result);
+    const cp=el('button','nuInboxPrimary','Sao chép nội dung');cp.type='button';cp.onclick=async()=>{const content=n.title+'\n\n'+n.body;try{await navigator.clipboard.writeText(content);cp.textContent='Đã sao chép';}catch(e){const t=el('textarea');t.value=content;body.append(t);t.select();if(document.execCommand('copy')){t.remove();cp.textContent='Đã sao chép';}}};body.append(cp);if(n.publicationList){const cl=el('button','nuInboxPrimary','Sao chép danh sách');cl.type='button';cl.onclick=async()=>{try{await navigator.clipboard.writeText(n.publicationList);cl.textContent='Đã sao chép';}catch(e){const t=el('textarea');t.value=n.publicationList;body.append(t);t.select();if(document.execCommand('copy')){t.remove();cl.textContent='Đã sao chép';}}};body.append(cl);}
+   }
    const footer=el('div','nuInboxFooter');
    if(n.url&&!birthday){
     const link=el('button','nuInboxPrimary',resolveTarget(n.url));link.type='button';
@@ -133,7 +138,7 @@
  });
  async function refresh(){try{
   const r=await window.QLNH.data('notificationFeed',{limit:100});
-  if(r.success&&Array.isArray(r.items)){items=r.items;render();}
+  if(r.success&&Array.isArray(r.items)){items=r.items;const wanted=new URL(location.href).searchParams.get('v64pub');if(wanted&&items.some(x=>x.id===wanted)&&!expanded){expanded=wanted;if(!read(wanted))setRead(wanted,true);}render();}
  }catch(e){if(!items.length)list.textContent='Không tải được thông báo. Vui lòng kiểm tra kết nối.';}}
  const markAll=document.getElementById('nuMarkAll');if(markAll)markAll.onclick=()=>{
   const ids=sorted().map(x=>x.id);local.read=[...new Set([...local.read,...ids])];persist();render();
