@@ -1,4 +1,31 @@
-<!doctype html><html lang="vi" class="qlnh-v28-ui"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#FFF7F9"><meta name="description" content="LỚP 2505QLNH — Cổng thông tin sinh viên, hoạt động, Chi đoàn, Chi hội, bầu cử và bản tin."><link rel="manifest" href="./manifest.webmanifest?v=20112026"><link rel="icon" type="image/png" sizes="192x192" href="./icon-2011-192.png"><link rel="apple-touch-icon" sizes="180x180" href="./icon-2011-180.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&display=swap" rel="stylesheet"><link rel="preconnect" href="https://commons.wikimedia.org"><script id="qlnh-theme2011-first-paint">
+<!doctype html><html lang="vi" class="qlnh-v28-ui"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,minimum-scale=1,maximum-scale=1,user-scalable=no">
+<style id="qlnh-v62-2-mobile-viewport">
+/* Preserve normal one-finger scrolling and prevent accidental page zoom on touch screens. */
+@media (any-pointer: coarse) {
+  html, body { touch-action: pan-x pan-y; }
+  :where(button, a, [role="button"], input, select, textarea) { touch-action: manipulation; }
+}
+/* iOS Safari tends to auto-zoom focused editable controls below 16px. */
+@media (any-pointer: coarse) and (max-width: 1024px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"]), select, textarea, [contenteditable="true"], [contenteditable="plaintext-only"] {
+    font-size: max(16px, 1em) !important;
+  }
+}
+</style>
+<script id="qlnh-v62-2-mobile-gesture">
+(function () {
+  'use strict';
+  // Safari may disregard viewport scale limits. Cancel only its page pinch gestures.
+  // Do not cancel ordinary taps, touch scrolling, keyboard shortcuts or desktop zoom.
+  var touchScreen = window.matchMedia && window.matchMedia('(any-pointer: coarse)');
+  function cancelPagePinch(event) {
+    if (touchScreen && touchScreen.matches && event.cancelable) event.preventDefault();
+  }
+  document.addEventListener('gesturestart', cancelPagePinch, { capture: true, passive: false });
+  document.addEventListener('gesturechange', cancelPagePinch, { capture: true, passive: false });
+})();
+</script>
+<meta name="theme-color" content="#FFF7F9"><meta name="description" content="LỚP 2505QLNH — Cổng thông tin sinh viên, hoạt động, Chi đoàn, Chi hội, bầu cử và bản tin."><link rel="manifest" href="./manifest.webmanifest?v=20112026"><link rel="icon" type="image/png" sizes="192x192" href="./icon-2011-192.png"><link rel="apple-touch-icon" sizes="180x180" href="./icon-2011-180.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&display=swap" rel="stylesheet"><link rel="preconnect" href="https://commons.wikimedia.org"><script id="qlnh-theme2011-first-paint">
 /* V20.7: Apply public seasonal theme synchronously BEFORE styles/body paint.
    Only public on/off/schedule metadata is cached; no login tokens or private data. */
 (function(){

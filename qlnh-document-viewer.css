@@ -14,7 +14,7 @@
 #qlnhDocReader .qdr-footer button:disabled{opacity:.38}
 #qlnhDocReader .qdr-footer .qdr-count{font-size:12px;min-width:55px;text-align:center;white-space:nowrap}
 #qlnhDocReader .qdr-sep{width:1px;height:27px;background:#e6ddcc;margin:0 3px}
-#qlnhDocReader .qdr-image{max-width:100%;height:auto;object-fit:contain;align-self:center;touch-action:pan-x pan-y pinch-zoom}
+#qlnhDocReader .qdr-image{max-width:100%;height:auto;object-fit:contain;align-self:center;touch-action:pan-x pan-y}
 #qlnhDocReader .qdr-text{width:min(900px,100%);white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;padding:20px}
 #qlnhDocReader .qdr-native-frame{display:block;width:100%;height:100%;min-height:75dvh;border:0}
 .v192-highlight{outline:3px solid #c6a667;outline-offset:3px;transition:outline-color 2s ease}
