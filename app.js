@@ -214,10 +214,35 @@ function actVnTime(value){
  const d=new Date(value);
  return Number.isFinite(d.getTime())?window.QLNH_FORMAT_TIME(value):'Chưa cập nhật';
 }
+/* V62.3: actual server-recorded registration time, Vietnam time; never invent missing seconds. */
+function qlnhRegistrationTime_(value){
+  const unknown='Chưa có thời gian';
+  if(value===null||value===undefined||value==='')return unknown;
+  let raw=typeof value==='string'?value.trim():value;
+  let hasSeconds=true;
+  if(typeof raw==='string'){
+    const vn=raw.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?\s+(\d{2})\/(\d{2})\/(\d{4})$/);
+    if(vn){
+      hasSeconds=vn[3]!==undefined;
+      raw=`${vn[6]}-${vn[5]}-${vn[4]}T${vn[1].padStart(2,'0')}:${vn[2]}:${vn[3]||'00'}+07:00`;
+    }else{
+      const iso=raw.match(/^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})(?::(\d{2})(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?$/i);
+      if(!iso)return unknown;
+      hasSeconds=iso[3]!==undefined;
+      raw=`${iso[1]}T${iso[2]}:${iso[3]||'00'}${iso[4]||''}${iso[5]||'+07:00'}`;
+    }
+  }else if(typeof raw!=='number'&&!(raw instanceof Date))return unknown;
+  const date=new Date(raw);
+  if(!Number.isFinite(date.getTime()))return unknown;
+  const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{
+    timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'
+  }).formatToParts(date).filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));
+  return `${p.hour}:${p.minute}${hasSeconds?':'+p.second:''} ${p.day}/${p.month}/${p.year}${hasSeconds?'':' (không có dữ liệu giây)'}`;
+}
 function nuRegistrants_(a){
  const people=Array.isArray(a?.registrants)?a.registrants:[];
  return `<details class="nuRegistrantList registrantDetails" data-activity="${html(a.id)}"><summary>DANH SÁCH ĐĂNG KÝ THÀNH CÔNG (${people.length})</summary>
- ${people.length?`<ol>${people.map((p,i)=>`<li><span>${html(p.name)}</span><small>${viTime(p.time)}</small></li>`).join('')}</ol>`:'<p>Chưa có sinh viên đăng ký thành công.</p>'}</details>`;
+ ${people.length?`<ol>${people.map((p,i)=>`<li><span>${html(p.name)}</span><small>${html(qlnhRegistrationTime_(p.time))}</small></li>`).join('')}</ol>`:'<p>Chưa có sinh viên đăng ký thành công.</p>'}</details>`;
 }
 function existingRegState_(list){
  const saved={};
