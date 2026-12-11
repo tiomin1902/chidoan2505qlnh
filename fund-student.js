@@ -6,14 +6,14 @@
  const dateLabel=v=>window.QLNH_FORMAT_TIME(v,'—');
  const labels={paid:'Đã đóng',partial:'Đã đóng một phần',unpaid:'Chưa đóng'};
  const self=()=>window.QLNH?.student?.mssv||'';
- let data=null,tab='ledger',periodId='',filter='all',term='',loaded=false,busy=false;
+ let dataOwner=null;let data=null,tab='ledger',periodId='',filter='all',term='',loaded=false,busy=false;
  const newer=(a,b)=>{const ts=x=>{const n=Date.parse(x?.created||x?.eventAt||x?.due||'');return Number.isFinite(n)?n:0;};return ts(b)-ts(a);};
  const option=(v,t)=>`<option value="${esc(v)}">${esc(t)}</option>`;
- async function load(){if(window.QLNH_GUEST||!window.QLNH?.authToken)return;if(busy)return;busy=true;
-  root.innerHTML='<p role="status">Đang tải số liệu quỹ lớp…</p>';
-  try{const r=await window.QLNH.request('/api/fund');if(!r?.success)throw Error(r?.message||'Không lấy được dữ liệu quỹ');data=r;loaded=true;
+ async function load(){if(window.QLNH_GUEST||!window.QLNH?.authToken)return;if(busy)return;busy=true;const owner=window.QLNH.authToken;if(dataOwner!==owner){data=null;loaded=false;dataOwner=owner;}
+  if(!data)root.innerHTML='<p role="status">Đang tải số liệu quỹ lớp…</p>';else{const b=root.querySelector('#fundStudentRefresh');if(b){b.disabled=true;b.textContent='Đang làm mới…';}}
+  try{const r=await window.QLNH.request('/api/fund');if(owner!==window.QLNH.authToken)return;if(!r?.success)throw Error(r?.message||'Không lấy được dữ liệu quỹ');data=r;loaded=true;
    if(!periodId&&r.periods?.length)periodId=r.periods.slice().sort(newer)[0].id;render();
-  }catch(e){root.innerHTML='<p class="fund-student-error" role="alert">'+esc(e.message)+'</p><button id="fundStudentRetry">Thử lại</button>';root.querySelector('button').onclick=load;}
+  }catch(e){if(owner!==window.QLNH.authToken)return;if(data&&![401,403].includes(e.status)){const b=root.querySelector('#fundStudentRefresh');if(b){b.disabled=false;b.textContent='Thử lại';}return;}data=null;loaded=false;root.innerHTML='<p class="fund-student-error" role="alert">'+esc(e.message)+'</p><button id="fundStudentRetry">Thử lại</button>';root.querySelector('button').onclick=load;}
   finally{busy=false;}
  }
  function render(){if(!data){root.innerHTML='<p>Chưa tải dữ liệu quỹ lớp.</p>';return;}

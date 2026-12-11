@@ -124,11 +124,11 @@ async function renderAttendance(force=false){if(window.QLNH_ACL_HAS?.('attendanc
  const root=$('attendanceList');if(!root||!state)return;
  if(window.QLNH_GUEST||!window.QLNH_STUDENT){root.innerHTML='<div class="attendance-empty"><strong>Đăng nhập để điểm danh</strong><p>Vui lòng đăng nhập tài khoản sinh viên để xem các buổi điểm danh và gửi ảnh xác thực.</p></div>';return;}
  const signature=attendanceStateSignature();if(!force&&([...root.querySelectorAll('[data-att-file]')].some(x=>x.files?.length)||[...root.querySelectorAll('[data-att-code]')].some(x=>x.value)))return;attendanceSignature=signature;
- const seq=++attendanceRenderSeq;if(force||!root.querySelector('.att-session'))root.innerHTML='<p class="loadingLine">Đang tải trạng thái điểm danh…</p>';
+ const seq=++attendanceRenderSeq,owner=window.QLNH?.authToken;if(!root.querySelector('.att-session'))root.innerHTML='<p class="loadingLine">Đang tải trạng thái điểm danh…</p>';
  try{
-  const mine=await window.QLNH.data('attendanceMine');if(seq!==attendanceRenderSeq)return;
+  const mine=await window.QLNH.data('attendanceMine');if(seq!==attendanceRenderSeq||owner!==window.QLNH?.authToken||document.body.dataset.currentPage!=='attendance')return;
   if(!mine?.success)throw Error(mine?.message||'Không tải được trạng thái điểm danh');
-  attendanceMineCache=Array.isArray(mine.items)?mine.items:[];
+  if(!force&&([...root.querySelectorAll('[data-att-file]')].some(x=>x.files?.length)||[...root.querySelectorAll('[data-att-code]')].some(x=>x.value)))return;attendanceMineCache=Array.isArray(mine.items)?mine.items:[];
   const drawKey=JSON.stringify([attendanceStateSignature(),attendanceMineCache]);if(!force&&drawKey===attendanceDrawKey&&root.querySelector('.att-session'))return;attendanceDrawKey=drawKey;
   const records=new Map();for(const x of attendanceMineCache){const key=String(x.sessionId),old=records.get(key);if(!old||x.status==='approved'||(old.status!=='approved'&&(x.status==='pending'||(old.status!=='pending'&&(Date.parse(x.submittedAt)||0)>=(Date.parse(old.submittedAt)||0)))))records.set(key,x);}
   const sessions=(state.attendanceSessions||[]).slice().sort((a,b)=>(Date.parse(b.startsAt)||0)-(Date.parse(a.startsAt)||0));
@@ -165,7 +165,7 @@ async function renderAttendance(force=false){if(window.QLNH_ACL_HAS?.('attendanc
     catch(e){feedback.className='att-feedback error';feedback.textContent=e.message||String(e);send.disabled=false;input.disabled=false;}finally{sending=false;}
    };
   });
- }catch(e){if(seq===attendanceRenderSeq&&(force||!root.querySelector('.att-session')))root.innerHTML=`<div class="attendance-empty error">Chưa tải được trạng thái điểm danh: ${html(e.message||String(e))}</div>`;}
+ }catch(e){if(seq===attendanceRenderSeq&&owner===window.QLNH?.authToken&&([401,403].includes(e.status)||!root.querySelector('.att-session')))root.innerHTML=`<div class="attendance-empty error">Chưa tải được trạng thái điểm danh: ${html(e.message||String(e))}</div>`;}
 }
 
 function countdown(t){const ms=Date.parse(t)-nuServerNow();if(!Number.isFinite(ms))return '<span class="muted">Chưa xác định thời gian đại hội</span>';if(ms<=0)return '<span class="muted">Đã đến thời gian diễn ra đại hội</span>';let s=Math.floor(ms/1000);const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60),sec=s%60;return [[d,'NGÀY'],[h,'GIỜ'],[m,'PHÚT'],[sec,'GIÂY']].map(([v,l])=>`<div class="digit">${String(v).padStart(2,'0')}<small>${l}</small></div>`).join('')}
@@ -396,7 +396,8 @@ function v8OpenDeepLink_(){
   setTimeout(()=>document.getElementById(p+'-'+section)?.scrollIntoView({behavior:'smooth',block:'start'}),150);
  }
 }
-async function refresh(silent=false,force=false){try{const data=await jsonp('publicData');if(!data.success)throw Error(data.message||'Máy chủ chưa sẵn sàng');const stamp=Date.parse(data.updatedAt);if(Number.isFinite(stamp))nuClockOffset=stamp-Date.now();state=data;window.QLNH_THEME2011_SET_PUBLIC_CONFIG?.(data.config);latestTime=Date.now();if(force||(!document.querySelector('.regForm:focus-within')&&!document.querySelector('.ballotPanel input:focus')))render();else $('syncTime').textContent='Đã có bản cập nhật mới';v8OpenDeepLink_();}catch(e){if(!silent){
+let ql672RefreshSeq=0;
+async function refresh(silent=false,force=false){const seq=++ql672RefreshSeq,owner=window.QLNH?.authToken;try{const data=await jsonp('publicData');if(seq!==ql672RefreshSeq||owner!==window.QLNH?.authToken)return;if(!data.success)throw Error(data.message||'Máy chủ chưa sẵn sàng');const stamp=Date.parse(data.updatedAt);if(Number.isFinite(stamp))nuClockOffset=stamp-Date.now();state=data;window.QLNH_THEME2011_SET_PUBLIC_CONFIG?.(data.config);latestTime=Date.now();if(force||(!document.querySelector('.regForm:focus-within')&&!document.querySelector('.ballotPanel input:focus')))render();else $('syncTime').textContent='Đã có bản cập nhật mới';v8OpenDeepLink_();}catch(e){if(seq!==ql672RefreshSeq||owner!==window.QLNH?.authToken)return;if(!silent){
   $('syncTime').textContent='Chưa tải được dữ liệu công khai: '+(e?.message||'Lỗi kết nối');
   if(window.QLNH_GUEST&&!state){
     ['classCards','doanCards','hoiCards'].forEach(id=>{

@@ -395,3 +395,6 @@ html:not(.qlnh-authenticated) [data-v17-student-only]{display:none!important}
 .qv27-card-body{padding:0 11px 12px}
 .qv27-card-right{max-width:43%}}
 
+
+/* V67.2: inline document details and retry retain existing design. */
+#v17DocList > #v17DocDetail{grid-column:1/-1;min-width:0}#v17DocDetail button.v17-secondary{border:1px solid var(--line,#d8c7b9);border-radius:9px;background:#f7efe7;color:var(--v17-wine);padding:10px 14px;font:700 13px system-ui;cursor:pointer}html.theme-christmas #v17DocDetail button.v17-secondary{background:#f3eee5;color:#28513e;border-color:#ccd7cb}

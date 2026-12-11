@@ -15,10 +15,11 @@ function ensureBundle(name){
  loads.set(name,work);work.then(()=>loads.delete(name),()=>loads.delete(name));return work;
 }
 function updateDiag(){const d=window.QLNH_CHRISTMAS_DIAGNOSTICS;if(d){d.configStatus=publicStatus;d.revision=cfg.revision;d.active=committed==='christmas';if(publicError)d.lastError=publicError;}}
+function classes(selected){root.classList.toggle('theme-lunar',selected==='lunar');root.classList.toggle('theme-newyear',selected==='newyear');root.classList.toggle('theme-christmas',selected==='christmas');root.classList.toggle('theme-2011',selected==='teacher');root.classList.toggle('theme-civic-heritage',selected==='default');}
 function commit(selected){
  const on=selected==='christmas',teacherOn=selected==='teacher';
  // Apply all classes and dispatch in one synchronous task, after the selected bundle is ready.
- root.classList.toggle('theme-lunar',selected==='lunar');root.classList.toggle('theme-newyear',selected==='newyear');root.classList.toggle('theme-christmas',on);root.classList.toggle('theme-2011',teacherOn);root.classList.toggle('theme-civic-heritage',selected==='default');
+ classes(selected);
  committed=selected;pending=false;
  let meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=selected==='lunar'?'#D91C2E':selected==='newyear'?'#F6F5F1':on?'#fffefc':teacherOn?'#F1C6D7':'#8B1425';
  const icon=document.querySelector('link[rel=icon]');if(icon){const href=on?'./christmas-icon.svg':teacherOn?'./icon-2011-192.png':'./icon-192.png';if(icon.getAttribute('href')!==href)icon.setAttribute('href',href);icon.setAttribute('type',on?'image/svg+xml':'image/png');}
@@ -29,16 +30,13 @@ function commit(selected){
 }
 function apply(){
  if(!domReady||!configReady)return;
- const selected=resolve();
- if(selected===committed){if(target!==null){target=null;generation++;}commit(selected);return;}
- if(target===selected)return;
- const seq=++generation;target=selected;
- if(!bundles[selected]||loaded.has(selected)){target=null;commit(selected);return;}
- ensureBundle(selected).then(()=>{if(seq!==generation)return;target=null;if(resolve()!==selected){apply();return;}commit(selected);}).catch(error=>{if(seq!==generation)return;target=null;console.warn('[QLNH season]',error.message);if(!committed)commit('default');});
+ const selected=resolve();if(target!==selected){target=selected;generation++;}
+ commit(selected);const seq=generation;
+ if(bundles[selected]&&!loaded.has(selected)&&!loads.has(selected))ensureBundle(selected).then(()=>{if(seq!==generation||resolve()!==selected)return;updateDiag();}).catch(error=>console.warn('[QLNH season]',error.message));
 }
 function complete(name){initial.delete(name);if(!initial.size){configReady=true;clearTimeout(bootDeadline);apply();}}
 const bootDeadline=setTimeout(()=>{configReady=true;apply();},6800);
-function setConfig(v,cache=true){acceptManager(v?.themeManager,cache);cfg=safe(v);if(cache)writePart('christmas',cfg);apply();}
+function setConfig(v,cache=true){acceptManager(v?.themeManager,cache);cfg=safe(v);if(cache)writePart('christmas',cfg);if(manager&&liveManager){configReady=true;clearTimeout(bootDeadline);}apply();}
 async function refreshPublic(){
  if(fetching)return fetching;const gateway=String(window.QLNH_GATEWAY_URL||'').replace(/\/+$/,'');lastFetch=Date.now();
  if(!/^https:\/\//.test(gateway)){publicStatus='missing-gateway';complete('christmas');updateDiag();return;}
@@ -46,9 +44,10 @@ async function refreshPublic(){
  fetching=(async()=>{try{const r=await fetch(gateway+'/api/guest/data?action=christmas',{credentials:'omit',cache:'no-store',signal:ctrl.signal});if(!r.ok)throw Error('Christmas API HTTP '+r.status);const x=await r.json();if(x.success!==true)throw Error('Invalid configuration');setConfig(x);publicStatus='ok';publicError=null;}catch(e){publicStatus='cached-or-default';publicError=String(e.message||e);console.warn('[QLNH season] Public configuration unavailable:',publicError);}finally{clearTimeout(timer);fetching=null;complete('christmas');updateDiag();}})();return fetching;
 }
 function start(){if(domReady)return;domReady=true;refreshPublic();apply();document.addEventListener('visibilitychange',()=>{if(!document.hidden){apply();refreshPublic();}});setInterval(()=>{if(document.hidden)return;apply();const period=committed==='lunar'?60000:15000;if(Date.now()-lastFetch>=period)refreshPublic();},15000);}
-window.QLNH_SEASON={version:'67.0.0',safe,active,defaults,get config(){return cfg},get christmas(){return committed==='christmas'},get theme(){return committed||'default'},get pending(){return pending},get now(){return serverBase?serverBase+performance.now()-monoBase:Date.now()},get publicStatus(){return publicStatus},complete,cacheTeacher(value){writePart('teacher',{mode:value.mode,start:value.start,end:value.end});},setTeacher(on,snapshot){teacher=!!on;acceptManager(snapshot);apply();},setConfig,refresh:apply};
+window.QLNH_SEASON={version:'67.2.0',safe,active,defaults,get config(){return cfg},get christmas(){return committed==='christmas'},get theme(){return committed||'default'},get pending(){return pending},get now(){return serverBase?serverBase+performance.now()-monoBase:Date.now()},get publicStatus(){return publicStatus},complete,cacheTeacher(value){writePart('teacher',{mode:value.mode,start:value.start,end:value.end});},setTeacher(on,snapshot){teacher=!!on;acceptManager(snapshot);apply();},setConfig,refresh:apply};
 const td={mode:'auto',start:'2026-11-13T00:00',end:'2026-11-20T23:59'},tc=readPart('teacher');
 const teacherBoot=tc&&['on','off','auto'].includes(tc.mode)&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(tc.start||'')&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(tc.end||'')?tc:td;
 window.QLNH_THEME2011_BOOT=teacherBoot;teacher=active(teacherBoot);
+if(manager&&readPart('manager')&&readPart('christmas')){configReady=true;classes(resolve());root.classList.remove('qlnh-theme-preload');}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();

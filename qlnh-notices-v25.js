@@ -19,16 +19,16 @@
   (Array.isArray(node.children)?node.children:[]).slice(0,300).forEach(child=>el.append(safeDoc(child,depth+1)));
   return el;
  };
- let items=[],page=1,hasMore=false,query='',active='',read=new Set(),seq=0,ready=false,loadedFor='';
+ let items=[],page=1,hasMore=false,query='',active='',read=new Set(),seq=0,ready=false,loadedFor='',loadedQuery=null,readWork=null;
  const uid=()=>String(window.QLNH_STUDENT?.mssv||'guest');
  const key=()=>`qlnh_notice_read_v25_${uid()}`;
  const isGuest=()=>!!window.QLNH_GUEST;
  const preserve=()=>{try{localStorage.setItem(key(),JSON.stringify([...read].slice(-1500)));}catch(_){}};
  const localLoad=()=>{try{const x=JSON.parse(localStorage.getItem(key())||'[]');return new Set(Array.isArray(x)?x.filter(id=>/^TIN_[A-Z0-9_-]{6,80}$/.test(id)):[]);}catch(_){return new Set();}};
  const syncHint=()=>document.getElementById('qlnhNoticesSyncHint');
- async function initialRead(){read=localLoad();if(isGuest()){ready=true;return;}
-  try{const r=await window.QLNH.request('/api/v25/notice-read');if(r.success&&Array.isArray(r.ids)){const remote=new Set(r.ids);for(const id of read)if(!remote.has(id)){window.QLNH.request('/api/v25/notice-read',{method:'POST',data:{id,read:true}}).catch(()=>{});}read=new Set([...remote,...read]);preserve();}ready=true;}
-  catch(e){ready=true;const hint=syncHint();if(hint)hint.textContent='Trạng thái đọc đang lưu trên thiết bị; cần cập nhật backend V25 để đồng bộ giữa các máy.';}
+ async function initialRead(){const owner=uid(),credential=window.QLNH?.authToken;read=localLoad();if(isGuest()){ready=true;return;}
+  try{const r=await window.QLNH.request('/api/v25/notice-read');if(owner!==uid()||credential!==window.QLNH?.authToken)return;if(r.success&&Array.isArray(r.ids)){const remote=new Set(r.ids);for(const id of read)if(!remote.has(id)){window.QLNH.request('/api/v25/notice-read',{method:'POST',data:{id,read:true}}).catch(()=>{});}read=new Set([...remote,...read]);preserve();}ready=true;}
+  catch(e){if(owner!==uid()||credential!==window.QLNH?.authToken)return;ready=true;const hint=syncHint();if(hint)hint.textContent='Trạng thái đọc đang lưu trên thiết bị; cần cập nhật backend V25 để đồng bộ giữa các máy.';}
  }
  function markRead(id){if(!read.has(id)){read.add(id);preserve();if(!isGuest())window.QLNH.request('/api/v25/notice-read',{method:'POST',data:{id,read:true}}).catch(()=>{const h=syncHint();if(h)h.textContent='Chưa đồng bộ trạng thái đã đọc với máy chủ.';});}}
  const fmt=ts=>{try{return window.QLNH_FORMAT_TIME(ts,'');}catch(e){return String(ts||'');}};
@@ -61,12 +61,12 @@
    header.onclick=()=>expand(item,card,header,content);root.append(card);
   }
  }
- async function load(append=false){const my=++seq;if(!append){page=1;items=[];root.replaceChildren(make('p','qlnh-notice-loading','Đang tải thông báo…'));}
-  try{const res=await window.QLNH.data('newsList',{unit:'all',kind:'ThongBao',page,limit:15,q:query});if(my!==seq)return;if(!res.success||!Array.isArray(res.items))throw Error(res.message||'Lỗi dữ liệu');
-   items=append?items.concat(res.items):res.items;const seen=new Set();items=items.filter(x=>{if(x.kind!=='ThongBao'||seen.has(x.id))return false;seen.add(x.id);return true;});items.sort((a,b)=>(Date.parse(b.publishedAt)||0)-(Date.parse(a.publishedAt)||0));hasMore=!!res.hasMore;more.hidden=!hasMore;render();}
-  catch(e){if(my!==seq)return;root.replaceChildren(make('p','qlnh-notice-error','Không tải được thông báo: '+(e.message||'Lỗi kết nối')));}
+ async function load(append=false){const my=++seq,owner=uid(),credential=window.QLNH?.authToken;const reuse=!append&&loadedQuery===query;if(!append){page=1;if(!reuse){items=[];root.replaceChildren(make('p','qlnh-notice-loading','Đang tải thông báo…'));}}
+  try{const res=await window.QLNH.data('newsList',{unit:'all',kind:'ThongBao',page,limit:15,q:query});if(my!==seq||owner!==uid()||credential!==window.QLNH?.authToken)return;if(!res.success||!Array.isArray(res.items))throw Error(res.message||'Lỗi dữ liệu');
+   items=append?items.concat(res.items):res.items;const seen=new Set();items=items.filter(x=>{if(x.kind!=='ThongBao'||seen.has(x.id))return false;seen.add(x.id);return true;});items.sort((a,b)=>(Date.parse(b.publishedAt)||0)-(Date.parse(a.publishedAt)||0));hasMore=!!res.hasMore;more.hidden=!hasMore;loadedQuery=query;render();}
+  catch(e){if(my!==seq||owner!==uid()||credential!==window.QLNH?.authToken)return;if(reuse&&![401,403].includes(e.status))return;root.replaceChildren(make('p','qlnh-notice-error','Không tải được thông báo: '+(e.message||'Lỗi kết nối')));}
  }
- function enter(){if(loadedFor!==uid()){loadedFor=uid();ready=false;read=new Set();}if(!ready){initialRead().then(()=>load());return;}load();}
+ function enter(){if(loadedFor!==uid()){loadedFor=uid();ready=false;read=new Set();items=[];loadedQuery=null;readWork=null;}if(!ready&&!readWork){const owner=uid();readWork=initialRead().then(()=>{if(owner===uid()&&loadedQuery!==null)render();}).finally(()=>{readWork=null;});}load();}
  document.querySelectorAll('[data-page="notices"]').forEach(b=>b.addEventListener('click',enter));
  input.addEventListener('input',()=>{query=input.value.trim().slice(0,100);clearTimeout(input._timer);input._timer=setTimeout(()=>load(),300);});
  filter.addEventListener('change',render);more.addEventListener('click',()=>{if(hasMore){page++;load(true);}});

@@ -20,7 +20,9 @@
  function storageGet(){try{return localStorage.getItem(KEY)||'';}catch(e){return ''}}
  function storageSet(t){try{localStorage.setItem(KEY,t)}catch(e){say('Trình duyệt đang chặn ghi nhớ, lần sau có thể phải đăng nhập lại.',true)}}
  function storageDrop(){try{localStorage.removeItem(KEY)}catch(e){}}
- async function request(path,opts={}){
+ const inFlightReads=new Map();
+ function request(path,opts={}){const method=String(opts.method||'GET').toUpperCase(),credential=opts.credential===undefined?token:opts.credential;const read=/^\/api\/(?:me$|fund$|v17\/(?:docs|exams|reports)(?:\?|$)|eng39\/list$|v26\/data$|notification-state$|(?:guest\/)?data\?action=(?:publicData|newsList|newsDetail|notificationFeed|attendanceMine)(?:&|$))/.test(path);if(method!=='GET'){inFlightReads.clear();const work=requestRaw(path,opts);const done=()=>inFlightReads.clear();work.then(done,done);return work;}if(!read||opts.signal||opts.data!==undefined)return requestRaw(path,opts);const key=JSON.stringify([credential,path]);let work=inFlightReads.get(key);if(!work){work=requestRaw(path,opts);inFlightReads.set(key,work);const done=()=>{if(inFlightReads.get(key)===work)inFlightReads.delete(key);};work.then(done,done);}return work.then(x=>JSON.parse(JSON.stringify(x)));}
+ async function requestRaw(path,opts={}){
    if(!/^https:\/\//.test(API)||API.includes('REPLACE-WITH'))throw Error('Chưa cấu hình cổng đăng nhập sinh viên trong student-auth-config.js');
    const {method='GET',data,credential=token,signal}=opts;
    const headers={};if(data!==undefined)headers['content-type']='application/json';if(credential)headers.authorization='Bearer '+credential;
@@ -71,17 +73,11 @@
 
  function showLogin(){v60Clear();if($('studentGuestBtn'))$('studentGuestBtn').hidden=false;document.getElementById('drawer')?.classList.remove('open');document.body.classList.remove('qlnh-drawer-open');if(document.getElementById('shade'))document.getElementById('shade').hidden=true;window.QLNH_GUEST=false;document.documentElement.classList.remove('qlnh-authenticated','qlnh-guest','qlnh-session-pending');gate.hidden=false;loginForm.hidden=false;changeForm.hidden=true;btn.hidden=true;}
  function showChange(){v60Clear();if($('studentGuestBtn'))$('studentGuestBtn').hidden=true;document.documentElement.classList.remove('qlnh-authenticated','qlnh-session-pending');gate.hidden=false;loginForm.hidden=true;changeForm.hidden=false;btn.hidden=false;say('Lần đầu đăng nhập: hãy tự đặt mật khẩu mới (tối thiểu 12 ký tự).');}
- async function loadApp(privateMode){
-   const load=async src=>new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=src;script.onload=resolve;script.onerror=()=>reject(Error('Không tải được '+src));document.body.append(script);});
-   if(!baseLoaded){
-     for(const src of ['./config.js','./app.js?v=67.1.0','./qlnh-v28-interface.js?v=28.1.0','./news.js?v=67.1.0','./qlnh-notices-v25.js?v=25.0.0','./qlnh-attendance-v63.js?v=63.0.0','./grand-civic-v14.js?v=16.3.1','./qlnh-document-viewer.js?v=67.1.0','./v17-student.js?v=67.1.0','./qlnh-deeplink.js?v=67.1.0','./fund-student.js?v=19.7.0','./eng39.js?v=65.0.0-alpha'])await load(src);
-     baseLoaded=true;
-   }
-   if(privateMode&&!privateLoaded){
-     for(const src of ['./push-config.js','./push.js?v=21.3.0','./notification-center.js?v=64.0.0'])await load(src);
-     privateLoaded=true;
-   }
- }
+ const scriptLoads=new Map();let baseWork=null,privateWork=null;
+ function loadOrdered(src){if(scriptLoads.has(src))return scriptLoads.get(src);const work=new Promise((resolve,reject)=>{const script=document.createElement('script');script.async=false;script.src=src;script.onload=resolve;script.onerror=()=>{script.remove();reject(Error('Không tải được '+src));};document.body.append(script);});scriptLoads.set(src,work);work.catch(()=>scriptLoads.delete(src));return work;}
+ const preloadedScripts=new Set();
+ async function loadGroup(sources){for(const src of sources){if(scriptLoads.has(src)||preloadedScripts.has(src))continue;const hint=document.createElement('link');hint.rel='preload';hint.as='script';hint.href=src;document.head.append(hint);preloadedScripts.add(src);}for(const src of sources)await loadOrdered(src);}
+ async function loadApp(privateMode){if(!baseLoaded){if(!baseWork)baseWork=loadGroup(['./config.js','./app.js?v=67.2.0','./qlnh-v28-interface.js?v=28.1.0','./news.js?v=67.2.0','./qlnh-notices-v25.js?v=67.2.0','./qlnh-attendance-v63.js?v=67.2.0','./grand-civic-v14.js?v=16.3.1','./qlnh-document-viewer.js?v=67.1.0','./v17-student.js?v=67.2.0','./qlnh-deeplink.js?v=67.1.0','./fund-student.js?v=67.2.0','./eng39.js?v=67.2.0']).then(()=>{baseLoaded=true;}).finally(()=>{baseWork=null;});await baseWork;}if(privateMode&&!privateLoaded){if(!privateWork)privateWork=loadGroup(['./push-config.js','./push.js?v=21.3.0','./notification-center.js?v=67.2.0']).then(()=>{privateLoaded=true;}).finally(()=>{privateWork=null;});await privateWork;}}
  // V19.1: Entering guest mode must NEVER unsubscribe this browser from Web Push.
  // Guest does not load the private push module, read private data or bind any student.
  // A push subscription is browser-level state and survives normal GitHub deployments.
@@ -95,9 +91,9 @@
    await loadApp(false);
    // Guest must actually fetch public content (not merely reveal empty sections).
    // Retry once after scripts have loaded; no student token, Push SDK or private API.
-   if(typeof window.refresh==='function')await window.refresh(false,true);
-   if(typeof window.QLNH_REFRESH_NEWS==='function')await window.QLNH_REFRESH_NEWS();
    window.QLNH_ROUTE?.restore();
+   if(typeof window.refresh==='function')void window.refresh(false,true);
+   if(typeof window.QLNH_REFRESH_NEWS==='function')void window.QLNH_REFRESH_NEWS();
  }
  async function openApp(student){
    if(!Object.prototype.hasOwnProperty.call(student,'allowed'))student=(await request('/api/me')).student;
@@ -106,21 +102,22 @@
    document.documentElement.classList.add('qlnh-authenticated');gate.hidden=true;btn.hidden=false;
    try{localStorage.removeItem(GUEST_PREF);}catch(_){}
    const n=$('studentAccountName');if(n)n.textContent=student.name||student.mssv;
-   await loadApp(true);applyAcl();v60Init().catch(()=>{});
+   await loadApp(false);applyAcl();const startupUrl=location.href,initialQuery=new URL(startupUrl).searchParams;const special=[...initialQuery.keys()].some(k=>['activity','series','vote','congress','proposal','results','attendance','qlnh_doc','qlnh_exam','v17','v64pub','v40-inbox','birthday','fund','eng39'].includes(k));if(!special&&!pendingTarget&&location.hash!=='#qlnh-page-notificationCenter')window.QLNH_ROUTE?.restore();v60Init().catch(()=>{});const privateReady=loadApp(true).catch(e=>console.warn('Không tải được thông báo đẩy:',e.message));
    const deepLink=!!new URL(location.href).searchParams.toString().match(/(?:^|&)(activity|series|vote|congress|proposal|results|attendance)=/);
    if(deepLink&&typeof v8DeepLinkDone!=='undefined')v8DeepLinkDone=false;
-   if(typeof window.refresh==='function')await window.refresh(false,true);
-   else if(typeof refresh==='function')await refresh(false,true);
-   if(window.QLNH_ACL_HAS('news')&&typeof window.QLNH_REFRESH_NEWS==='function')await window.QLNH_REFRESH_NEWS();
-   if(window.QLNH_ACL_HAS('exams')||window.QLNH_ACL_HAS('documents'))window.QLNH_V17_REFRESH?.();
+   if(typeof window.refresh==='function')void window.refresh(false,true);
+   else if(typeof refresh==='function')void refresh(false,true);
+   if(window.QLNH_ACL_HAS('news')&&typeof window.QLNH_REFRESH_NEWS==='function')void window.QLNH_REFRESH_NEWS();
+   if(!special&&!location.hash&&(window.QLNH_ACL_HAS('exams')||window.QLNH_ACL_HAS('documents')))window.QLNH_V17_REFRESH?.();
    if(new URL(location.href).searchParams.has('fund')&&typeof window.nav==='function')window.nav('funds',false,{restore:true});
    const v17Target=new URL(location.href).searchParams.get('v17');
    if(['documents','exams'].includes(v17Target)&&typeof window.nav==='function')window.nav(v17Target,false,{restore:true});
    if(pendingTarget&&!deepLink&&typeof window.nav==='function'&&!new URL(location.href).searchParams.has('qlnh_doc'))window.nav(pendingTarget);
    pendingTarget=null;
    // Do not consume a direct content route before app scripts and authentication are ready.
-   try{await window.QLNH_V192_HANDLE_URL?.(location.href);}catch(e){console.warn('Không mở được nội dung trực tiếp:',e);}
-   window.QLNH_ENG39_REFRESH?.();window.QLNH_ENG39_LINK?.();window.QLNH_ROUTE?.restore();
+   if(initialQuery.has('v64pub')||initialQuery.has('v40-inbox')||initialQuery.has('birthday')||location.hash==='#qlnh-page-notificationCenter')await privateReady;
+   if(location.href===startupUrl){try{const handled=await window.QLNH_V192_HANDLE_URL?.(startupUrl);if(!handled&&location.href===startupUrl&&(special||location.hash==='#qlnh-page-notificationCenter'))window.QLNH_ROUTE?.restore();}catch(e){console.warn('Không mở được nội dung trực tiếp:',e);}}
+   window.QLNH_ENG39_REFRESH?.();if(location.href===startupUrl)window.QLNH_ENG39_LINK?.();
  }
  function requestStudentLogin(page){
    pendingTarget=typeof page==='string'&&['activities','attendance','pushPrefs','notificationCenter','ballot','doan','hoi','exams','documents','funds'].includes(page)?page:'home';
