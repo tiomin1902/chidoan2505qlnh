@@ -22,9 +22,9 @@
  function storageDrop(){try{localStorage.removeItem(KEY)}catch(e){}}
  async function request(path,opts={}){
    if(!/^https:\/\//.test(API)||API.includes('REPLACE-WITH'))throw Error('Chưa cấu hình cổng đăng nhập sinh viên trong student-auth-config.js');
-   const {method='GET',data,credential=token}=opts;
+   const {method='GET',data,credential=token,signal}=opts;
    const headers={};if(data!==undefined)headers['content-type']='application/json';if(credential)headers.authorization='Bearer '+credential;
-   let response;try{response=await fetch(API+path,{method,headers,body:data===undefined?undefined:JSON.stringify(data),cache:'no-store',credentials:'omit'});}catch(e){throw Error('Không thể kết nối máy chủ. Kiểm tra mạng và địa chỉ Worker.');}
+   let response;try{response=await fetch(API+path,{method,headers,body:data===undefined?undefined:JSON.stringify(data),cache:'no-store',credentials:'omit',signal});}catch(e){throw Error('Không thể kết nối máy chủ. Kiểm tra mạng và địa chỉ Worker.');}
    const json=await response.json().catch(()=>({message:'Phản hồi máy chủ không hợp lệ'}));
    if(!response.ok){if(response.status===403&&credential&&/Không được cấp quyền|không được cấp quyền/i.test(String(json.message||'')))window.dispatchEvent(new Event('qlnh-acl-denied'));const err=new Error(json.message||'Yêu cầu thất bại');err.status=response.status;throw err;}
    return json;
@@ -74,7 +74,7 @@
  async function loadApp(privateMode){
    const load=async src=>new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=src;script.onload=resolve;script.onerror=()=>reject(Error('Không tải được '+src));document.body.append(script);});
    if(!baseLoaded){
-     for(const src of ['./config.js','./app.js?v=65.0.0','./qlnh-v28-interface.js?v=28.1.0','./news.js?v=25.0.0','./qlnh-notices-v25.js?v=25.0.0','./qlnh-attendance-v63.js?v=63.0.0','./grand-civic-v14.js?v=16.3.1','./qlnh-document-viewer.js?v=23.0.0','./v17-student.js?v=19.7.0','./qlnh-deeplink.js?v=64.0.0','./fund-student.js?v=19.7.0','./eng39.js?v=65.0.0-alpha'])await load(src);
+     for(const src of ['./config.js','./app.js?v=67.1.0','./qlnh-v28-interface.js?v=28.1.0','./news.js?v=67.1.0','./qlnh-notices-v25.js?v=25.0.0','./qlnh-attendance-v63.js?v=63.0.0','./grand-civic-v14.js?v=16.3.1','./qlnh-document-viewer.js?v=67.1.0','./v17-student.js?v=67.1.0','./qlnh-deeplink.js?v=67.1.0','./fund-student.js?v=19.7.0','./eng39.js?v=65.0.0-alpha'])await load(src);
      baseLoaded=true;
    }
    if(privateMode&&!privateLoaded){
@@ -97,6 +97,7 @@
    // Retry once after scripts have loaded; no student token, Push SDK or private API.
    if(typeof window.refresh==='function')await window.refresh(false,true);
    if(typeof window.QLNH_REFRESH_NEWS==='function')await window.QLNH_REFRESH_NEWS();
+   window.QLNH_ROUTE?.restore();
  }
  async function openApp(student){
    if(!Object.prototype.hasOwnProperty.call(student,'allowed'))student=(await request('/api/me')).student;
@@ -112,14 +113,14 @@
    else if(typeof refresh==='function')await refresh(false,true);
    if(window.QLNH_ACL_HAS('news')&&typeof window.QLNH_REFRESH_NEWS==='function')await window.QLNH_REFRESH_NEWS();
    if(window.QLNH_ACL_HAS('exams')||window.QLNH_ACL_HAS('documents'))window.QLNH_V17_REFRESH?.();
-   if(new URL(location.href).searchParams.has('fund')&&typeof window.nav==='function')window.nav('funds');
+   if(new URL(location.href).searchParams.has('fund')&&typeof window.nav==='function')window.nav('funds',false,{restore:true});
    const v17Target=new URL(location.href).searchParams.get('v17');
-   if(['documents','exams'].includes(v17Target)&&typeof window.nav==='function')window.nav(v17Target);
+   if(['documents','exams'].includes(v17Target)&&typeof window.nav==='function')window.nav(v17Target,false,{restore:true});
    if(pendingTarget&&!deepLink&&typeof window.nav==='function'&&!new URL(location.href).searchParams.has('qlnh_doc'))window.nav(pendingTarget);
    pendingTarget=null;
    // Do not consume a direct content route before app scripts and authentication are ready.
    try{await window.QLNH_V192_HANDLE_URL?.(location.href);}catch(e){console.warn('Không mở được nội dung trực tiếp:',e);}
-   window.QLNH_ENG39_REFRESH?.();window.QLNH_ENG39_LINK?.();
+   window.QLNH_ENG39_REFRESH?.();window.QLNH_ENG39_LINK?.();window.QLNH_ROUTE?.restore();
  }
  function requestStudentLogin(page){
    pendingTarget=typeof page==='string'&&['activities','attendance','pushPrefs','notificationCenter','ballot','doan','hoi','exams','documents','funds'].includes(page)?page:'home';

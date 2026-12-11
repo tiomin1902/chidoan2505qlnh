@@ -264,3 +264,5 @@
 @media(prefers-reduced-motion:reduce){
   #notificationCenter .nuInboxItem,#notificationCenter .nuInboxCaret{transition:none!important;}
 }
+
+@media(min-width:1025px){#notificationCenter .content-page-head,#notificationCenter .content-page-body,#notices .content-page-head,#notices .content-page-body{width:100%;max-width:var(--qlnh-wide,100%);padding-inline:var(--qlnh-page-gutter,32px)}}

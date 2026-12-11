@@ -12,8 +12,19 @@ const newestRank=x=>{const d=Date.parse(x?.createdAt||x?.created||x?.updatedAt||
 const metaLine=(label,value)=>hasInfo(value)?`<span class="metaLine"><b>${html(label)}</b>${html(value)}</span>`:'';
 
 function closeMenu(){const d=$('drawer'),shade=$('shade'),btn=$('menuBtn');d?.classList.remove('open');document.body.classList.remove('qlnh-drawer-open');if(shade)shade.hidden=true;btn?.setAttribute('aria-expanded','false');}
-function nav(page,skipAttendanceLoad=false){if(page==='calendar')page='home';if(window.QLNH_STUDENT&&window.QLNH_ACL_PAGE&&!window.QLNH_ACL_PAGE(page)){alert('Tài khoản chưa được cấp quyền truy cập chức năng này.');return;}if(window.QLNH_GUEST&&!['home','class','doan','hoi','news','newsDetail','notices','games'].includes(page)){window.QLNH_GUEST_REQUIRE_LOGIN?.(page);return;}document.querySelectorAll('.page').forEach(n=>n.classList.toggle('current',n.id===page));document.body.setAttribute('data-current-page',page);closeMenu();window.scrollTo({top:0,behavior:'smooth'});window.QLNH_V17_PAGE?.(page);window.QLNH_FUND_PAGE?.(page);window.QLNH_V26_PAGE?.(page);if(page==='attendance'&&window.QLNH_STUDENT&&!skipAttendanceLoad)renderAttendance(true)}
-$('menuBtn').onclick=()=>{$('drawer').classList.add('open');document.body.classList.add('qlnh-drawer-open');$('shade').hidden=false;$('menuBtn').setAttribute('aria-expanded','true');$('closeBtn')?.focus();};$('closeBtn').onclick=closeMenu;$('shade').onclick=closeMenu;document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{if(window.QLNH_GUEST&&b.dataset.guestPrivate){window.QLNH_GUEST_REQUIRE_LOGIN?.(b.dataset.page);return;}nav(b.dataset.page)});
+// V67.1: the public shell owns page history; private tool state never enters URLs.
+const ql671PagePrefix='#qlnh-page-',ql671ToolHashes=new Set(['#qlnh-tools','#qlnh-exam','#qlnh-gpa','#qlnh-gpa-course','#qlnh-gpa-semester','#qlnh-gpa-cumulative','#qlnh-gpa-target']);
+const ql671DeepKeys=['news','activity','series','vote','congress','proposal','results','attendance','qlnh_doc','qlnh_preview','qlnh_exam','v17','v64pub','v40-inbox','birthday','fund','eng39'];
+let ql671Restoring=false;
+function ql671Write(hash,replace=false,extra={}){const u=new URL(location.href);for(const k of ql671DeepKeys)u.searchParams.delete(k);for(const [k,v] of Object.entries(extra))u.searchParams.set(k,v);u.hash=hash;if(u.href===location.href)return;try{history[replace?'replaceState':'pushState']({qlnhRoute:true},'',u.href);}catch(_){/* unavailable history, e.g. sandbox test */}}
+function ql671Restore(pop=false){const h=location.hash;const page=h.startsWith(ql671PagePrefix)?h.slice(ql671PagePrefix.length):ql671ToolHashes.has(h)?'games':null;
+ if(!page&&!h&&!ql671DeepKeys.some(k=>new URL(location.href).searchParams.has(k))&&pop){nav('home',false,{restore:true});return true;}
+ if(!page||!document.getElementById(page)?.classList.contains('page'))return false;
+ ql671Restoring=true;try{if(nav(page,false,{restore:true})!==false&&page==='games')window.QLNH_GAME_OPEN_ROUTE?.();}finally{ql671Restoring=false;}return true;}
+window.QLNH_ROUTE={tool:(h,replace=false)=>{if(document.body.dataset.currentPage==='games'&&(!h||ql671ToolHashes.has(h)))ql671Write(h||ql671PagePrefix+'games',replace);},restore:ql671Restore,news:id=>ql671Write(ql671PagePrefix+'newsDetail',false,{news:id})};
+window.addEventListener('popstate',()=>{if(ql671Restore(true))return;const q=new URL(location.href).searchParams;if(['activity','series','vote','congress','proposal','results','attendance'].some(k=>q.has(k))){v8DeepLinkDone=false;v8OpenDeepLink_();}else if(q.has('fund'))nav('funds',false,{restore:true});});
+function nav(page,skipAttendanceLoad=false,options={}){if(page==='calendar')page='home';if(window.QLNH_STUDENT&&window.QLNH_ACL_PAGE&&!window.QLNH_ACL_PAGE(page)){alert('Tài khoản chưa được cấp quyền truy cập chức năng này.');return false;}if(window.QLNH_GUEST&&!['home','class','doan','hoi','news','newsDetail','notices','games'].includes(page)){window.QLNH_GUEST_REQUIRE_LOGIN?.(page);return false;}if(!document.getElementById(page)?.classList.contains('page'))return false;const oldPage=document.body.dataset.currentPage;document.querySelectorAll('.page').forEach(n=>n.classList.toggle('current',n.id===page));document.body.setAttribute('data-current-page',page);if(!options.restore&&!ql671Restoring&&(oldPage!==page||options.explicit))ql671Write(ql671PagePrefix+page);closeMenu();window.scrollTo({top:0,behavior:'smooth'});window.QLNH_V17_PAGE?.(page);window.QLNH_FUND_PAGE?.(page);window.QLNH_V26_PAGE?.(page);if(page==='attendance'&&window.QLNH_STUDENT&&!skipAttendanceLoad)renderAttendance(true);return true;}
+$('menuBtn').onclick=()=>{$('drawer').classList.add('open');document.body.classList.add('qlnh-drawer-open');$('shade').hidden=false;$('menuBtn').setAttribute('aria-expanded','true');$('closeBtn')?.focus();};$('closeBtn').onclick=closeMenu;$('shade').onclick=closeMenu;document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{if(window.QLNH_GUEST&&b.dataset.guestPrivate){window.QLNH_GUEST_REQUIRE_LOGIN?.(b.dataset.page);return;}nav(b.dataset.page,false,{explicit:true});if(b.dataset.page==='games')window.QLNH_GAME_OPEN_ROUTE?.()});
 // V15: no public JSONP or unauthenticated POST. All data uses secure Worker.
 function jsonp(action,params={}){return window.QLNH.data(action,params)}
 async function write(action,payload){return window.QLNH.write(action,payload)}
@@ -93,7 +104,7 @@ function attendanceStatus(session){
 let attendanceSignature='',attendanceFocusId='',attendanceDrawKey='',attendanceDeepLinkTask=null;
 function attendanceStateSignature(){return JSON.stringify((state?.attendanceSessions||[]).map(s=>[s,attendanceStatus(s)[0]]));}
 function attendanceFocus_(){if(!attendanceFocusId)return;const id=attendanceFocusId;attendanceFocusId='';const card=[...document.querySelectorAll('[data-att-card]')].find(x=>x.dataset.attCard===id);if(card){card.scrollIntoView({block:'center',behavior:'smooth'});card.focus({preventScroll:true});}else{$('attendanceList')?.insertAdjacentHTML('afterbegin','<p class="attendance-empty">Buổi điểm danh này không còn được công khai.</p>');}}
-window.QLNH_ATTENDANCE_OPEN=async id=>{if(window.QLNH_ACL_HAS?.('attendance')===false)return alert('Tài khoản chưa được cấp quyền điểm danh.');if(attendanceDeepLinkTask)return attendanceDeepLinkTask;attendanceDeepLinkTask=(async()=>{attendanceFocusId=id;nav('attendance',true);if(!state||!(state.attendanceSessions||[]).some(s=>String(s.id)===id))await refresh(true,true);await renderAttendance(true);attendanceFocus_();})();try{return await attendanceDeepLinkTask;}finally{attendanceDeepLinkTask=null;}};
+window.QLNH_ATTENDANCE_OPEN=async id=>{if(window.QLNH_ACL_HAS?.('attendance')===false)return alert('Tài khoản chưa được cấp quyền điểm danh.');if(attendanceDeepLinkTask)return attendanceDeepLinkTask;attendanceDeepLinkTask=(async()=>{attendanceFocusId=id;nav('attendance',true,{restore:new URL(location.href).searchParams.get('attendance')===id});if(!state||!(state.attendanceSessions||[]).some(s=>String(s.id)===id))await refresh(true,true);await renderAttendance(true);attendanceFocus_();})();try{return await attendanceDeepLinkTask;}finally{attendanceDeepLinkTask=null;}};
 async function attendanceCompress(file,rotation=0,mirror=false){
  if(!file||!/^image\//i.test(file.type||''))throw Error('Vui lòng chọn một tệp hình ảnh.');
  const image=await new Promise((resolve,reject)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{URL.revokeObjectURL(url);resolve(img)};img.onerror=()=>{URL.revokeObjectURL(url);reject(Error('Không đọc được ảnh.'))};img.src=url;});
@@ -363,7 +374,7 @@ function v8OpenDeepLink_(){
  const activityId=q.get('activity'),seriesId=q.get('series');
  if(activityId||seriesId){
    v8DeepLinkDone=true;
-   nav('activities');
+   nav('activities',false,{restore:true});
    const cards=[...document.querySelectorAll('#activityList [data-activity-id],#activityList [data-series-id]')];
    const card=cards.find(el=>activityId?el.dataset.activityId===activityId:el.dataset.seriesId===seriesId);
    if(card){
@@ -376,7 +387,7 @@ function v8OpenDeepLink_(){
  const branch=q.get('vote')||q.get('congress')||q.get('proposal')||q.get('results');
  if(!['ChiHoi','ChiDoan'].includes(branch))return;
  v8DeepLinkDone=true;const p=branch==='ChiHoi'?'ch':'cd',page=branch==='ChiHoi'?'hoi':'doan';
- if(typeof nav==='function')nav(page);
+ if(typeof nav==='function')nav(page,false,{restore:true});
  if(q.get('vote')&&state.voteStatus?.[branch]?.open&&state.voteStatus?.[branch]?.visible!==false){
   const people=state.ballotCandidates?.[branch]||[];
   if(people.length)openBallotPage(branch,state.config?.[p+'_dotBauCu'],people);

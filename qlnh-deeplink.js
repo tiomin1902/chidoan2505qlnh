@@ -8,23 +8,23 @@
   async function handle(raw){
     const u=normalize(raw||location.href);if(!u)return false;
     if(!window.QLNH?.authToken||window.QLNH_GUEST)return false;
-    if(validId(u.searchParams.get('v64pub'))){window.nav?.('notificationCenter');return true;}
-    if(u.searchParams.get('v40-inbox')==='1'||u.searchParams.get('birthday')==='1'){window.nav?.('notificationCenter');return true;}
+    if(validId(u.searchParams.get('v64pub'))){window.nav?.('notificationCenter',false,{restore:true});return true;}
+    if(u.searchParams.get('v40-inbox')==='1'||u.searchParams.get('birthday')==='1'){window.nav?.('notificationCenter',false,{restore:true});return true;}
     const attId=u.searchParams.get('attendance');if(validId(attId)&&typeof window.QLNH_ATTENDANCE_OPEN==='function'){await window.QLNH_ATTENDANCE_OPEN(attId);return true;}
     const docId=u.searchParams.get('qlnh_doc'),examId=u.searchParams.get('qlnh_exam');
     if(validId(docId)){
-      window.nav?.('documents');
+      window.nav?.('documents',false,{restore:true});
       if(typeof window.QLNH_V192_OPEN_DOC!=='function')return false;
       await window.QLNH_V192_OPEN_DOC(docId,{preview:u.searchParams.get('qlnh_preview')==='1'});
       return true;
     }
     if(validId(examId)){
-      window.nav?.('exams');
+      window.nav?.('exams',false,{restore:true});
       if(typeof window.QLNH_V192_FOCUS_EXAM==='function')await window.QLNH_V192_FOCUS_EXAM(examId);
       return true;
     }
-    if(u.searchParams.get('v17')==='documents'){window.nav?.('documents');return true;}
-    if(u.searchParams.get('v17')==='exams'){window.nav?.('exams');return true;}
+    if(u.searchParams.get('v17')==='documents'){window.nav?.('documents',false,{restore:true});return true;}
+    if(u.searchParams.get('v17')==='exams'){window.nav?.('exams',false,{restore:true});return true;}
     return false;
   }
   window.QLNH_V192_HANDLE_URL=async raw=>{if(navigating)return false;navigating=true;try{return await handle(raw);}finally{navigating=false;}};
@@ -36,5 +36,5 @@
     // Preserve existing routing for news, activities, elections, congresses, etc.
     location.assign(u.href);return true;
   };
-  window.addEventListener('popstate',()=>{window.QLNH_V192_HANDLE_URL(location.href).catch(console.warn);});
+  window.addEventListener('popstate',()=>{if(location.hash.startsWith('#qlnh-page-')||/^#qlnh-(?:tools|exam|gpa(?:-(?:course|semester|cumulative|target))?)$/.test(location.hash))return;window.QLNH_V192_HANDLE_URL(location.href).catch(console.warn);});
 })();

@@ -4,7 +4,7 @@
 (()=>{'use strict';
  const PDFJS='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs';
  const PDFWORKER='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.worker.min.mjs';
- let opened=null,pdfLibPromise=null;
+ let opened=null,pdfLibPromise=null;window.QLNH_V192_CLOSE_DOCUMENT=()=>opened?.close();
  const loadLib=()=>{if(!pdfLibPromise)pdfLibPromise=import(PDFJS).then(mod=>{mod.GlobalWorkerOptions.workerSrc=PDFWORKER;return mod;}).catch(e=>{pdfLibPromise=null;throw e;});return pdfLibPromise;};
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const css=document.createElement('link');css.rel='stylesheet';css.href='./qlnh-document-viewer.css?v=19.2.0';const themeCSS=document.querySelector('link[href*="christmas-colors.css"]');if(themeCSS)themeCSS.before(css);else document.head.append(css);
@@ -29,7 +29,7 @@
     for(const name of ['prev','next','minus','plus','fit'])buttons[name].disabled=!pdf||(name==='prev'&&currentPage<=1)||(name==='next'&&currentPage>=numPages);
   };
   function close(){
-    if(!alive)return;alive=false;
+    if(!alive)return;alive=false;if(opened?.close===close)opened=null;
     observer?.disconnect();if(scrollFn)body.removeEventListener('scroll',scrollFn);
     document.removeEventListener('keydown',stopKeys);
     for(const node of pageNodes){if(node?.renderTask)try{node.renderTask.cancel();}catch(_){}}
@@ -105,7 +105,7 @@
    }else if(mime.startsWith('image/')){
      objectUrl=URL.createObjectURL(blob);body.replaceChildren();const img=document.createElement('img');img.className='qdr-image';img.alt=title;img.src=objectUrl;body.append(img);setText(counter,'Hình ảnh');
    }else if(mime==='text/plain'){
-     const txt=await blob.text();body.replaceChildren();const pre=document.createElement('pre');pre.className='qdr-text';pre.textContent=txt;body.append(pre);setText(counter,'Văn bản');
+     const txt=await blob.text();if(!alive)return;body.replaceChildren();const pre=document.createElement('pre');pre.className='qdr-text';pre.textContent=txt;body.append(pre);setText(counter,'Văn bản');
    }else{
      setStatus('Định dạng này chưa có bộ đọc tích hợp an toàn. Vui lòng quay lại và tải xuống nếu tài liệu cho phép.');setText(counter,'Không hỗ trợ xem trước');
    }

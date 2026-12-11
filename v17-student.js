@@ -32,35 +32,38 @@
  const q=state.search.toLowerCase(),rows=state.docs.filter(x=>(state.cat==='Tất cả'||x.group===state.cat)&&(!q||[x.title,x.group,x.category,x.description,x.course,x.issuer].join(' ').toLowerCase().includes(q)));
  box.innerHTML=rows.length?rows.map(x=>`<article class="v17-docitem"><div class="v17-docicon" aria-hidden="true">▤</div><div><div class="v17-kicker">${esc(x.group)} · ${esc(x.category)}</div><h3>${esc(x.title)}</h3><p>${esc(x.course||x.issuer||'')}${x.archived?' · Tài liệu lưu trữ':''}</p></div><button type="button" data-v17-docid="${esc(x.id)}" aria-label="Mở ${esc(x.title)}">Xem →</button></article>`).join(''):'<p class="v17-empty">Không có tài liệu phù hợp hoặc bạn chưa được cấp quyền.</p>';
  box.querySelectorAll('[data-v17-docid]').forEach(b=>b.onclick=()=>openDoc(b.dataset.v17Docid));}
- async function rawFile(doc,mode){const origin=String(window.QLNH_GATEWAY_URL||'').replace(/\/$/,''); // Authenticated Worker only, never Apps Script direct.
- if(!/^https:\/\//.test(origin))throw Error('Chưa xác định URL Worker cho tải file.');
- const res=await fetch(origin+'/api/v17/doc-file?id='+encodeURIComponent(doc.id)+'&mode='+encodeURIComponent(mode),{headers:{authorization:'Bearer '+window.QLNH.authToken},cache:'no-store'});
- if(!res.ok){const data=await res.json().catch(()=>({}));throw Error(data.message||'Không thể mở tài liệu');}
- return res.blob();
+ const effectLabel=x=>({active:'Đang có hiệu lực',inactive:'Không còn hiệu lực',expired:'Hết hiệu lực',archived:'Đã lưu trữ',draft:'Bản nháp',published:'Đã công bố',pending:'Chờ xử lý',revoked:'Đã thu hồi',unknown:'Chưa xác định',replaced:'Đã được thay thế',upcoming:'Chưa có hiệu lực',not_applicable:'Không áp dụng'})[String(x||'').toLowerCase()]||(/[\u00c0-\u1ef9]/.test(String(x||''))?String(x):'Chưa xác định');
+ const extensions={'application/pdf':'.pdf','application/msword':'.doc','application/vnd.ms-excel':'.xls','application/vnd.ms-powerpoint':'.ppt','application/vnd.openxmlformats-officedocument.wordprocessingml.document':'.docx','application/vnd.openxmlformats-officedocument.presentationml.presentation':'.pptx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':'.xlsx','image/png':'.png','image/jpeg':'.jpg','image/webp':'.webp','text/plain':'.txt'};
+ const previewable=m=>m==='application/pdf'||m==='text/plain'||['image/png','image/jpeg','image/webp'].includes(m);
+ let docGeneration=0,docRequest=null,fileRequest=null;
+ function cancelDoc(clear=true){docGeneration++;docRequest?.abort();fileRequest?.abort();docRequest=null;fileRequest=null;window.QLNH_V192_CLOSE_DOCUMENT?.();if(clear){state.doc=null;const area=$('v17DocDetail');if(area){area.hidden=true;area.replaceChildren();}}}
+ function fileError(status,data){const messages={DOC_DENIED:'Bạn không có quyền truy cập tài liệu này.',DOC_SOURCE:'Không thể đọc tệp từ kho tài liệu riêng tư.',DOC_MISSING:'Tài liệu hiện không còn khả dụng.',DOC_INVALID:'Nội dung tệp không hợp lệ.',DOC_CHANGED:'Tài liệu vừa thay đổi. Vui lòng mở lại.',DOC_DRIVE_CONFIG:'Kho tài liệu lớn chưa sẵn sàng. Vui lòng báo quản trị viên.',DOC_DRIVE_AUTH:'Chưa kết nối được kho tài liệu lớn. Vui lòng báo quản trị viên.',DOC_DRIVE_ACCESS:'Kho tài liệu không cấp quyền đọc tệp. Vui lòng báo quản trị viên.',DOC_PREVIEW_UNSUPPORTED:'Định dạng này chưa hỗ trợ xem trước. Bạn có thể tải về nếu được phép.',DOC_LIMIT:'Tệp vượt giới hạn phân phối hiện tại.'};const msg=messages[data?.code]||({401:'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.',403:'Bạn không có quyền truy cập tài liệu này.',404:'Không tìm thấy tệp tài liệu.',413:'Tệp vượt giới hạn phân phối hiện tại.',415:'Định dạng này chưa hỗ trợ xem trước.',429:'Có quá nhiều yêu cầu. Vui lòng thử lại sau.',503:'Kho tài liệu chưa sẵn sàng. Vui lòng báo quản trị viên.',504:'Quá trình tải tài liệu mất nhiều thời gian. Vui lòng thử lại.'})[status]||'Không thể truy xuất tài liệu lúc này. Vui lòng thử lại.';const rid=/^[a-f0-9-]{36}$/i.test(data?.requestId||'')?' (Mã hỗ trợ: '+data.requestId+')':'';return Error(msg+rid);}
+ function filenameFrom(res,d,mime){const disp=res.headers.get('content-disposition')||'';let name='';const utf=disp.match(/filename\*=UTF-8''([^;]+)/i);try{if(utf)name=decodeURIComponent(utf[1]);}catch(_){}if(!name){const simple=disp.match(/filename="([^"\r\n]+)"/i);name=simple?.[1]||d.title||'tai-lieu';}name=String(name).replace(/[\x00-\x1f\x7f\\/:*?"<>|]/g,'_').trim().slice(0,180)||'tai-lieu';const suffix=extensions[mime]||'';if(suffix&&!name.toLowerCase().endsWith(suffix)&&!(mime==='image/jpeg'&&/\.jpeg$/i.test(name)))name+=suffix;return name;}
+ async function verifyBlob(blob,mime){if(!blob.size)throw Error('Nội dung tệp trống hoặc không hợp lệ.');const a=new Uint8Array(await blob.slice(0,1024).arrayBuffer());const str=new TextDecoder().decode(a);const zip=()=>a[0]===80&&a[1]===75&&a[2]===3&&a[3]===4;const valid=mime==='application/pdf'?str.includes('%PDF-'):mime==='image/png'?[137,80,78,71,13,10,26,10].every((x,i)=>a[i]===x):mime==='image/jpeg'?a[0]===255&&a[1]===216&&a[2]===255:mime==='image/webp'?str.slice(0,4)==='RIFF'&&str.slice(8,12)==='WEBP':mime.includes('openxmlformats')?zip():['application/msword','application/vnd.ms-excel','application/vnd.ms-powerpoint'].includes(mime)?[208,207,17,224,161,177,26,225].every((x,i)=>a[i]===x):mime==='text/plain'?!/^\s*(?:<!doctype\s+html|<html\b|<\?xml)/i.test(str):false;if(!valid)throw Error('Nội dung tệp không đúng định dạng.');}
+ async function rawFile(doc,mode,signal){const origin=String(window.QLNH_GATEWAY_URL||'').replace(/\/$/,'');
+  if(!/^https:\/\//.test(origin)||!authorized())throw Error('Vui lòng đăng nhập để truy cập tài liệu.');
+  let res;try{res=await fetch(origin+'/api/v17/doc-file?id='+encodeURIComponent(doc.id)+'&mode='+encodeURIComponent(mode),{headers:{authorization:'Bearer '+window.QLNH.authToken},cache:'no-store',credentials:'omit',signal});}catch(e){if(signal.aborted)throw e;throw Error('Không thể kết nối. Vui lòng kiểm tra mạng và thử lại.');}
+  if(!res.ok){const data=await res.json().catch(()=>({}));throw fileError(res.status,data);}
+  let mime=(res.headers.get('content-type')||'').split(';')[0].toLowerCase();
+  // Transitional support for old Worker download responses only: use verified extension from server filename.
+  if(mime==='application/octet-stream'&&mode==='download'){const name=filenameFrom(res,doc,'').toLowerCase();mime=Object.keys(extensions).find(k=>name.endsWith(extensions[k]))||(name.endsWith('.jpeg')?'image/jpeg':'');}
+  if(!extensions[mime]||res.status!==200)throw Error('Phản hồi tài liệu không hợp lệ.');
+  if(mode==='preview'&&!previewable(mime))throw Error('Định dạng này chưa hỗ trợ xem trước. Bạn có thể tải về nếu được phép.');
+  const blob=await res.blob(),length=res.headers.get('x-qlnh-file-size')||res.headers.get('content-length');if(length!==null&&/^\d+$/.test(length)&&!res.headers.get('content-encoding')&&Number(length)!==blob.size)throw Error('Tệp tải chưa đầy đủ. Vui lòng thử lại.');
+  await verifyBlob(blob,mime);return {blob:blob.type===mime?blob:new Blob([blob],{type:mime}),mime,name:filenameFrom(res,doc,mime)};
  }
- async function openDoc(id,opts={}){const area=$('v17DocDetail');if(!area||!authorized())return;try{const r=await api('doc?id='+encodeURIComponent(id));const d=r.item;if(!r?.success||!d)throw Error(r?.message||'Tài liệu không khả dụng hoặc bạn không có quyền xem.');state.doc=d;area.hidden=false;area.innerHTML=`<div class="v17-kicker">${esc(d.group)} · ${esc(d.category)}</div><h2>${esc(d.title)}</h2><p>${esc(d.description||'')}</p>${d.archived?'<p class="v17-tag warn">Tài liệu lưu trữ</p>':''}<div class="v17-meta"><span><b>Nguồn ban hành:</b> ${esc(d.issuer||'Chưa cung cấp')}</span><span><b>Số, ký hiệu:</b> ${esc(d.number||'Không có')}</span><span><b>Học phần:</b> ${esc(d.course||'Không áp dụng')}</span><span><b>Tình trạng hiệu lực:</b> ${esc(d.effect||'Chưa xác định')}</span></div><div class="v17-form-actions">${d.preview?'<button type="button" id="v17Preview">Xem trước</button>':''}${d.download?'<button type="button" id="v17Download">Tải về</button>':''}<button type="button" class="v17-secondary" id="v17DocClose">Đóng</button></div><div id="v17FileArea" aria-live="polite"></div>`;
- $('v17DocClose').onclick=()=>{area.hidden=true;area.replaceChildren();};if(d.preview)$('v17Preview').onclick=()=>showFile(d,'preview');if(d.download)$('v17Download').onclick=()=>showFile(d,'download');area.scrollIntoView({behavior:'smooth',block:'start'});
+ async function openDoc(id,opts={}){const area=$('v17DocDetail');if(!area||!authorized())return;cancelDoc();const gen=docGeneration;const controller=new AbortController();docRequest=controller;try{const r=await api('doc?id='+encodeURIComponent(id),{signal:controller.signal});if(gen!==docGeneration||controller.signal.aborted||!authorized())return;const d=r.item;if(!r?.success||!d)throw Error('Tài liệu không khả dụng hoặc bạn không có quyền xem.');state.doc=d;area.hidden=false;area.innerHTML=`<div class="v17-kicker">${esc(d.group)} · ${esc(d.category)}</div><h2>${esc(d.title)}</h2><p>${esc(d.description||'')}</p>${d.archived?'<p class="v17-tag warn">Tài liệu lưu trữ</p>':''}<div class="v17-meta"><span><b>Nguồn ban hành:</b> ${esc(d.issuer||'Chưa cung cấp')}</span><span><b>Số, ký hiệu:</b> ${esc(d.number||'Không có')}</span><span><b>Học phần:</b> ${esc(d.course||'Không áp dụng')}</span><span><b>Tình trạng hiệu lực:</b> ${esc(effectLabel(d.effect))}</span></div><div class="v17-form-actions">${d.preview?'<button type="button" id="v17Preview">Xem trước</button>':''}${d.download?'<button type="button" id="v17Download">Tải về</button>':''}<button type="button" class="v17-secondary" id="v17DocClose">Đóng</button></div><div id="v17FileArea" aria-live="polite"></div>`;
+ $('v17DocClose').onclick=()=>cancelDoc();if(d.preview)$('v17Preview').onclick=()=>showFile(d,'preview');if(d.download)$('v17Download').onclick=()=>showFile(d,'download');area.scrollIntoView({behavior:'smooth',block:'start'});
  if(opts.preview&&d.preview)await showFile(d,'preview');
- }catch(e){setStatus('v17DocsStatus',e.message);}}
- async function showFile(d,mode){
- const zone=$('v17FileArea');zone.textContent='Đang mở file...';
- try{
-  const blob=await rawFile(d,mode);
-  if(mode==='preview'){
-   zone.textContent='';
-   if(typeof window.QLNH_V192_VIEW_DOCUMENT!=='function')throw Error('Trình xem tài liệu chưa tải được. Vui lòng tải lại ứng dụng.');
-   await window.QLNH_V192_VIEW_DOCUMENT(blob,{title:d.title,mime:blob.type});
-   return;
-  }
-  const url=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=url;
-  const suffix=({'application/pdf':'.pdf','application/vnd.openxmlformats-officedocument.wordprocessingml.document':'.docx','application/vnd.openxmlformats-officedocument.presentationml.presentation':'.pptx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':'.xlsx','image/png':'.png','image/jpeg':'.jpg','text/plain':'.txt'})[blob.type]||'';
-  a.download=d.title.replace(/[\\/:*?"<>|]/g,'_').slice(0,100)+(suffix&&!d.title.toLowerCase().endsWith(suffix)?suffix:'');
-  document.body.append(a);a.click();a.remove();
-  zone.textContent='Đã yêu cầu tải file.';
-  setTimeout(()=>URL.revokeObjectURL(url),60000);
- }catch(e){zone.textContent=e.message||'Không thể mở file';}
- }
+ }catch(e){if(gen===docGeneration)setStatus('v17DocsStatus',e.message||'Không thể mở tài liệu.');}finally{if(docRequest===controller)docRequest=null;}}
+ async function showFile(d,mode){const zone=$('v17FileArea');if(!zone||state.doc!==d||fileRequest)return;
+ const gen=docGeneration,controller=new AbortController();fileRequest=controller;let timedOut=false;const timer=setTimeout(()=>{timedOut=true;controller.abort();},180000);
+ const buttons=[$('v17Preview'),$('v17Download')].filter(Boolean);buttons.forEach(b=>b.disabled=true);zone.textContent='Đang tải tài liệu…';
+ try{const {blob,mime,name}=await rawFile(d,mode,controller.signal);if(gen!==docGeneration||!authorized()||controller.signal.aborted)return;
+ if(mode==='preview'){zone.textContent='';if(typeof window.QLNH_V192_VIEW_DOCUMENT!=='function')throw Error('Trình xem tài liệu chưa sẵn sàng. Vui lòng tải lại ứng dụng.');await window.QLNH_V192_VIEW_DOCUMENT(blob,{title:d.title,mime});return;}
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();zone.textContent='Đã yêu cầu trình duyệt tải tài liệu.';setTimeout(()=>URL.revokeObjectURL(url),60000);
+ }catch(e){if(gen===docGeneration&&(!controller.signal.aborted||timedOut)){zone.textContent=timedOut?'Quá trình tải tài liệu mất nhiều thời gian. Vui lòng thử lại.':e.message||'Không thể truy xuất tài liệu.';const retry=document.createElement('button');retry.type='button';retry.className='v17-secondary';retry.textContent='Thử lại';retry.style.marginInlineStart='8px';retry.onclick=()=>showFile(d,mode);zone.append(' ',retry);}}
+ finally{clearTimeout(timer);if(fileRequest===controller){fileRequest=null;buttons.forEach(b=>b.disabled=false);}}}
  // One authenticated document ID from push / notification center / shared link.
  window.QLNH_V192_OPEN_DOC=(id,opts)=>openDoc(id,opts||{});
  // Focus exam after loading private schedule without disclosing another student's assignments.
@@ -71,8 +74,8 @@
   if(card){card.scrollIntoView({behavior:'smooth',block:'center'});card.classList.add('v192-highlight');setTimeout(()=>card.classList.remove('v192-highlight'),2400);}
   else setStatus('v17ExamsStatus','Môn thi này chưa được công bố hoặc không còn khả dụng.');
  };
- function onPage(page){if(!authorized())return;if(page==='exams')loadExams();if(page==='documents')loadDocs();if(page==='home')loadExams();}
- window.QLNH_V17_PAGE=onPage;
+ function onPage(page){if(page!=='documents')cancelDoc();if(!authorized())return;if(page==='exams')loadExams();if(page==='documents')loadDocs();if(page==='home')loadExams();}
+ window.QLNH_V17_PAGE=onPage;window.addEventListener('pagehide',()=>cancelDoc());new MutationObserver(()=>{if(!authorized()&&state.doc)cancelDoc();}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
  const setup=()=>{document.querySelectorAll('[data-v17-examtab]').forEach(b=>b.onclick=()=>{state.examTab=b.dataset.v17Examtab;document.querySelectorAll('[data-v17-examtab]').forEach(x=>x.classList.toggle('selected',x===b));renderExams();});$('v17DocSearch')?.addEventListener('input',e=>{state.search=e.target.value.trim();renderDocs();});};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();
  window.QLNH_V17_REFRESH=()=>{if(authorized()){loadExams();loadDocs();}};

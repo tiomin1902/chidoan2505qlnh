@@ -76,8 +76,8 @@ function attachmentArea(item){
 }
 async function openDetail(id,push){
  if(!/^TIN_[A-Z0-9_-]{6,80}$/.test(id))return;
- nav('newsDetail');const view=$n('newsDetailBody');view.replaceChildren(el('p','news-loading','Đang tải bài viết...'));
- if(push){const u=new URL(window.location.href);u.searchParams.set('news',id);history.pushState({news:id},'',u.pathname+u.search+u.hash);}
+ nav('newsDetail',false,{restore:true});const view=$n('newsDetailBody');view.replaceChildren(el('p','news-loading','Đang tải bài viết...'));
+ if(push){if(window.QLNH_ROUTE)window.QLNH_ROUTE.news(id);else{const u=new URL(window.location.href);u.searchParams.set('news',id);history.pushState({news:id},'',u.pathname+u.search+u.hash);}}
  try{const r=await jsonp('newsDetail',{id});if(!r.success||!r.item)throw Error(r.message||'Không tìm thấy bài viết');
  const item=r.item;view.replaceChildren();
  const top=el('div','news-article-heading');top.append(el('p','news-article-unit',heading(item)));if(item.important)top.append(el('p','news-important','QUAN TRỌNG'));top.append(el('h1','',item.title));top.append(el('p','news-article-time','Ngày đăng: '+dateTime(item.publishedAt)));view.append(top);
@@ -87,14 +87,14 @@ async function openDetail(id,push){
  const actions=el('div','news-detail-actions');const copy=el('button','news-share','Sao chép liên kết bài viết');copy.onclick=async()=>{const u=new URL(location.href);u.searchParams.set('news',id);try{await navigator.clipboard.writeText(u.href);copy.textContent='Đã sao chép liên kết';}catch(e){prompt('Sao chép đường dẫn:',u.href);}};actions.append(copy);view.append(actions);
  }catch(e){view.replaceChildren(el('p','news-empty','Không thể đọc bài viết. Bài có thể đã bị ẩn, lưu trữ hoặc chưa được công bố.'));}
 }
-function backList(){const u=new URL(location.href);u.searchParams.delete('news');history.replaceState({},'',u.pathname+u.search+u.hash);navNews();}
+function backList(){if(window.QLNH_ROUTE){navNews();return;}const u=new URL(location.href);u.searchParams.delete('news');history.replaceState({},'',u.pathname+u.search+u.hash);navNews();}
 $n('newsDetailBack').onclick=backList;
 $n('newsLoadMore').onclick=()=>{page++;loadList(true);};
 document.querySelectorAll('[data-news-unit]').forEach(b=>b.onclick=()=>setUnit(b.dataset.newsUnit));
 document.querySelectorAll('[data-news-kind]').forEach(b=>b.onclick=()=>setKind(b.dataset.newsKind));
 $n('newsSearch').oninput=e=>{clearTimeout(searchTimer);q=e.target.value.trim();searchTimer=setTimeout(()=>loadList(),300);};
 document.querySelectorAll('[data-page="news"]').forEach(b=>b.addEventListener('click',()=>{loadList();}));
-window.addEventListener('popstate',()=>{const id=new URL(location.href).searchParams.get('news');if(id)openDetail(id,false);else if($n('newsDetail').classList.contains('current'))navNews();});
+window.addEventListener('popstate',()=>{const id=new URL(location.href).searchParams.get('news');if(id)openDetail(id,false);else if(!window.QLNH_ROUTE&&$n('newsDetail').classList.contains('current'))navNews();});
 const id=new URL(location.href).searchParams.get('news');if(id)openDetail(id,false);
 window.QLNH_REFRESH_NEWS=()=>Promise.all([loadHome(),loadList(false)]);
 loadHome();
