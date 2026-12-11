@@ -1,0 +1,99 @@
+/* source: fund-student.css */
+/* 2505QLNH V19.4 · responsive private fund */
+#fundStudentRoot{max-width:1060px;margin:0 auto;color:#23364b}#fundStudentRoot button{cursor:pointer}.fund-student-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.fund-student-tabs button{border:1px solid #d7d6d0;background:#fff;border-radius:12px;padding:12px 20px;color:#253d55;font-weight:700}.fund-student-tabs button.selected{background:#183858;color:white}.fund-student-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}.fund-student-metrics>div,.fund-personal{background:#fbf8f2;border:1px solid #e2d8c6;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}.fund-student-metrics small,.fund-personal small{color:#667084}.fund-student-metrics strong{font-size:1.7rem}.fund-balance{grid-column:1/-1}.fund-balance strong{font-size:2.2rem}.fund-student-select,.fund-student-controls label,.fund-student-report label{display:flex;flex-direction:column;gap:8px;font-weight:650}.fund-student-select select,.fund-student-controls select,.fund-student-controls input,.fund-student-report textarea{min-height:42px;border:1px solid #cbd2d8;border-radius:10px;padding:9px 11px;background:white;color:#213449;font:inherit}.fund-student-controls{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:20px 0}.fund-student-people{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:10px}.fund-student-person,.fund-student-item{border:1px solid #e2e3e6;background:#fff;border-radius:12px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}.fund-student-person div,.fund-student-item div{display:flex;flex-direction:column;gap:5px}.fund-student-person small,.fund-student-item small{font-size:.79rem;color:#667181}.fund-state{font-size:.8rem;font-weight:700;padding:7px 10px;border-radius:99px;white-space:nowrap;background:#eef0f3;color:#566171}.fund-state.paid{background:#e5f5ec;color:#196b46}.fund-state.partial{background:#fff2d5;color:#946013}.fund-state.unpaid{background:#f1f2f4;color:#48576c}.fund-student-item{margin:10px 0}.fund-in{color:#17724c}.fund-out{color:#ac3434}.fund-student-report{margin:24px 0;padding:18px;border:1px solid #dcd9d2;border-radius:12px}.fund-student-report summary{font-weight:700;cursor:pointer}.fund-student-report form{display:flex;flex-direction:column;gap:10px}.fund-student-report button{background:#173858;color:#fff;border:0;border-radius:10px;padding:12px}.fund-student-replies>div{border-left:3px solid #b28a45;padding:10px;margin:12px 0;background:#f9f8f5}.fund-student-updated,.fund-student-footnote{color:#667082;font-size:.84rem;margin:18px 0}.fund-student-updated button{margin-left:8px;border:0;text-decoration:underline;background:transparent;color:#19497b}.fund-student-error{color:#ae2424}@media(max-width:560px){.fund-student-controls{grid-template-columns:1fr}.fund-student-people{grid-template-columns:1fr}.fund-student-person{align-items:flex-start;flex-wrap:wrap}.fund-student-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.fund-student-metrics>div{padding:10px}.fund-student-metrics strong{font-size:1.34rem}.fund-balance strong{font-size:1.8rem}.fund-student-tabs button{flex:1}}
+
+/* V19.6 grouped income/expense activity cards */
+.fund-student-activity{border:1px solid #e1dacb;border-radius:14px;background:#fffdf8;margin:14px 0;overflow:hidden}.fund-student-activity summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px;background:#fbf6e9;cursor:pointer;color:#243951}.fund-student-activity summary div{display:grid;gap:4px}.fund-student-activity summary small{font-size:.8rem;color:#687285}.fund-student-activity summary span{font-weight:750;white-space:nowrap}.fund-student-activity>p{padding:0 16px}.fund-student-activity-rows{padding:0 16px}.fund-student-activity-rows>div{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid #f0eee7;padding:11px 0}.fund-student-activity-rows>div span{display:flex;flex-direction:column;gap:4px}.fund-student-activity-rows small{font-size:.79rem;color:#647083}.fund-student-activity-rows b{white-space:nowrap}.fund-student-activity-totals{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:15px 16px;background:#f6f2e9}.fund-student-activity-totals span{font-size:.9rem}@media(max-width:560px){.fund-student-activity summary,.fund-student-activity-totals{padding:12px}.fund-student-activity-totals{display:grid;gap:7px}}
+
+/* V19.7 · Clear, prominent personalized period status. */
+.fund-personal{background:linear-gradient(135deg,#fffefb,#fff8e9);border:2px solid #e3c88e;border-radius:18px;padding:clamp(18px,3vw,28px);gap:14px;box-shadow:0 6px 20px #68501b0c}
+.fund-personal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.fund-personal-head>small{font-weight:700;color:#755626;font-size:.85rem}
+.fund-personal-caption{font-weight:800;font-size:.78rem;letter-spacing:.055em;color:#674e27}
+.fund-personal-status.fund-state{display:block;align-self:stretch;width:100%;box-sizing:border-box;border-radius:13px;padding:15px 16px;font-size:clamp(1.35rem,4.3vw,2rem);line-height:1.3;font-weight:850;white-space:normal;text-align:center}
+.fund-personal-name{margin:0;font-size:1rem;font-weight:650;color:#394861}
+.fund-personal-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fund-personal-totals>div{background:#fff;border:1px solid #eee1c8;border-radius:12px;padding:12px;display:grid;gap:5px;min-width:0}
+.fund-personal-totals strong{font-size:clamp(1rem,2.7vw,1.35rem);overflow-wrap:anywhere;color:#1f354c}
+.fund-personal-note{margin:0;color:#9c4f23;font-size:.85rem}
+@media(max-width:560px){.fund-personal-totals{gap:6px}.fund-personal-totals>div{padding:9px 7px}.fund-personal-totals small{font-size:.69rem}.fund-personal-totals strong{font-size:.96rem}}
+
+/* source: site-music.css */
+/* V23.4 | Single component; base tokens inherit the website's active theme. */
+#qlnhMusicWidget{--music-surface:var(--surface,#fff);--music-soft:var(--ivory,#f7f4ee);--music-ink:var(--ink,#1c2c46);--music-muted:var(--muted,#657283);--music-primary:var(--red,#b10b17);--music-border:var(--line,#e7dcca);--music-accent:var(--gold,#b99142);--music-display:var(--serif,Georgia,serif);--music-ui:var(--sans,system-ui,sans-serif);position:fixed;right:max(15px,env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));z-index:500;width:max-content;max-width:calc(100vw - 30px);color:var(--music-ink);font:13px/1.45 var(--music-ui);text-align:left}
+html.theme-2011 #qlnhMusicWidget{--music-surface:#fff8fa;--music-soft:var(--th-pink);--music-primary:var(--th-burgundy);--music-border:#deb4c4;--music-accent:var(--th-rose);--music-display:var(--qlnh-type-display)}
+html.theme-christmas #qlnhMusicWidget{--music-surface:var(--x-surface);--music-soft:var(--x-soft);--music-primary:var(--x-red);--music-border:var(--x-gold);--music-ink:var(--x-deep);--music-accent:var(--x-gold-ink);--music-display:var(--serif)}
+#qlnhMusicWidget *,#qlnhMusicWidget *::before,#qlnhMusicWidget *::after{box-sizing:border-box}
+#qlnhMusicWidget[hidden],#qlnhMusicWidget [hidden]{display:none!important}
+#qlnhMusicWidget .music234-panel{width:min(340px,calc(100vw - 30px));max-height:calc(100dvh - 125px);overflow:auto;margin:0 0 8px auto;padding:16px;border:1px solid var(--music-border);border-radius:18px;background:var(--music-surface);color:var(--music-ink);box-shadow:0 12px 36px #19202c24}
+#qlnhMusicWidget .music234-head,#qlnhMusicWidget .music234-track,#qlnhMusicWidget .music234-volume,#qlnhMusicWidget .music234-actions{display:flex;align-items:center;gap:10px;min-width:0}
+#qlnhMusicWidget .music234-head{justify-content:space-between;font-size:10px;font-weight:800;letter-spacing:.10em;color:var(--music-primary);margin-bottom:12px}
+#qlnhMusicWidget .music234-track{align-items:flex-start}
+#qlnhMusicWidget .music234-art{display:grid;place-items:center;width:48px;height:48px;flex:0 0 48px;background:var(--music-soft);border:1px solid var(--music-border);border-radius:11px;color:var(--music-primary);font-size:22px}
+#qlnhMusicWidget .music234-info{flex:1;min-width:0}
+#qlnhMusicWidget #qlnhMusicTitle{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere;font-family:var(--music-display)!important;font-weight:700;font-size:17px;line-height:1.3;color:var(--music-ink);margin:0 0 6px}
+#qlnhMusicWidget #qlnhMusicStatus{margin:0;font-size:11px;line-height:1.4;overflow-wrap:anywhere;color:var(--music-muted)}
+#qlnhMusicWidget .music234-controls{display:flex;justify-content:center;align-items:center;gap:12px;margin:14px 0}
+#qlnhMusicWidget button{appearance:none;cursor:pointer;touch-action:manipulation;box-shadow:none!important;font-size:15px!important;font-weight:700!important;line-height:1!important;text-align:center;white-space:nowrap;border:1px solid var(--music-border)!important;background:var(--music-surface)!important;color:var(--music-primary)!important;padding:0!important;margin:0!important;min-width:0!important;min-height:0!important;transition:background .15s ease;flex:none}
+#qlnhMusicWidget .music234-icon,#qlnhMusicWidget .music234-play{display:grid!important;place-items:center;width:44px!important;height:44px!important;border-radius:50%!important;overflow:hidden}
+#qlnhMusicWidget #qlnhMusicClose{width:29px!important;height:29px!important;font-size:19px!important}
+#qlnhMusicWidget .music234-play{background:var(--music-primary)!important;color:#fff!important;border-color:var(--music-primary)!important;width:48px!important;height:48px!important}
+#qlnhMusicWidget button:focus-visible{outline:2px solid var(--music-accent);outline-offset:3px}
+#qlnhMusicWidget button:hover{background:var(--music-soft)!important}
+#qlnhMusicWidget .music234-play:hover{background:var(--music-primary)!important;opacity:.9}
+#qlnhMusicWidget .music234-volume{font-size:12px;color:var(--music-muted);margin:0}
+#qlnhMusicWidget .music234-volume span{flex:none;white-space:nowrap}
+#qlnhMusicWidget .music234-volume input{flex:1;min-width:0;width:100%;max-width:100%;margin:0;accent-color:var(--music-primary);height:26px;cursor:pointer}
+#qlnhMusicWidget .music234-note{margin:10px 0 0;padding-top:9px;border-top:1px solid var(--music-border);font-size:11px;color:var(--music-muted);text-align:center}
+#qlnhMusicWidget .music234-actions{justify-content:flex-end;gap:7px}
+#qlnhMusicWidget .music234-toggle{display:flex!important;align-items:center;justify-content:center;gap:8px;min-height:44px!important;padding:0 14px!important;border-radius:30px!important;max-width:190px;font-size:12px!important}
+#qlnhMusicWidget .music234-toggle[aria-pressed=true]{background:var(--music-soft)!important}
+#qlnhMusicWidget .music234-toggle span:last-child{overflow:hidden;text-overflow:ellipsis}
+@media(max-width:650px){#qlnhMusicWidget{bottom:calc(81px + env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right));max-width:calc(100vw - 24px)}#qlnhMusicWidget .music234-panel{width:min(330px,calc(100vw - 24px));padding:13px;max-height:calc(100dvh - 150px)}#qlnhMusicWidget #qlnhMusicTitle{font-size:16px}}
+@media(max-height:450px){#qlnhMusicWidget{bottom:max(10px,env(safe-area-inset-bottom))}#qlnhMusicWidget .music234-panel{max-height:calc(100dvh - 70px)}}
+@media(prefers-reduced-motion:reduce){#qlnhMusicWidget *{animation:none!important;transition:none!important}}
+/* In the login flow, leave the submit/guest buttons at the bottom clear. */
+@media(max-width:650px),(max-height:450px){html:not(.qlnh-authenticated):not(.qlnh-guest) #qlnhMusicWidget{top:max(10px,env(safe-area-inset-top));bottom:auto;display:flex;flex-direction:column-reverse;align-items:flex-end;gap:7px}html:not(.qlnh-authenticated):not(.qlnh-guest) #qlnhMusicWidget .music234-panel{margin:0;max-height:calc(100dvh - 75px)}}
+
+/* source: site-motion.css */
+/* LỚP 2505QLNH — V21.1 Motion Design. Presentation only, no hidden content on page load. */
+:root {--qlnh-motion-factor:1;--qlnh-motion-ease:cubic-bezier(.2,.76,.28,1);--qlnh-motion-lift:18px}
+html.qlnh-motion-active.qlnh-motion-low {--qlnh-motion-factor:.7;--qlnh-motion-lift:10px}
+html.qlnh-motion-active.qlnh-motion-high {--qlnh-motion-factor:1.18;--qlnh-motion-lift:23px}
+@keyframes qlnh-soft-drop {from{opacity:.05;transform:translate3d(0,-23px,0);filter:blur(3px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+@keyframes qlnh-soft-rise {from{opacity:.02;transform:translate3d(0,18px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes qlnh-petal-float {0%,100%{transform:translate3d(0,0,0) rotate(-1deg)}50%{transform:translate3d(0,-9px,0) rotate(1deg)}}
+@keyframes qlnh-hover-ink {from{opacity:.3}to{opacity:1}}
+html.qlnh-motion-active.theme-2011 body[data-current-page="home"] .theme-v2-hero .theme-v2-kicker{animation:qlnh-soft-drop calc(560ms * var(--qlnh-motion-factor)) var(--qlnh-motion-ease) both}
+html.qlnh-motion-active.theme-2011 body[data-current-page="home"] .theme-v2-hero .theme-v2-word{animation:qlnh-soft-drop calc(690ms * var(--qlnh-motion-factor)) var(--qlnh-motion-ease) .09s both}
+html.qlnh-motion-active.theme-2011 body[data-current-page="home"] .theme-v2-hero .theme-v2-number{animation:qlnh-soft-rise calc(690ms * var(--qlnh-motion-factor)) var(--qlnh-motion-ease) .19s both}
+html.qlnh-motion-active.theme-2011 body[data-current-page="home"] .theme-v2-hero .theme-v2-theme{animation:qlnh-soft-rise calc(670ms * var(--qlnh-motion-factor)) var(--qlnh-motion-ease) .28s both}
+html.qlnh-motion-active.theme-2011 body[data-current-page="home"] .theme-v2-hero .theme-v2-actions{animation:qlnh-soft-rise calc(620ms * var(--qlnh-motion-factor)) var(--qlnh-motion-ease) .38s both}
+html.qlnh-motion-active.qlnh-motion-flowers.theme-2011 .theme-v2-hero .theme-v2-art{animation:qlnh-petal-float 9s ease-in-out infinite;will-change:transform}
+html.qlnh-motion-active.qlnh-motion-flowers.theme-2011 .theme-v2-hero .theme-v2-art-b{animation-duration:11s;animation-delay:-3s}
+/* The observer adds pending only after it is active. Never hide sections in raw HTML. */
+html.qlnh-motion-active.qlnh-motion-scroll .qlnh-motion-pending{opacity:.01;transform:translate3d(0,var(--qlnh-motion-lift),0);filter:blur(2px);transition:opacity calc(530ms * var(--qlnh-motion-factor)) var(--qlnh-motion-ease),transform calc(530ms * var(--qlnh-motion-factor)) var(--qlnh-motion-ease),filter calc(530ms * var(--qlnh-motion-factor)) var(--qlnh-motion-ease);transition-delay:var(--qlnh-motion-delay,0ms)}
+html.qlnh-motion-active.qlnh-motion-scroll .qlnh-motion-pending.qlnh-motion-visible{opacity:1;transform:none;filter:none}
+html.qlnh-motion-active .theme-v2-kicker.qlnh-typing::after{content:'|';display:inline-block;margin-left:3px;animation:qlnh-hover-ink .55s ease-in-out alternate infinite}
+/* The original theme retains color, structure, and all business styles. */
+@media (hover:hover) and (pointer:fine){
+ html.qlnh-motion-active :is(.shortcut,.branch-tile,.surface-panel,.news-card,.theme-advisor-panel,.theme-v2-actions button,.theme-v2-hero .theme-v2-main-action,.fund-card,.v17-upcoming):not([disabled]){transition:transform calc(220ms * var(--qlnh-motion-factor)) var(--qlnh-motion-ease),box-shadow 220ms ease,border-color 220ms ease,background-color 220ms ease}
+ html.qlnh-motion-active :is(.shortcut,.branch-tile,.surface-panel,.news-card,.theme-advisor-panel,.fund-card):hover{transform:translate3d(0,-3px,0);box-shadow:0 13px 26px rgba(138,69,98,.13)}
+ html.qlnh-motion-active :is(.shortcut,.branch-tile,.theme-v2-actions button):hover{border-color:#d597b2}
+}
+html.qlnh-motion-active button,html.qlnh-motion-active [role="button"]{touch-action:manipulation;-webkit-tap-highlight-color:rgba(186,107,141,.17)}
+html.qlnh-motion-active button:active:not([disabled]),html.qlnh-motion-active [role="button"]:active{transform:scale(.98);transition:transform 120ms ease-out}
+html.qlnh-motion-active :is(input,select,textarea,button):focus-visible{outline:2px solid #ab6686;outline-offset:3px}
+html.qlnh-motion-active #drawer{transition:transform calc(290ms * var(--qlnh-motion-factor)) var(--qlnh-motion-ease),opacity 200ms ease}
+html.qlnh-motion-active #shade{transition:opacity 220ms ease}
+html.qlnh-motion-active .theme-advisor-letter[open] > :not(summary){animation:qlnh-soft-rise .32s ease-out both}
+/* Functionality, accessibility and iOS scroll come before decoration. */
+@media (prefers-reduced-motion:reduce){
+ html.qlnh-motion-active *,html.qlnh-motion-active *::before,html.qlnh-motion-active *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+ html .qlnh-motion-pending{opacity:1!important;transform:none!important;filter:none!important}
+}
+/* The login and new module headers share the same gentle entrance language. */
+html.qlnh-motion-active #studentAuthGate:not([hidden]) .student-auth-card h1{animation:qlnh-soft-drop calc(670ms * var(--qlnh-motion-factor)) var(--qlnh-motion-ease) both}
+html.qlnh-motion-active #studentAuthGate:not([hidden]) .student-auth-card .student-auth-form:not([hidden]){animation:qlnh-soft-rise calc(570ms * var(--qlnh-motion-factor)) var(--qlnh-motion-ease) .12s both}
+html.qlnh-motion-active #siteMain .page.current > :is(.page-ribbon,.v17-page-head,.content-page-head){animation:qlnh-soft-drop calc(520ms * var(--qlnh-motion-factor)) var(--qlnh-motion-ease) both}
+
