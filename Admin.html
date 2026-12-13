@@ -3346,5 +3346,97 @@ const nav=$('nav');if(nav){new MutationObserver(install).observe(nav,{childList:
 })();
 </script>
 
+<style id="qlnh-v674-layout-stability">
+/* QLNH V67.4 RC — Admin only. Preserve existing component semantics and routes. */
+html { max-inline-size:100%; overscroll-behavior-x:none; scrollbar-gutter:stable; }
+body { margin-inline:0; max-inline-size:100%; min-inline-size:0; overscroll-behavior-x:none; }
+/* The root is the last line of defence; individual scroll surfaces below remain usable. */
+@supports (overflow:clip) { html { overflow-x:clip; } body:not(.mobile-nav-open) { overflow-x:clip; } }
+#login,#app,#app * ,#login *,dialog,dialog * { box-sizing:border-box; }
+#login { inline-size: min(440px,calc(100% - 24px)); min-inline-size:0; }
+#app,#app .layout,#app main,#app .v10-workspace,#app #content { min-inline-size:0; max-inline-size:100%; }
+#app .layout { inline-size:100%; }
+#app main { flex:1 1 0%; }
+#app .v10-workspace,#app #content { inline-size:100%; }
+#app header,#app .v10-header-left,#app .v10-header-right,#app .v10-brand-text,#app .v10-header-location,#app .v10-account-label { min-inline-size:0; max-inline-size:100%; }
+#app .v10-header-left { flex:1 1 auto; }
+#app .v10-header-right { flex:0 1 auto; }
+#app .v10-brand-text { overflow:hidden; }
+#app .v10-brand-text strong,#app .v10-brand-text small,#app .v10-header-location span,#app .v10-account-label b,#app .v10-account-label small { max-inline-size:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#app #mobileMenu,#app .v10-brand-icon,#app .v10-avatar { flex-shrink:0; }
+#app #nav { max-inline-size:100%; overflow-x:hidden; overscroll-behavior-x:contain; }
+#app .v10-pagehead>div:first-child { min-inline-size:0; flex:1 1 0%; overflow-wrap:anywhere; }
+#app .v10-pagehead-actions { min-inline-size:0; max-inline-size:100%; flex-wrap:wrap; }
+#app #content :where(.panel,.card,.grid,.v10-kpi-grid,.v10-overview-grid,.aw-split,.aw-admin-editor,.aw-news-layout,.aw-review-grid,.v62-accounts,.v62-result,.v62-field,.v62-actions,.v62-tabs,.v62-perms,.v15-student-create,.fund-admin,.fund-member-list,.fund-member,.fund-grid,.fund-stats,.att-list-group,.att-list-photo,.act-entry,.reg-section,.reg-series,.qv26-admin-workspace,.qv26-editor,.qv26-editor-body,.qv26-editor-grid,.v17a-form,.v17a-item,.v17a-grow,.v17ex-card,.v17ex-card-main,.v17ex-actions,.nuPanel,.nuInlineForm,.nuTwoCol,.nuGrid,.nuListRow,.b59-admin,.b59-row,.v60-page,.v60-card,.v61-heat,.tm234,.gift-admin-v232) { min-inline-size:0; max-inline-size:100%; overflow-wrap:anywhere; }
+#app #content :where(.grid,.v10-kpi-grid,.v10-overview-grid,.aw-split,.aw-news-layout,.aw-review-grid,.v62-field,.v62-perms,.fund-grid,.fund-stats,.fund-member-list,.nuTwoCol,.nuGrid,.v17a-form,.v60-grid,.b59-row)>* { min-inline-size:0; }
+#app #content :where(.v62-actions,.aw-toolbar,.aw-savebar,.rowactions,.attendanceActions,.v17a-tools,.v17ex-filterrow,.v17ex-bulk,.v17ex-actions,.nuActions,.nuViews,.b59-toolbar,.v60-toolbar,.tm234-mode,.gift-admin-tabs,.qv26-editor-actions,.news-admin-filter) { flex-wrap:wrap; min-inline-size:0; max-inline-size:100%; }
+#app #content :where(button,select,textarea,input:not([type=checkbox]):not([type=radio]):not([type=range]),[contenteditable=true]),#login :where(input,button),dialog :where(button,select,textarea,input:not([type=checkbox]):not([type=radio]):not([type=range])) { max-inline-size:100%; min-inline-size:0; }
+#app #content :where(button,label,p,h1,h2,h3,h4,summary,legend,small,dd,dt),dialog :where(button,label,p,h2,h3,summary) { overflow-wrap:anywhere; }
+#app #content textarea,dialog textarea { resize:vertical; }
+#app #content :where(img,video,iframe,canvas),dialog :where(img,video,iframe,canvas) { max-inline-size:100%; }
+#app #content :where(pre),dialog pre { max-inline-size:100%; min-inline-size:0; overflow-x:auto; overscroll-behavior-x:contain; }
+/* Explicitly allow native horizontal scroll on real wide tables, tab strips and heat maps. */
+#app #content :where(.scroll,.fund-scroll,.aw-admin-list,.aw-matrix-wrap,.v17a-table,.qv26-results-scroll,.qv26-results-table-wrap,.v61-heat,.v17ex-tabs,.v10-unit-tabs,.v27-tabs,.qv26-editor-tabs,.v8-tabs),dialog :where(.scroll,.qv26-results-scroll,.qv26-results-table-wrap,.v17a-table) { min-inline-size:0; max-inline-size:100%; overscroll-behavior-x:contain; }
+#app #content :where(.fund-scroll,.v17a-table,.qv26-results-scroll,.qv26-results-table-wrap,.v61-heat),dialog :where(.scroll,.qv26-results-scroll,.qv26-results-table-wrap,.v17a-table) { overflow-x:auto; }
+#app #content :where(table) :where(td,th),dialog :where(td,th) { overflow-wrap:anywhere; }
+/* Repair intrinsic track minima in named legacy grids rather than clipping their contents. */
+#app #content .v8-candidate-pick { grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr)); }
+#app #content .v193-metrics { grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr)); }
+#app #content .fund-grid,#app #content .fund-stats { grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr)); }
+#app #content .fund-member-list { grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr)); }
+#app #content .nuTwoCol { grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr)); }
+#app #content .nuListRow div,#app #content .v17a-grow { min-width:0; flex-basis:min(180px,100%); }
+#app #content .v62-perms { grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr)); }
+#app #content .gift-admin-v232 .gift-admin-metrics { grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr)); }
+#app #content .v62-result { width:100%; }
+#app #content .v62-field { grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto; }
+#app #content .v62-field button { white-space:normal; }
+#app #content .v62-detail-row>td { min-width:0; }
+#app #content .v17ex-menu { max-inline-size:100%; }
+/* Dialogs: constrain outer dimensions, preserve existing full-screen mobile dialogs. */
+dialog { box-sizing:border-box; max-inline-size:calc(100% - 16px); overflow-x:auto; overscroll-behavior-x:contain; overflow-wrap:anywhere; }
+dialog:where(.qv26-admin-dialog,.qv26-results-dialog,.v27-photo-dialog,.v27-wizard-dialog,.dgs-dialog) { max-inline-size:100%; }
+dialog :where(.v40-head,.v40-line,.qv26-admin-actions,.qv26-results-footer,.v27-actions,.aw-toolbar) { flex-wrap:wrap; min-inline-size:0; max-inline-size:100%; }
+#status,#qlnh-admin-busy,.v49-feedback { max-inline-size:calc(100% - 24px); overflow-wrap:anywhere; }
+#app #content .v49-feedback { max-inline-size:100%; }
+@media(max-width:1050px) {
+ #app #content .fund-admin .fund-member { grid-template-columns:minmax(0,1fr); }
+ #app #content .b59-admin .b59-row { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+ #app #content .b59-admin .b59-row>div:nth-child(3),#app #content .b59-admin .b59-row>button { grid-column:1/-1; }
+}
+@media(max-width:850px) {
+ #app main { flex:auto; width:100%; }
+ #app #nav { max-inline-size:min(85%,340px); }
+ #app .v10-pagehead { min-inline-size:0; }
+ #app #content .v62-field { grid-template-columns:minmax(0,1fr) auto; }
+ #app #content .v62-field small { grid-column:1/-1; }
+ #app #content .v62-tabs button { min-width:0; white-space:normal; }
+ #app #content .v62-perms { grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr)); }
+ #app #content .nuGrid,#app #content .nuInlineGrid,#app #content .aw-split,#app #content .aw-news-layout,#app #content .aw-review-grid { grid-template-columns:minmax(0,1fr); }
+ #app #content .v8-person-row { grid-template-columns:minmax(0,1fr) auto; }
+ #app #content .aw-admin-editor:not([hidden]) { max-inline-size:100%; width:100%; }
+ #app #content .v27-responsive-table td::before { min-width:min(95px,38%); overflow-wrap:anywhere; }
+ #app #content .v27-responsive-table td>* { min-inline-size:0; max-inline-size:100%; }
+ #app #content .aw-savebar { margin-inline:0; max-inline-size:100%; }
+ #app #content .qv26-editor-actions { margin-inline:0; max-inline-size:100%; }
+ #app #content .tm234-mode select { min-width:0; }
+ #app #content .tm234-table { min-width:0; }
+ #app #content .qv26-results-tools input { min-width:0; }
+ #app #content .aw-v30-matrix-wrap { min-inline-size:0; }
+ #v27BottomNav { max-inline-size:100%; }
+}
+@media(max-width:359px) {
+ #login { padding:18px; }
+ #app header .v10-header-left,#app header .v10-header-right { gap:5px; }
+ #app .v10-pagehead { flex-wrap:wrap; }
+ #app .v10-pagehead>div:first-child { flex-basis:100%; }
+ #app #content .v10-kpi-grid,#app #content .v17ex-summary,#app #content .att-list-stats,#app #content .gift-admin-metrics { grid-template-columns:minmax(0,1fr)!important; }
+ #app #content .v62-field { grid-template-columns:minmax(0,1fr); }
+ #app #content .v62-field button { width:100%; }
+ #app #content .b59-admin .b59-row { grid-template-columns:minmax(0,1fr); }
+ #app #content .v8-person-row,#app #content .att-list-photo { grid-template-columns:minmax(0,1fr); }
+ #app #content .nuInlineRowHeading { flex-wrap:wrap; }
+}
+</style>
 </body>
 </html>
