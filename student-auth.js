@@ -29,6 +29,7 @@
    let response;try{response=await fetch(API+path,{method,headers,body:data===undefined?undefined:JSON.stringify(data),cache:'no-store',credentials:'omit',signal});}catch(e){throw Error('Không thể kết nối máy chủ. Kiểm tra mạng và địa chỉ Worker.');}
    const json=await response.json().catch(()=>({message:'Phản hồi máy chủ không hợp lệ'}));
    if(!response.ok){if(response.status===403&&credential&&/Không được cấp quyền|không được cấp quyền/i.test(String(json.message||'')))window.dispatchEvent(new Event('qlnh-acl-denied'));const err=new Error(json.message||'Yêu cầu thất bại');err.status=response.status;throw err;}
+   if(method!=='GET'&&!path.startsWith('/api/project-one/'))window.QLNH_P69_DIRTY?.();
    return json;
  }
  window.QLNH={
@@ -102,7 +103,7 @@
    document.documentElement.classList.add('qlnh-authenticated');gate.hidden=true;btn.hidden=false;
    try{localStorage.removeItem(GUEST_PREF);}catch(_){}
    const n=$('studentAccountName');if(n)n.textContent=student.name||student.mssv;
-   await loadApp(false);applyAcl();const startupUrl=location.href,initialQuery=new URL(startupUrl).searchParams;const special=[...initialQuery.keys()].some(k=>['activity','series','vote','congress','proposal','results','attendance','qlnh_doc','qlnh_exam','v17','v64pub','v40-inbox','birthday','fund','eng39'].includes(k));if(!special&&!pendingTarget&&location.hash!=='#qlnh-page-notificationCenter')window.QLNH_ROUTE?.restore();v60Init().catch(()=>{});const privateReady=loadApp(true).catch(e=>console.warn('Không tải được thông báo đẩy:',e.message));
+   await loadApp(false);applyAcl();window.QLNH_P69_AUTH?.();const startupUrl=location.href,initialQuery=new URL(startupUrl).searchParams;const special=[...initialQuery.keys()].some(k=>['activity','series','vote','congress','proposal','results','attendance','qlnh_doc','qlnh_exam','v17','v64pub','v40-inbox','birthday','fund','eng39','support69'].includes(k));if(!special&&!pendingTarget&&location.hash!=='#qlnh-page-notificationCenter')window.QLNH_ROUTE?.restore();v60Init().catch(()=>{});const privateReady=loadApp(true).catch(e=>console.warn('Không tải được thông báo đẩy:',e.message));
    const deepLink=!!new URL(location.href).searchParams.toString().match(/(?:^|&)(activity|series|vote|congress|proposal|results|attendance)=/);
    if(deepLink&&typeof v8DeepLinkDone!=='undefined')v8DeepLinkDone=false;
    if(typeof window.refresh==='function')void window.refresh(false,true);
@@ -191,7 +192,7 @@
      return;
    }
    try{await request('/api/logout',{method:'POST',data:{}})}catch(e){}
-   v60Clear();token='';me=null;storageDrop();window.QLNH_STUDENT=null;window.QLNH_GUEST=false;
+   v60Clear();token='';me=null;storageDrop();window.QLNH_STUDENT=null;window.QLNH_GUEST=false;window.QLNH_P69_CLEAR?.();
    try{localStorage.removeItem(GUEST_PREF)}catch(_){}
    // Explicitly logged-out users no longer receive targeted student notifications;
    // an existing browser permission is preserved for their next authorized login.

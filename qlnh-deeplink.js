@@ -8,6 +8,7 @@
   async function handle(raw){
     const u=normalize(raw||location.href);if(!u)return false;
     if(!window.QLNH?.authToken||window.QLNH_GUEST)return false;
+    if(validId(u.searchParams.get('support69'))&&window.QLNH_P69_OPEN)return window.QLNH_P69_OPEN(u.searchParams.get('support69'));
     if(validId(u.searchParams.get('v64pub'))){window.nav?.('notificationCenter',false,{restore:true});return true;}
     if(u.searchParams.get('v40-inbox')==='1'||u.searchParams.get('birthday')==='1'){window.nav?.('notificationCenter',false,{restore:true});return true;}
     const attId=u.searchParams.get('attendance');if(validId(attId)&&typeof window.QLNH_ATTENDANCE_OPEN==='function'){await window.QLNH_ATTENDANCE_OPEN(attId);return true;}
