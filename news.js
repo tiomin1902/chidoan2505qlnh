@@ -40,7 +40,7 @@ async function loadList(append=false){
  $n('newsTotal').textContent=r.total+' bài viết';
  }catch(e){if(seq!==listSerial||owner!==window.QLNH?.authToken)return;if(!append&&(!reuse||[401,403].includes(e.status)))box.replaceChildren(el('p','news-empty','Không tải được bản tin: '+(e?.message||'Vui lòng kiểm tra kết nối')+'.'));}
 }
-function navNews(){unit=unit||'all';nav('news');document.body.dataset.currentPage='news';loadList();}
+function navNews(){unit=unit||'all';nav('news');}
 function setUnit(v){unit=v;document.querySelectorAll('[data-news-unit]').forEach(b=>{const active=b.dataset.newsUnit===v;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});loadList();}
 function setKind(v){kind=v;document.querySelectorAll('[data-news-kind]').forEach(b=>{const active=b.dataset.newsKind===v;b.classList.toggle('active',active);});loadList();}
 function documentNode(node){
@@ -76,8 +76,8 @@ function attachmentArea(item){
 }
 async function openDetail(id,push){
  if(!/^TIN_[A-Z0-9_-]{6,80}$/.test(id))return;
- const seq=++detailSerial,owner=window.QLNH?.authToken;nav('newsDetail',false,{restore:true});const view=$n('newsDetailBody');const known=lastList.find(x=>x.id===id);view.replaceChildren(...(known?[el('h1','',known.title)]:[]),el('p','news-loading','Đang tải bài viết...'));
- if(push){if(window.QLNH_ROUTE)window.QLNH_ROUTE.news(id);else{const u=new URL(window.location.href);u.searchParams.set('news',id);history.pushState({news:id},'',u.pathname+u.search+u.hash);}}
+ if(push){return window.QLNH_ROUTE.open('newsDetail',{news:id});}if(document.body.dataset.currentPage!=='newsDetail')return;const seq=++detailSerial,owner=window.QLNH?.authToken;const view=$n('newsDetailBody');const known=lastList.find(x=>x.id===id);view.replaceChildren(...(known?[el('h1','',known.title)]:[]),el('p','news-loading','Đang tải bài viết...'));
+
  try{const r=await jsonp('newsDetail',{id});if(seq!==detailSerial||owner!==window.QLNH?.authToken||document.body.dataset.currentPage!=='newsDetail')return;if(!r.success||!r.item)throw Error(r.message||'Không tìm thấy bài viết');
  const item=r.item;view.replaceChildren();
  const top=el('div','news-article-heading');top.append(el('p','news-article-unit',heading(item)));if(item.important)top.append(el('p','news-important','QUAN TRỌNG'));top.append(el('h1','',item.title));top.append(el('p','news-article-time','Ngày đăng: '+dateTime(item.publishedAt)));view.append(top);
@@ -87,15 +87,14 @@ async function openDetail(id,push){
  const actions=el('div','news-detail-actions');const copy=el('button','news-share','Sao chép liên kết bài viết');copy.onclick=async()=>{const u=new URL(location.href);u.searchParams.set('news',id);try{await navigator.clipboard.writeText(u.href);copy.textContent='Đã sao chép liên kết';}catch(e){prompt('Sao chép đường dẫn:',u.href);}};actions.append(copy);view.append(actions);
  }catch(e){if(seq!==detailSerial||owner!==window.QLNH?.authToken||document.body.dataset.currentPage!=='newsDetail')return;view.replaceChildren(el('p','news-empty','Không thể đọc bài viết. Bài có thể đã bị ẩn, lưu trữ hoặc chưa được công bố.'));}
 }
-function backList(){if(window.QLNH_ROUTE){navNews();return;}const u=new URL(location.href);u.searchParams.delete('news');history.replaceState({},'',u.pathname+u.search+u.hash);navNews();}
+function backList(){window.QLNH_ROUTE.back('news');}
 $n('newsDetailBack').onclick=backList;
 $n('newsLoadMore').onclick=async()=>{const button=$n('newsLoadMore');if(button.disabled||!more)return;button.disabled=true;page++;try{await loadList(true);}finally{button.disabled=false;}};
 document.querySelectorAll('[data-news-unit]').forEach(b=>b.onclick=()=>setUnit(b.dataset.newsUnit));
 document.querySelectorAll('[data-news-kind]').forEach(b=>b.onclick=()=>setKind(b.dataset.newsKind));
 $n('newsSearch').oninput=e=>{clearTimeout(searchTimer);q=e.target.value.trim();searchTimer=setTimeout(()=>loadList(),300);};
-document.querySelectorAll('[data-page="news"]').forEach(b=>b.addEventListener('click',()=>{loadList();}));
-window.addEventListener('popstate',()=>{const id=new URL(location.href).searchParams.get('news');if(id)openDetail(id,false);else if(!window.QLNH_ROUTE&&$n('newsDetail').classList.contains('current'))navNews();});
-const id=new URL(location.href).searchParams.get('news');if(id)openDetail(id,false);
+
+window.QLNH_NEWS_PAGE=p=>{if(p==='newsDetail'){const id=new URL(location.href).searchParams.get('news');if(id)openDetail(id,false);}else{detailSerial++;if(p==='news')loadList();}};
 window.QLNH_REFRESH_NEWS=()=>Promise.all([loadHome(),loadList(false)]);
 loadHome();
 })();

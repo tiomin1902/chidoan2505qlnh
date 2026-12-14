@@ -28,8 +28,8 @@
  const items=(data.journal||[]).filter(e=>e.year===year).slice().sort(newer);list.innerHTML=items.length?items.map(e=>`<article class="fund-student-item"><div><b>${esc(e.title)}</b><small>${esc(dateLabel(e.created))} ${e.reason?'· Lý do: '+esc(e.reason):''}</small></div><strong class="${e.amount<0?'fund-out':'fund-in'}">${e.amount>0?'+':''}${money(e.amount)}</strong></article>`).join(''):'<p>Chưa có giao dịch công khai trong năm học này.</p>';}
  select.onchange=draw;draw();}
  function payments(host){const periods=(data.periods||[]).slice().sort(newer);host.innerHTML=`<label class="fund-student-select">Chọn đợt đóng quỹ<select id="fundPeriodSelect">${periods.map(p=>option(p.id,p.year+' · '+p.name)).join('')||option('','Chưa có đợt quỹ')}</select></label><div id="fundPeriodContent"></div>`;
- const select=host.querySelector('#fundPeriodSelect');if(periods.some(x=>x.id===periodId))select.value=periodId;else periodId=select.value;
- select.onchange=()=>{periodId=select.value;filter='all';term='';draw();};
+ const select=host.querySelector('#fundPeriodSelect');const rawTarget=new URL(location.href).searchParams.get('fund');const requested=rawTarget==='1'?null:rawTarget;if(requested&&!periods.some(x=>x.id===requested)){host.querySelector('#fundPeriodContent').textContent='Đợt thu trong liên kết không còn khả dụng.';select.selectedIndex=-1;select.onchange=()=>{window.QLNH_ROUTE.open('funds',{fund:select.value},true);};return;}if(periods.some(x=>x.id===periodId))select.value=periodId;else periodId=select.value;
+ select.onchange=()=>{periodId=select.value;filter='all';term='';if(requested)window.QLNH_ROUTE.open('funds',{fund:periodId},true);else draw();};
  function draw(){const p=periods.find(x=>x.id===periodId),body=host.querySelector('#fundPeriodContent');if(!p){body.innerHTML='<p>Chưa có đợt thu quỹ nào công bố.</p>';return;}
  const mine=(p.mine&&p.mine.mssv===self()?p.mine:null)||p.people.find(m=>m.mssv===self())||null;
  const mineState=mine?.status||'',hasAmounts=mine&&Number.isFinite(Number(mine.paid))&&Number.isFinite(Number(mine.remaining))&&Number.isFinite(Number(mine.required));
@@ -43,6 +43,6 @@
  search.oninput=status.onchange=showPeople;showPeople();
  body.querySelector('#fundStudentReport').onsubmit=async e=>{e.preventDefault();const form=e.target,button=form.querySelector('button'),feedback=form.querySelector('#fundReportStatus');button.disabled=true;feedback.textContent='Đang gửi phản ánh…';try{const r=await window.QLNH.request('/api/fund/report',{method:'POST',data:{periodId:p.id,content:form.elements.content.value}});if(!r.success)throw Error(r.message||'Không thể gửi');feedback.textContent=r.message;form.elements.content.value='';setTimeout(load,800);}catch(error){feedback.textContent=error.message;}finally{button.disabled=false;}};
  }draw();}
- window.QLNH_FUND_PAGE=page=>{if(page==='funds'){const target=new URL(location.href).searchParams.get('fund');if(target){periodId=target;tab='payments';}load();}};
- window.QLNH_FUND_OPEN=async id=>{tab='payments';if(id)periodId=id;if(typeof window.nav==='function')window.nav('funds');else await load();};
+ window.QLNH_FUND_PAGE=page=>{if(page==='funds'){const target=new URL(location.href).searchParams.get('fund');if(target){periodId=target==='1'?'':target;tab='payments';}load();}};
+ window.QLNH_FUND_OPEN=async id=>{tab='payments';if(id)periodId=id;if(window.QLNH_ROUTE)window.QLNH_ROUTE.open('funds',id?{fund:id}:{});else if(typeof window.nav==='function')window.nav('funds');else await load();};
 })();

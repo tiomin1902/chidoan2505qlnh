@@ -187,24 +187,5 @@
   window.addEventListener('online',()=>{reconcileDevice(true).catch(()=>{});});
   window.addEventListener('pageshow',()=>{reconcileDevice(false).catch(()=>{});});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)reconcileDevice(false).catch(()=>{});});
-  // Khi mở thông báo, điều hướng vào đúng hoạt động/chuỗi thay vì bắt tìm lại.
-  const params=new URL(location.href).searchParams;
-  const targetActivity=params.get('activity');const targetSeries=params.get('series');
-  if(targetActivity||targetSeries){
-    let done=false;const list=document.getElementById('activityList');
-    const locate=()=>{
-      if(done||!list)return;
-      const blocks=[...list.querySelectorAll('[data-activity-id], [data-series-id]')];
-      const found=blocks.find(x=>targetActivity?x.dataset.activityId===targetActivity:x.dataset.seriesId===targetSeries);
-      if(!found)return;
-      done=true;
-      if(typeof nav==='function')nav('activities');
-      if(targetActivity){const d=found.closest('details.seriesCollapse');if(d)d.open=true;}
-      if(targetSeries){const d=found.querySelector('details.seriesCollapse');if(d)d.open=true;}
-      found.classList.add('push-highlight');
-      requestAnimationFrame(()=>found.scrollIntoView({behavior:'smooth',block:'start'}));
-      obs.disconnect();
-    };
-    const obs=new MutationObserver(locate);if(list)obs.observe(list,{childList:true,subtree:true});locate();
-  }
+  // V69.2: all notification routes are handled by the public router.
 })();

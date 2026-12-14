@@ -78,7 +78,7 @@
  function loadOrdered(src){if(scriptLoads.has(src))return scriptLoads.get(src);const work=new Promise((resolve,reject)=>{const script=document.createElement('script');script.async=false;script.src=src;script.onload=resolve;script.onerror=()=>{script.remove();reject(Error('Không tải được '+src));};document.body.append(script);});scriptLoads.set(src,work);work.catch(()=>scriptLoads.delete(src));return work;}
  const preloadedScripts=new Set();
  async function loadGroup(sources){for(const src of sources){if(scriptLoads.has(src)||preloadedScripts.has(src))continue;const hint=document.createElement('link');hint.rel='preload';hint.as='script';hint.href=src;document.head.append(hint);preloadedScripts.add(src);}for(const src of sources)await loadOrdered(src);}
- async function loadApp(privateMode){if(!baseLoaded){if(!baseWork)baseWork=loadGroup(['./config.js','./app.js?v=67.2.0','./qlnh-v28-interface.js?v=28.1.0','./news.js?v=67.2.0','./qlnh-notices-v25.js?v=67.2.0','./qlnh-attendance-v63.js?v=67.2.0','./grand-civic-v14.js?v=16.3.1','./qlnh-document-viewer.js?v=67.1.0','./v17-student.js?v=67.2.0','./qlnh-deeplink.js?v=67.1.0','./fund-student.js?v=67.2.0','./eng39.js?v=67.2.0']).then(()=>{baseLoaded=true;}).finally(()=>{baseWork=null;});await baseWork;}if(privateMode&&!privateLoaded){if(!privateWork)privateWork=loadGroup(['./push-config.js','./push.js?v=21.3.0','./notification-center.js?v=67.2.0']).then(()=>{privateLoaded=true;}).finally(()=>{privateWork=null;});await privateWork;}}
+ async function loadApp(privateMode){if(!baseLoaded){if(!baseWork)baseWork=loadGroup(['./config.js','./app.js?v=69.2.0','./qlnh-v28-interface.js?v=28.1.0','./news.js?v=69.2.0','./qlnh-notices-v25.js?v=67.2.0','./qlnh-attendance-v63.js?v=67.2.0','./grand-civic-v14.js?v=16.3.1','./qlnh-document-viewer.js?v=67.1.0','./v17-student.js?v=69.2.0','./qlnh-deeplink.js?v=69.2.0','./fund-student.js?v=69.2.0','./eng39.js?v=69.2.0']).then(()=>{baseLoaded=true;}).finally(()=>{baseWork=null;});await baseWork;}if(privateMode&&!privateLoaded){if(!privateWork)privateWork=loadGroup(['./push-config.js','./push.js?v=69.2.0','./notification-center.js?v=69.2.0']).then(()=>{privateLoaded=true;}).finally(()=>{privateWork=null;});await privateWork;}}
  // V19.1: Entering guest mode must NEVER unsubscribe this browser from Web Push.
  // Guest does not load the private push module, read private data or bind any student.
  // A push subscription is browser-level state and survives normal GitHub deployments.
@@ -103,25 +103,18 @@
    document.documentElement.classList.add('qlnh-authenticated');gate.hidden=true;btn.hidden=false;
    try{localStorage.removeItem(GUEST_PREF);}catch(_){}
    const n=$('studentAccountName');if(n)n.textContent=student.name||student.mssv;
-   await loadApp(false);applyAcl();window.QLNH_P69_AUTH?.();const startupUrl=location.href,initialQuery=new URL(startupUrl).searchParams;const special=[...initialQuery.keys()].some(k=>['activity','series','vote','congress','proposal','results','attendance','qlnh_doc','qlnh_exam','v17','v64pub','v40-inbox','birthday','fund','eng39','support69'].includes(k));if(!special&&!pendingTarget&&location.hash!=='#qlnh-page-notificationCenter')window.QLNH_ROUTE?.restore();v60Init().catch(()=>{});const privateReady=loadApp(true).catch(e=>console.warn('Không tải được thông báo đẩy:',e.message));
-   const deepLink=!!new URL(location.href).searchParams.toString().match(/(?:^|&)(activity|series|vote|congress|proposal|results|attendance)=/);
-   if(deepLink&&typeof v8DeepLinkDone!=='undefined')v8DeepLinkDone=false;
-   if(typeof window.refresh==='function')void window.refresh(false,true);
-   else if(typeof refresh==='function')void refresh(false,true);
+   await loadApp(false);applyAcl();window.QLNH_P69_AUTH?.();const startupUrl=location.href,initialQuery=new URL(startupUrl).searchParams;
+   v60Init().catch(()=>{});const privateReady=loadApp(true).catch(e=>console.warn('Không tải được thông báo đẩy:',e.message));
+   if(typeof window.refresh==='function')void window.refresh(false,true);else if(typeof refresh==='function')void refresh(false,true);
    if(window.QLNH_ACL_HAS('news')&&typeof window.QLNH_REFRESH_NEWS==='function')void window.QLNH_REFRESH_NEWS();
-   if(!special&&!location.hash&&(window.QLNH_ACL_HAS('exams')||window.QLNH_ACL_HAS('documents')))window.QLNH_V17_REFRESH?.();
-   if(new URL(location.href).searchParams.has('fund')&&typeof window.nav==='function')window.nav('funds',false,{restore:true});
-   const v17Target=new URL(location.href).searchParams.get('v17');
-   if(['documents','exams'].includes(v17Target)&&typeof window.nav==='function')window.nav(v17Target,false,{restore:true});
-   if(pendingTarget&&!deepLink&&typeof window.nav==='function'&&!new URL(location.href).searchParams.has('qlnh_doc'))window.nav(pendingTarget);
-   pendingTarget=null;
-   // Do not consume a direct content route before app scripts and authentication are ready.
    if(initialQuery.has('v64pub')||initialQuery.has('v40-inbox')||initialQuery.has('birthday')||location.hash==='#qlnh-page-notificationCenter')await privateReady;
-   if(location.href===startupUrl){try{const handled=await window.QLNH_V192_HANDLE_URL?.(startupUrl);if(!handled&&location.href===startupUrl&&(special||location.hash==='#qlnh-page-notificationCenter'))window.QLNH_ROUTE?.restore();}catch(e){console.warn('Không mở được nội dung trực tiếp:',e);}}
-   window.QLNH_ENG39_REFRESH?.();if(location.href===startupUrl)window.QLNH_ENG39_LINK?.();
+   const target=pendingTarget;pendingTarget=null;
+   if(location.href===startupUrl){try{if(target&&![...initialQuery.keys()].some(k=>['news','activity','series','vote','congress','proposal','results','attendance','qlnh_doc','qlnh_exam','v17','v64pub','v40-inbox','birthday','fund','eng39','khao-sat','support69','supportView'].includes(k))){window.nav(target);}else{const handled=await window.QLNH_V192_HANDLE_URL?.(startupUrl);if(!handled&&location.href===startupUrl){if(!window.QLNH_ROUTE?.restore()&&target)window.nav(target);}}}catch(e){console.warn('Không mở được nội dung trực tiếp:',e);}}
+   window.QLNH_ENG39_REFRESH?.();
+
  }
  function requestStudentLogin(page){
-   pendingTarget=typeof page==='string'&&['activities','attendance','pushPrefs','notificationCenter','ballot','doan','hoi','exams','documents','funds'].includes(page)?page:'home';
+   pendingTarget=typeof page==='string'&&['activities','attendance','pushPrefs','notificationCenter','ballot','doan','hoi','exams','documents','funds','personal69','support69','eng39'].includes(page)?page:'home';
    const dialog=$('guestAuthDialog');if(dialog){dialog.hidden=false;$('guestAuthConfirm')?.focus();}
  }
  window.QLNH_GUEST_REQUIRE_LOGIN=requestStudentLogin;
