@@ -17,6 +17,7 @@
   if(q.has('news'))return /^TIN_[A-Z0-9_-]{6,80}$/.test(q.get('news'))?one('news','newsDetail'):null;
   for(const key of ['activity','series'])if(q.has(key))return one(key,'activities');
   for(const key of ['vote','congress','proposal','results'])if(q.has(key)){const b=q.get(key);if(!branch(b))return null;const extra={[key]:b};if(key==='results'&&validId(q.get('run')))extra.run=q.get('run');return {page:b==='ChiHoi'?'hoi':'doan',extra};}
+  if(q.get('fundTab')==='ledger'){const extra={fundTab:'ledger'};if(/^20\d{2}-20\d{2}$/.test(q.get('fundYear')||''))extra.fundYear=q.get('fundYear');return {page:'funds',extra};}
   if(q.has('fund'))return q.get('fund')==='1'?{page:'funds',extra:{}}:one('fund','funds');
   for(const key of ['khao-sat','eng39'])if(q.has(key)){const id=q.get(key);return id==='1'?{page:'eng39',extra:{}}:validId(id)?{page:'eng39',extra:{'khao-sat':id}}:null;}
   if(u.hash.startsWith('#qlnh-page-')){const page=u.hash.slice(11);if(document.getElementById(page)?.classList.contains('page')&&!['newsDetail','voteStandalone','ballot'].includes(page))return {page,extra:{}};}

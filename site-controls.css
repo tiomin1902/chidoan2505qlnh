@@ -97,3 +97,5 @@ html.qlnh-motion-active #studentAuthGate:not([hidden]) .student-auth-card h1{ani
 html.qlnh-motion-active #studentAuthGate:not([hidden]) .student-auth-card .student-auth-form:not([hidden]){animation:qlnh-soft-rise calc(570ms * var(--qlnh-motion-factor)) var(--qlnh-motion-ease) .12s both}
 html.qlnh-motion-active #siteMain .page.current > :is(.page-ribbon,.v17-page-head,.content-page-head){animation:qlnh-soft-drop calc(520ms * var(--qlnh-motion-factor)) var(--qlnh-motion-ease) both}
 
+
+.fund-public-list{margin:10px 0;border:1px solid var(--line,#d5dfd4);border-radius:10px;padding:10px 14px;min-width:0}.fund-public-list summary{cursor:pointer;font-weight:600}.fund-list-body{min-width:0;overflow-wrap:anywhere}.fund-list-body:empty{display:none}

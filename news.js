@@ -76,7 +76,7 @@ function attachmentArea(item){
 }
 async function openDetail(id,push){
  if(!/^TIN_[A-Z0-9_-]{6,80}$/.test(id))return;
- if(push){return window.QLNH_ROUTE.open('newsDetail',{news:id});}if(document.body.dataset.currentPage!=='newsDetail')return;const seq=++detailSerial,owner=window.QLNH?.authToken;const view=$n('newsDetailBody');const known=lastList.find(x=>x.id===id);view.replaceChildren(...(known?[el('h1','',known.title)]:[]),el('p','news-loading','Đang tải bài viết...'));
+ if(push){return window.QLNH_ROUTE.open('newsDetail',{news:id});}if(document.body.dataset.currentPage!=='newsDetail')return;$n('newsDetailBack').textContent=window.QLNH_ROUTE.backLabel('news');const seq=++detailSerial,owner=window.QLNH?.authToken;const view=$n('newsDetailBody');const known=lastList.find(x=>x.id===id);view.replaceChildren(...(known?[el('h1','',known.title)]:[]),el('p','news-loading','Đang tải bài viết...'));
 
  try{const r=await jsonp('newsDetail',{id});if(seq!==detailSerial||owner!==window.QLNH?.authToken||document.body.dataset.currentPage!=='newsDetail')return;if(!r.success||!r.item)throw Error(r.message||'Không tìm thấy bài viết');
  const item=r.item;view.replaceChildren();
@@ -89,6 +89,7 @@ async function openDetail(id,push){
 }
 function backList(){window.QLNH_ROUTE.back('news');}
 $n('newsDetailBack').onclick=backList;
+$n('newsDetailBack').classList.add('qlnh-back-action');
 $n('newsLoadMore').onclick=async()=>{const button=$n('newsLoadMore');if(button.disabled||!more)return;button.disabled=true;page++;try{await loadList(true);}finally{button.disabled=false;}};
 document.querySelectorAll('[data-news-unit]').forEach(b=>b.onclick=()=>setUnit(b.dataset.newsUnit));
 document.querySelectorAll('[data-news-kind]').forEach(b=>b.onclick=()=>setKind(b.dataset.newsKind));

@@ -143,7 +143,7 @@ html.theme-christmas .congress .timerHeading{color:var(--x-pine);}
 html.theme-christmas .news-tabs button,
 html.theme-christmas .news-kind-tabs button{color:var(--x-muted);}
 html.theme-christmas .news-tabs button.active,
-html.theme-christmas .news-kind-tabs button.active{background:var(--x-red);}
+html.theme-christmas .news-kind-tabs button.active{background:var(--x-red);color:#fff;}
 html.theme-christmas .news-count{color:var(--x-muted);}
 html.theme-christmas .news-page .news-card,
 html.theme-christmas #newsListCards .news-card{box-shadow:0 5px 16px rgba(var(--x-deep-rgb),0.063);}
@@ -187,7 +187,7 @@ html.theme-christmas .news-page .news-kind-tabs button{color:var(--x-muted);}
 html.theme-christmas .news-page .news-tabs button:hover,
 html.theme-christmas .news-page .news-kind-tabs button:hover{background:var(--x-cream);color:var(--x-red);}
 html.theme-christmas .news-page .news-tabs button.active,
-html.theme-christmas .news-page .news-kind-tabs button.active{background:var(--x-red);}
+html.theme-christmas .news-page .news-kind-tabs button.active{background:var(--x-red);color:#fff;}
 html.theme-christmas .news-page .news-search{color:var(--x-text);}
 html.theme-christmas .news-page .news-search:focus-visible{border-color:var(--x-beige);}
 html.theme-christmas .news-page .news-count{color:var(--x-muted);}
@@ -247,6 +247,7 @@ html.theme-christmas .v17-tag{border:1px solid var(--x-line);color:var(--x-text)
 html.theme-christmas .v17-tag.warn{border-color:var(--x-line);color:var(--x-text);background:var(--x-cream);}
 html.theme-christmas .v17-page-head>span{color:var(--x-text);}
 html.theme-christmas .v17-tabs button{border:1px solid var(--x-line);color:var(--x-text);}
+html.theme-christmas .v17-tabs button.selected{background:var(--x-deep);color:#fff;border-color:var(--x-deep);}
 html.theme-christmas .v17-card,
 html.theme-christmas .v17-form,
 html.theme-christmas .v17-doc-detail{box-shadow:0 8px 25px rgba(var(--x-deep-rgb),0.047);}
@@ -272,7 +273,7 @@ html.theme-christmas .v19-student-heading p{color:var(--x-muted);}
 /* fund-student.css */
 html.theme-christmas #fundStudentRoot{color:var(--x-text);}
 html.theme-christmas .fund-student-tabs button{color:var(--x-pine);}
-html.theme-christmas .fund-student-tabs button.selected{background:var(--x-deep);}
+html.theme-christmas .fund-student-tabs button.selected{background:var(--x-deep);color:#fff;}
 html.theme-christmas .fund-student-metrics>div,
 html.theme-christmas .fund-personal{border:1px solid var(--x-line);}
 html.theme-christmas .fund-student-metrics small,
