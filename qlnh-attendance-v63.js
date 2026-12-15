@@ -3,7 +3,7 @@
  const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const $=id=>document.getElementById(id),el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=String(text);return n;};
  const date=t=>new Date(t).toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'}),clock=t=>new Date(t).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
- const state={data:null,tab:'missing',busy:false,expanded:new Set(),expandedStats:new Set(),serverDelta:0,rollovers:new Set()};
+ const state={data:null,gateSignature:'',tab:'missing',busy:false,expanded:new Set(),expandedStats:new Set(),serverDelta:0,rollovers:new Set()};
  const current=()=>window.QLNH_STUDENT&&!window.QLNH_GUEST;
  const api=()=>window.QLNH.request('/api/v26/data');
  const write=(cmd,item)=>window.QLNH.request('/api/v26/write',{method:'POST',data:{cmd,item}});
@@ -21,9 +21,10 @@ function countdownText(target,now){const seconds=Math.max(0,Math.ceil((target-no
    if(now<start)return {state:'upcoming',label:'Sắp mở điểm danh',target:start};
    if((!s.manuallyClosed&&now<end)||extension>now)return {state:'open',label:'Đang mở điểm danh',target:extension>now?extension:(Number.isFinite(end)?end:null)};
    return {state:'closed',label:'Đã đóng điểm danh',target:null};}
- function attendanceUI(){const root=$('qv26AttendancePanel');if(!root)return;root.replaceChildren();const data=state.data;if(!data?.sessions?.length)return;
+ function gateSignature(){const now=window.QLNH_GATE_NOW?.()??(Date.now()+state.serverDelta);return JSON.stringify((state.data?.sessions||[]).map(s=>[s.id,attendanceState(s,now).state,attendanceState(s,now).target]));}
+ function attendanceUI(){state.gateSignature=gateSignature();const root=$('qv26AttendancePanel');if(!root)return;root.replaceChildren();const data=state.data;if(!data?.sessions?.length)return;
    root.append(el('h2','','Điểm danh theo hoạt động'));
-   for(const s of data.sessions){const now=Date.now()+state.serverDelta,status=attendanceState(s,now),card=el('article','qv26-att-card qv27-att-card');card.dataset.sessionId=s.id;
+   for(const s of data.sessions){const now=(window.QLNH_GATE_NOW?.()??(Date.now()+state.serverDelta)),status=attendanceState(s,now),card=el('article','qv26-att-card qv27-att-card');card.dataset.sessionId=s.id;
      const top=el('button','qv27-card-top');top.type='button';top.setAttribute('aria-expanded',String(state.expanded.has(s.id)));
      const head=el('span','qv27-card-heading');head.append(el('strong','',s.title),el('small','',date(s.start)+' · '+clock(s.start)+' · '+(s.location||'Chưa ghi địa điểm')));const right=el('span','qv27-card-right');right.append(el('span','qv27-card-status '+status.state,status.label));
      if(status.target){const count=el('span','qv27-countdown',countdownText(status.target,now));count.dataset.target=String(status.target);count.dataset.session=s.id;count.dataset.phase=status.state;right.append(count);}
@@ -38,18 +39,16 @@ function countdownText(target,now){const seconds=Math.max(0,Math.ceil((target-no
          for(const [id,title] of groups){const b=button(title+' ('+(rows||[]).filter(x=>x.status===id).length+')',()=>{state.tab=id;attendanceUI();});if(state.tab===id)b.classList.add('qv26-selected');select.append(b);}content.append(select);
          const ul=el('div','qv26-roster');for(const x of (rows||[]).filter(x=>x.status===state.tab)){const row=el('div','qv26-person');row.append(el('span','',x.name||x.mssv));if(x.hasIssue&&!official)row.append(el('small','','Đã báo lỗi'));if(x.late)row.append(el('small','','Nộp trễ'));ul.append(row);}content.append(ul);}
        const act=el('div','qv26-actions');if(s.allowAbsence)act.append(button('Xin phép vắng',()=>requestForm(s,'absence')));if(!official&&status.state==='open')act.append(button('Báo lỗi điểm danh',()=>requestForm(s,'error')));if(official&&s.allowAppeal)act.append(button('Xem xét kết quả',()=>requestForm(s,'appeal')));
-       const photo=button(status.state==='upcoming'?'Chưa đến giờ chụp ảnh':status.state==='closed'?'Đã đóng điểm danh':'Chụp ảnh điểm danh',()=>{if(attendanceState(s,Date.now()+state.serverDelta).state==='open')window.QLNH_ATTENDANCE_OPEN?.(s.id);});photo.disabled=status.state!=='open';act.append(photo);content.append(act);
+       const photo=button(status.state==='upcoming'?'Chưa đến giờ chụp ảnh':status.state==='closed'?'Đã đóng điểm danh':'Chụp ảnh điểm danh',()=>{if(attendanceState(s,(window.QLNH_GATE_NOW?.()??(Date.now()+state.serverDelta))).state==='open')window.QLNH_ATTENDANCE_OPEN?.(s.id);});photo.disabled=status.state!=='open';act.append(photo);content.append(act);
        const mine=(state.data?.requests||[]).filter(r=>r.sessionId===s.id);if(mine.length){const log=el('section','qv26-request-log');log.append(el('h4','','Yêu cầu của tôi'));for(const r of mine){const row=el('div','qv26-rem-row'),txt=el('span','',({absence:'Xin phép vắng mặt',error:'Báo lỗi điểm danh',appeal:'Xem xét kết quả'})[r.type]+' · '+viRequest(r.status)+(r.reply?' · '+r.reply:''));row.append(txt);if(r.status==='more')row.append(button('Bổ sung',()=>supplementForm(s,r)));log.append(row);}content.append(log);}
      }
      root.append(card);
    }
  }
- function tickCountdown(){if(!current()||document.hidden||document.body.dataset.currentPage!=='attendance')return;
-   const now=Date.now()+state.serverDelta;document.querySelectorAll('#qv26AttendancePanel .qv27-countdown[data-target]').forEach(node=>{const target=Number(node.dataset.target);node.textContent=countdownText(target,now);if(target<=now){const key=node.dataset.session+':'+node.dataset.phase+':'+target;if(!state.rollovers.has(key)){state.rollovers.add(key);refresh();}}});
- }
+ function tickCountdown(){if(!current()||document.hidden||document.body.dataset.currentPage!=='attendance')return;if(state.gateSignature!==gateSignature()){attendanceUI();void refresh();}const now=window.QLNH_GATE_NOW?.()??(Date.now()+state.serverDelta);document.querySelectorAll('#qv26AttendancePanel .qv27-countdown[data-target]').forEach(node=>{node.textContent=countdownText(Number(node.dataset.target),now);});}
  function button(label,fn){const b=el('button','',label);b.type='button';b.onclick=fn;return b;}
- async function refresh(){if(!current()||state.busy||document.body.dataset.currentPage!=='attendance')return;init();state.busy=true;const owner=window.QLNH?.authToken;try{const fresh=await api();if(owner!==window.QLNH?.authToken||!current()||document.body.dataset.currentPage!=='attendance')return;state.data=fresh;state.serverDelta=Date.parse(state.data?.serverNow||'')-Date.now()||0;attendanceUI();}catch(e){const root=$('qv26AttendancePanel');if(root&&owner===window.QLNH?.authToken&&(!state.data||[401,403].includes(e.status))){state.data=null;root.textContent='Không tải được điểm danh. Vui lòng thử lại.';}}finally{state.busy=false;}}
+ async function refresh(){if(!current()||state.busy||document.body.dataset.currentPage!=='attendance')return;init();state.busy=true;const owner=window.QLNH?.authToken;try{const start=performance.now();const fresh=await api();if(owner!==window.QLNH?.authToken||!current()||document.body.dataset.currentPage!=='attendance')return;state.data=fresh;window.QLNH_GATE_SYNC?.(fresh.serverNow,start);state.serverDelta=Date.parse(state.data?.serverNow||'')-Date.now()||0;attendanceUI();}catch(e){const root=$('qv26AttendancePanel');if(root&&owner===window.QLNH?.authToken&&(!state.data||[401,403].includes(e.status))){state.data=null;root.textContent='Không tải được điểm danh. Vui lòng thử lại.';}}finally{state.busy=false;}}
  window.QLNH_V26_PAGE=(name)=>{if(name==='attendance'){init();refresh();}};window.QLNH_V26_REFRESH=refresh;init();refresh();
- setInterval(tickCountdown,1000);
+ setInterval(tickCountdown,500);document.addEventListener('visibilitychange',()=>{if(!document.hidden){tickCountdown();void refresh();}});window.addEventListener('pageshow',tickCountdown);window.addEventListener('online',()=>{tickCountdown();void refresh();});
  setInterval(()=>{if(!document.hidden&&current()&&document.body.dataset.currentPage==='attendance')refresh()},45000);
 })();
