@@ -114,6 +114,6 @@ html.theme-newyear #documents .v17-docicon{background:#090909!important;color:#F
 html.theme-newyear #exams .v17-card{border:0!important;border-top:1px solid #090909!important;background:#F6F5F1!important;box-shadow:none!important;border-radius:0!important}
 html.theme-newyear #funds .fund-personal{background:#090909!important;color:#F6F5F1!important;border-radius:0!important;box-shadow:none!important}
 html.theme-newyear #funds .fund-personal :is(.fund-balance,.fund-personal-caption,.fund-personal-name,.fund-personal-note){color:#F6F5F1!important}
-html.theme-newyear #funds .fund-balance{font:800 clamp(30px,5vw,65px)/1.1 var(--ed-sans)!important;overflow-wrap:anywhere}
+/* RC3: financial typography belongs to Core UI; theme changes presentation only. */
 html.theme-newyear #funds .fund-student-item{border-radius:0!important;border-bottom:1px solid #a8abb2!important;box-shadow:none!important}
 @media(max-width:700px){html.theme-newyear #activities .itemCard{grid-template-columns:68px minmax(0,1fr);gap:12px}html.theme-newyear #activities .eventSide{grid-column:1/-1}html.theme-newyear #attendance .att-session-top{flex-direction:column;align-items:flex-start}}

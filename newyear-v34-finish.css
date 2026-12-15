@@ -49,7 +49,7 @@ html.theme-newyear #documents .v17-docicon{background:#090909!important;color:#F
 html.theme-newyear #exams .v17-card{border:0!important;border-top:1px solid #090909!important;background:#F6F5F1!important;box-shadow:none!important;border-radius:0!important}
 html.theme-newyear #funds .fund-personal{background:#090909!important;color:#F6F5F1!important;border-radius:0!important;box-shadow:none!important}
 html.theme-newyear #funds .fund-personal :is(.fund-balance,.fund-personal-caption,.fund-personal-name,.fund-personal-note){color:#F6F5F1!important}
-html.theme-newyear #funds .fund-balance{font:800 clamp(30px,5vw,65px)/1.1 var(--ed-sans)!important;overflow-wrap:anywhere}
+/* RC3: financial typography belongs to Core UI; theme changes presentation only. */
 html.theme-newyear #funds .fund-student-item{border-radius:0!important;border-bottom:1px solid #a8abb2!important;box-shadow:none!important}
 html.theme-newyear .ny31-letter{overflow-wrap:anywhere;white-space:normal}
 html.theme-newyear .ny31-letter p{white-space:pre-wrap;line-height:1.8}
