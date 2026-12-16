@@ -100,7 +100,7 @@ function shortcuts(){
 }
 
 function login(){
- const on=root.matches('.login75.theme-civic-heritage');
+ const on=root.matches('.theme-civic-heritage');
  for(const id of ['studentPassword','studentNewPassword','studentConfirmPassword']){
  const x=$(id);if(!x)continue;
  const b=$('show75'+id);
@@ -113,7 +113,7 @@ function login(){
  }
 }
 let loginSignal=new AbortController();
-if(!window.V75PREVIEW){login();new MutationObserver(()=>{if(!root.matches('.login75.theme-civic-heritage')){loginSignal.abort();loginSignal=new AbortController()}login()}).observe(root,{attributes:true,attributeFilter:['class']})}
+if(!window.V75PREVIEW){login();new MutationObserver(()=>{if(!root.matches('.theme-civic-heritage')){loginSignal.abort();loginSignal=new AbortController()}login()}).observe(root,{attributes:true,attributeFilter:['class']})}
 function menu75(on){
  for(const [id,suffix] of [['notices',' chung'],['notificationCenter',' cá nhân']]){
  const label=document.querySelector('#drawer [data-page="'+id+'"] .qlnh-v28-label');if(label)label.textContent='Thông báo'+(on?suffix:'')
@@ -134,9 +134,9 @@ function menu75(on){
 }
 
 function update(){
- const on=d.enabled===true&&root.classList.contains('theme-civic-heritage'),key=JSON.stringify([on,d,window.QLNH_GUEST,window.QLNH_STUDENT?.allowed,c.slogan,c.bannerUrl,c.moTaLop,c.ch_moTa,mobile.matches,media.matches]);
+ const on=root.classList.contains('theme-civic-heritage'),key=JSON.stringify([on,d,window.QLNH_GUEST,window.QLNH_STUDENT?.allowed,c.slogan,c.bannerUrl,c.moTaLop,c.ch_moTa,mobile.matches,media.matches]);
  if(key!==signature){
- signature=key;active=on;clearInterval(timer);view=null;
+ signature=key;active=on;document.querySelectorAll('.vdeputy').forEach(n=>n.classList.remove('vdeputy'));clearInterval(timer);view=null;
  document.querySelectorAll('.vhero,.vmore,.vquick,.vlinks,.vjourney,.vextra,.vperson,.vmodal').forEach(n=>n.remove());root.classList.toggle('v75',on);
  if(!on){menu75(false);for(const u of ['hoi','doan']){const heading=$(u+'Cards')?.previousElementSibling?.querySelector('h2');if(heading)heading.textContent='Nhân sự '+units[u]}root.classList.remove('vstill');return}
  const nav=el('nav','vlinks');
@@ -156,6 +156,6 @@ if(!window.V75PREVIEW){
  if(count)new MutationObserver(()=>{const b=document.querySelector('.headerTools .vquick[data-link="notificationCenter"]');if(!b)return;const n=count.hidden?0:parseInt(count.textContent)||0;b.setAttribute('aria-label',n?'Thông báo · '+n+' chưa đọc':'Thông báo');b.classList.toggle('vunread',n>0)}).observe(count,{childList:true,attributes:true,subtree:true,characterData:true});
 }
 new MutationObserver(mark).observe(document.body,{attributes:true,attributeFilter:['data-current-page']});
-document.addEventListener('visibilitychange',mark);addEventListener('config75',e=>{c=e.detail||{};d=c.design75||{};update()});addEventListener('qlnh:season',update);mobile.addEventListener('change',update);media.addEventListener('change',update);
-if(window.V75PREVIEW){d=window.V75PREVIEW;update()}
+document.addEventListener('visibilitychange',mark);addEventListener('config75',e=>{c=e.detail||{};d={...c.design75};for(const k of [...Object.keys(units),'people','album'])d[k]=Array.isArray(d[k])?d[k].filter(x=>x&&typeof x==='object'):[];update()});addEventListener('qlnh:season',update);mobile.addEventListener('change',update);media.addEventListener('change',update);
+if(window.V75PREVIEW){d=window.V75PREVIEW;update()}else if(root.classList.contains("theme-civic-heritage"))update()
 })();
