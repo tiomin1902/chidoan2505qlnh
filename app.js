@@ -75,7 +75,7 @@ function render(){if(!state)return;const c=state.config||{};
  ].filter(([,value,flag])=>!bool(c[flag])&&value!=null&&String(value).trim()&&String(value)!=='Chưa cập nhật'));
  $('classDescription').textContent=c.moTaLop||'';
  document.getElementById('classIntroPanel').hidden=!bool(c.lop_hienMoTa===undefined?true:c.lop_hienMoTa)||!String(c.moTaLop||'').trim();
- info('doanCards',personnel('cd','doan'));info('hoiCards',personnel('ch','hoi'));
+ info('doanCards',personnel('cd','doan'));info('hoiCards',personnel('ch','hoi'));window.dispatchEvent(new CustomEvent('config75',{detail:c}));
  $('doanDescription').textContent=bool(c.cd_hienMoTa===undefined?true:c.cd_hienMoTa)?(c.cd_moTa||''):'';
  $('hoiDescription').textContent=bool(c.ch_hienMoTa===undefined?true:c.ch_hienMoTa)?(c.ch_moTa||''):'';
  document.getElementById('doanIntroPanel').hidden=!bool(c.cd_hienMoTa===undefined?true:c.cd_hienMoTa)||!String(c.cd_moTa||'').trim();
