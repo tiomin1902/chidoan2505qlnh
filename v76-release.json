@@ -1,1 +1,1 @@
-{"version":"76.0.0","name":"Unified Experience","scope":"frontend","base":"V75.2.4 + deployed Cangua/Sac Mau","backendChanged":false}
+{"version":"76.1.0","name":"Unified Experience – Guest Play","scope":"frontend + game workers","backendChanged":true,"cangua":"1.0.4","sacmau":"1.0.1"}
