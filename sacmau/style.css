@@ -4,3 +4,52 @@
 .brandmark{position:relative;line-height:0;font-size:0}.brandmark::before{content:'';position:absolute;width:8px;height:8px;border-radius:2px;left:calc(50% - 4px);top:8px;background:#d96a83;transform:rotate(45deg);box-shadow:12px 7px #ccad57,13px 20px #58af88,0px 26px #a18bd7,-12px 15px #70a9da}
 @media(max-width:700px){.brandmark::before{top:5px;width:6px;height:6px;left:calc(50% - 3px);box-shadow:9px 5px #ccad57,9px 15px #58af88,0 20px #a18bd7,-9px 11px #70a9da}}
 .flight{position:fixed;z-index:12;pointer-events:none;width:68px;border-radius:6px;box-shadow:0 8px 22px #0009}.strategy-fx{position:absolute;inset:0;pointer-events:none;border-radius:inherit;overflow:hidden;z-index:2}.strategy-fx.G{background:linear-gradient(120deg,transparent 33%,#b4d9ff50 48%,transparent 56%),linear-gradient(60deg,transparent 39%,#ef9cae70 50%,transparent 60%);animation:crossfx .6s both}.strategy-fx.D{border:4px dashed #e3c78a;animation:lockfx .6s both}.strategy-fx.C::before{content:'';position:absolute;top:50%;left:22%;right:22%;height:4px;background:#ffdd95;box-shadow:0 0 20px 8px #ffdd9560;animation:bridgefx .5s both}.strategy-fx.P::after{content:'⛨';position:absolute;inset:0;display:grid;place-items:center;color:#9fffe2;font-size:110px;text-shadow:0 0 40px #7fffd4;animation:shieldfx .6s both}.deal .hand-card{animation:dealfx .45s both}.deal .hand-card:nth-child(2){animation-delay:.04s}.deal .hand-card:nth-child(3){animation-delay:.08s}.deal .hand-card:nth-child(4){animation-delay:.12s}.deal .hand-card:nth-child(5){animation-delay:.16s}.deal .hand-card:nth-child(6){animation-delay:.20s}@keyframes dealfx{from{opacity:0;transform:translateY(-45px) rotateY(70deg) scale(.75)}}@keyframes crossfx{from{transform:scale(.85);opacity:0}40%{opacity:1}to{transform:scale(1.05);opacity:0}}@keyframes lockfx{from{opacity:0;transform:scale(.94) rotate(-4deg)}45%{opacity:1}to{opacity:0;transform:scale(1.02)}}@keyframes bridgefx{from{transform:scaleX(0);opacity:0}45%{opacity:1}to{opacity:0}}@keyframes shieldfx{from{opacity:0;transform:scale(.6)}45%{opacity:1}to{opacity:0;transform:scale(1.2)}}
+/* Party expansion: labels supplement the original color and symbol language. */
+#cardEffect{min-height:1.4em;margin:5px 0 8px;font-size:.84rem;color:inherit;opacity:.9}
+#gallery figure{min-width:0;margin:0;display:flex;flex-direction:column;gap:5px}
+#gallery figure img{width:100%;height:auto;display:block}
+#gallery figcaption{font-size:.74rem;line-height:1.35;overflow-wrap:anywhere}
+.strategy-fx.T,.strategy-fx.H,.strategy-fx.V,.strategy-fx.K,.strategy-fx.B,.strategy-fx.L{background:radial-gradient(ellipse at center,#ffd88960,transparent 66%);border:3px solid #e8c680;animation:crossfx .6s both}
+.strategy-fx.K{border-style:dashed}.strategy-fx.B{border-color:#7bdfbf}.strategy-fx.T{background:linear-gradient(125deg,#c67dfd40,#ffd37a55,#62ddbc40)}
+
+#gallery{grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px}
+/* Outside the dark playing surface, inherit the parent season's readable text. */
+html[data-qlnh-embedded][data-game="sacmau"] #game .game-head{color:var(--v76-ink)}
+html[data-qlnh-embedded][data-game="sacmau"] #game .game-head :is(.eyebrow,.timer strong){color:var(--v76-accent)}
+html[data-qlnh-embedded][data-game="sacmau"] #game .game-head small{color:var(--v76-muted)}
+html[data-qlnh-embedded][data-game="sacmau"] dialog :is(p,figcaption){color:var(--v76-ink)}
+/* One central discard pile; preserve the table's original visual language. */
+.single-center{width:min(66%,580px);gap:clamp(18px,5vw,70px);top:52%}
+.single-center .center-mark{width:120px}
+.single-center .center-mark img{width:clamp(65px,8vw,102px)}
+.single-pile{display:grid;justify-items:center;gap:5px;min-width:138px;max-width:230px;padding:12px 16px;border:1px solid #b6c3c246;border-radius:16px;background:#0c1c28c9;box-shadow:0 0 23px color-mix(in srgb,var(--active-pile,#8190a0) 45%,transparent)}
+.single-pile .pile{margin:0;display:grid;place-items:center}
+.single-pile .pile img{display:block;width:clamp(90px,10vw,132px);height:auto;margin:auto;box-shadow:0 8px 15px #0006}
+.pile-label{font-size:10px;letter-spacing:.1em;color:#c0d4df;font-weight:700}
+.active-color{font-weight:700;display:flex;align-items:center;gap:6px;color:#fff;font-size:12px;text-align:center}
+.active-color .dot{width:15px;height:15px;border:1px solid #fff8;border-radius:50%;flex:none}
+.active-rule{font-size:11px;color:#e9d9bc;text-align:center;min-height:1.4em}
+.color-picker{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%;justify-content:center}
+.color-picker[hidden]{display:none!important}
+.color-option{border:2px solid var(--choice);background:color-mix(in srgb,var(--choice) 65%,#101c26);color:white;font-size:12px;padding:7px 11px}
+.color-option.chosen{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 15px var(--choice)}
+.strategy-fx.U,.strategy-fx.F,.strategy-fx.W{border:4px solid #e7ca94;animation:crossfx .6s both;background:radial-gradient(ellipse,#f0b65c45,transparent 70%)}
+.strategy-fx.W{background:linear-gradient(120deg,#a82e4550,#235d9d50,#bd861f50,#26724e50,#7554a550)}
+@media(max-width:700px){.single-center{top:54%;width:100%;gap:14px}.single-center .center-mark{width:85px}.single-center .center-mark img{width:57px}.single-pile{min-width:130px;padding:7px 12px}.single-pile .pile img{width:88px}.single-table #effect{max-width:94%}.color-option{min-height:44px}}
+/* Premium finish; only the current player gets a strong moving halo. */
+.single-table{background:radial-gradient(ellipse at 42% 24%,#315b5d 0%,#193f45 48%,#102a34 100%)!important;box-shadow:inset 0 0 0 7px #293e42,inset 0 0 0 9px #c4a16a70,inset 0 0 60px #041d2b9c,0 15px 28px #0004}
+.single-table .opponent{transition:transform .22s,box-shadow .22s;z-index:1;background:linear-gradient(140deg,#303f50,#101e2c);border-color:#8ea1aa66}
+.single-table .opponent.active{transform:translate(-50%,-50%) scale(1.13);z-index:5;border:2px solid #ffdb82;background:linear-gradient(138deg,#4d4935,#182b36 70%);box-shadow:0 0 0 3px #fed97930,0 0 12px #ffde8eaa,0 0 30px #ffd57d77,0 9px 20px #0007;animation:seatglow 1.7s ease-in-out infinite}
+.turn-badge{display:block;width:max-content;max-width:100%;margin:0 auto 5px;padding:2px 8px;border-radius:20px;background:linear-gradient(135deg,#fff1b5,#e5ac4f);color:#302311;line-height:1.2;font-size:9px;font-weight:900;letter-spacing:.045em}
+.single-table .opponent.active strong{color:#fff1cc}
+.my-turn .hand-panel{border:2px solid #f0c579;box-shadow:0 0 17px #ffe28c55,0 8px 22px #0005}
+.my-turn #myCount{color:#ffdc8b;font-weight:700}
+.single-table .pile img,.hand-card img,.hero-fan img{filter:saturate(1.1) contrast(1.03);box-shadow:0 7px 14px #0005}
+.hand-card:disabled{opacity:.87;filter:saturate(.88)}
+.my-turn .hand-card:disabled{opacity:.56;filter:saturate(.72)}
+.hand-card.legal{box-shadow:0 2px 12px #ffdd8544,0 6px 14px #0005}
+.hand-card.legal:not(:disabled):hover{transform:translateY(-8px);box-shadow:0 0 18px #ffe6a7a0}
+@keyframes seatglow{0%,100%{box-shadow:0 0 0 3px #fed97930,0 0 12px #ffde8eaa,0 0 30px #ffd57d77,0 9px 20px #0007}50%{box-shadow:0 0 0 5px #fed97940,0 0 20px #ffeab6ee,0 0 40px #ffd57d88,0 9px 20px #0007}}
+.reduced .opponent.active{animation:none}
+@media(prefers-reduced-motion:reduce){.single-table .opponent.active{animation:none}}
+@media(max-width:700px){.single-table .opponent.active{transform:translate(-50%,-50%) scale(1.06)}.turn-badge{font-size:8px;padding:2px 3px}.single-table .opponent.active strong{font-size:10px}.single-center{top:56%}}
