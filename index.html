@@ -26,16 +26,33 @@
 })();
 </script>
 <meta name="theme-color" content="#FFF9F1"><meta name="description" content="LỚP 2505QLNH — Cổng thông tin sinh viên, hoạt động, Chi đoàn, Chi hội, bầu cử và bản tin."><link rel="manifest" href="./manifest.webmanifest?v=67.0.0"><link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&display=swap" rel="stylesheet"><link rel="preconnect" href="https://commons.wikimedia.org"><script id="qlnh-season-first-paint">document.documentElement.classList.add('qlnh-theme-preload');/* Recovery if the theme controller cannot load; never alters auth state. */setTimeout(()=>{if(!window.QLNH_SEASON)document.documentElement.classList.remove('qlnh-theme-preload');},10000);</script><script src="./theme-manager.js?v=75.2-startup.1"></script><style id="qlnh-theme-preload-style">
-/* V75.2: keep the authorized shell behind one neutral startup screen until the theme is ready. */
+/* V75.2.1 — cinematic brand introduction. CSS only; no video or network requests. */
 html.qlnh-theme-preload{background:#fffaf0}
 #qlnhStartup{display:none}
 html.qlnh-theme-preload:is(.qlnh-authenticated,.qlnh-guest) #qlnhStartup{
- position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;
- gap:14px;padding:26px;text-align:center;box-sizing:border-box;
- background:radial-gradient(circle at 100% 0%,#f5d7a7 0,transparent 35%),linear-gradient(155deg,#fffef7 0%,#fffaf0 58%,#fff2ec 100%);
- color:#273144;font-family:system-ui,"Be Vietnam Pro",sans-serif;
+ position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;
+ padding:24px;box-sizing:border-box;isolation:isolate;overflow:hidden;
+ background:radial-gradient(ellipse at 48% 48%,#202024 0%,#101013 48%,#08090b 100%);
+ color:#f5f1e8;text-align:center;font-family:Georgia,"Times New Roman",serif;
 }
-#qlnhStartup p{font-size:14px;line-height:1.6;margin:0;color:#64748b}
+#qlnhStartup::before{
+ content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 58%,#8b142526 0%,transparent 51%);
+}
+#qlnhStartup .qsu-title{position:relative;display:flex;flex-direction:column;align-items:center;max-width:100%;gap:clamp(11px,2.5vw,19px)}
+#qlnhStartup .qsu-kicker{font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.34em;padding-left:.34em;color:#f5f1e8;}
+#qlnhStartup .qsu-word{display:flex;justify-content:center;align-items:baseline;white-space:nowrap;font:italic 500 clamp(36px,10.7vw,83px)/1.04 Georgia,"Times New Roman",serif;letter-spacing:-.065em;padding-inline:.09em .16em;}
+#qlnhStartup .qsu-number{color:#e97886;}
+#qlnhStartup .qsu-name{color:#f5f1e8;}
+#qlnhStartup .qsu-rule{height:1px;width:clamp(64px,24vw,152px);background:#e97886;transform-origin:center}
+#qlnhStartup .qsu-kicker{animation:qsuKicker .55s ease-out both}
+#qlnhStartup .qsu-number{animation:qsuWord .72s cubic-bezier(.22,.8,.2,1) both}
+#qlnhStartup .qsu-name{animation:qsuWord .78s .10s cubic-bezier(.22,.8,.2,1) both}
+#qlnhStartup .qsu-rule{animation:qsuRule .75s .14s cubic-bezier(.2,.7,.2,1) both}
+@keyframes qsuKicker{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes qsuWord{from{opacity:.42;transform:translateY(13px);clip-path:inset(0 0 24% 0)}to{opacity:1;transform:translateY(0);clip-path:inset(0)}}
+@keyframes qsuRule{from{opacity:.4;transform:scaleX(.13)}to{opacity:1;transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){#qlnhStartup .qsu-kicker,#qlnhStartup .qsu-number,#qlnhStartup .qsu-name,#qlnhStartup .qsu-rule{animation:none!important}}
 html.qlnh-theme-preload:is(.qlnh-authenticated,.qlnh-guest) body>:not(#qlnhStartup){visibility:hidden!important}
 html.qlnh-theme-preload:is(.qlnh-authenticated,.qlnh-guest) body{overflow:hidden!important}
 </style><link rel="stylesheet" href="./site-shell.css?v=69.3.0"><link rel="stylesheet" href="./theme-2011.css?v=20.1.0"><title>LỚP 2505QLNH | Cổng thông tin</title><script id="qlnh-v197-display-time">
@@ -206,7 +223,7 @@ html body .dgs-dialog button.dgs-gift:focus-visible:not(:disabled) svg {
 </style>
 <link rel="stylesheet" href="./tet-dinh-mui-rc4.css?v=74.3.0">
 <link rel="stylesheet" href="./v75.css?v=750"><script defer src="./v75.js?v=751"></script></head>
-<body data-current-page="home"><div id="qlnhStartup" role="status" aria-live="polite"><span class="student-auth-loading-mark">25</span><strong>LỚP 2505QLNH</strong><p>Đang chuẩn bị giao diện…</p></div><div id="studentAuthGate" class="student-auth-gate"><div id="studentAuthLoading" class="student-auth-loading" role="status" aria-live="polite">
+<body data-current-page="home"><div id="qlnhStartup" role="status" aria-live="polite" aria-label="Đang tải cổng thông tin lớp 2505QLNH"><div class="qsu-title" aria-hidden="true"><span class="qsu-kicker">LỚP</span><span class="qsu-word"><span class="qsu-number">2505</span><span class="qsu-name">QLNH</span></span><span class="qsu-rule"></span></div></div><div id="studentAuthGate" class="student-auth-gate"><div id="studentAuthLoading" class="student-auth-loading" role="status" aria-live="polite">
 <span class="student-auth-loading-mark">25</span><strong>LỚP 2505QLNH</strong>
 <p id="studentAuthLoadingStatus">Đang mở cổng thông tin của bạn…</p>
 <div id="studentAuthLoadingActions" class="student-auth-loading-actions"><button type="button" id="studentAuthRetry">THỬ LẠI</button><button type="button" id="studentAuthForgetDevice">ĐĂNG NHẬP TÀI KHOẢN KHÁC</button></div>
