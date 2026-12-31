@@ -130,7 +130,8 @@
    token=storageGet();if(!token){let useGuest=false;try{useGuest=localStorage.getItem(GUEST_PREF)==='1'}catch(_){}if(useGuest){try{await openGuest()}catch(e){showLogin();say(e.message,true)}}else showLogin();return;}
    restoring=true;document.documentElement.classList.add('qlnh-session-pending');
    if(loadActions)loadActions.style.display='none';
-   if(loadStatus)loadStatus.textContent='Đang xác minh thiết bị và mở trang chính…';
+   if(loadStatus)loadStatus.textContent='Đang kết nối…';
+   window.QLNH_STARTUP?.authStarted();
    try{
      const response=await request('/api/me');
      if(!response||!response.student)throw Error('Không đọc được trạng thái tài khoản.');
@@ -191,6 +192,8 @@
    try{localStorage.removeItem(GUEST_PREF)}catch(_){}
    // Explicitly logged-out users no longer receive targeted student notifications;
    // an existing browser permission is preserved for their next authorized login.
+   // Preserve only the public visual theme across this required full reload.
+   window.QLNH_SEASON?.rememberForReload?.();
    location.replace(location.pathname);
  }
  document.querySelectorAll('[data-student-logout]').forEach(b=>b.addEventListener('click',logout));
