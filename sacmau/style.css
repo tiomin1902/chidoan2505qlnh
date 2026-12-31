@@ -53,3 +53,10 @@ html[data-qlnh-embedded][data-game="sacmau"] dialog :is(p,figcaption){color:var(
 .reduced .opponent.active{animation:none}
 @media(prefers-reduced-motion:reduce){.single-table .opponent.active{animation:none}}
 @media(max-width:700px){.single-table .opponent.active{transform:translate(-50%,-50%) scale(1.06)}.turn-badge{font-size:8px;padding:2px 3px}.single-table .opponent.active strong{font-size:10px}.single-center{top:56%}}
+
+/* Local practice action: stable foreground/background contrast across site themes. */
+#lobby .entry .bot-play{width:100%;margin-top:10px;background:#244c43!important;color:#fff!important;border:1px solid #244c43!important;font-weight:750;min-height:46px;box-shadow:0 2px 7px #0002}
+#lobby .entry .bot-play:hover:not(:disabled){background:#193930!important;color:#fff!important}
+#lobby .entry .bot-play:focus-visible{outline:3px solid #b07d26;outline-offset:3px}
+#lobby .entry .bot-hint{margin:6px 0 2px;font-size:.82rem;line-height:1.45;color:var(--game-muted,var(--muted,#53606c))}
+#lobby .entry .bot-play:disabled{opacity:.6;cursor:wait}
