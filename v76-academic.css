@@ -1,4 +1,4 @@
-@import url('./v76-design.css?v=76.0.0');
+@import url('./v76-design.css?v=76.4.0');
 :root[data-theme]{--ink:var(--v76-ink);--muted:var(--v76-muted);--brand:var(--v76-accent);--line:var(--v76-line);--paper:var(--v76-bg);--white:var(--v76-surface)}
 html[data-theme] body{font-family:var(--v76-ui);background:transparent!important;color:var(--ink)}
 html[data-theme] :is(.panel,.tile){border-radius:var(--v76-radius)!important;border-color:var(--line)!important;box-shadow:var(--v76-shadow)!important;background:var(--white)!important}
@@ -6,3 +6,15 @@ html[data-theme] .hero{background:var(--brand)!important;color:white!important;b
 html[data-theme] .hero h1{font-family:var(--v76-display);color:#fff!important}
 html[data-theme] :is(button,input,select,textarea){font-family:var(--v76-ui);border-radius:var(--v76-radius)!important}
 html[data-theme] .primary{background:var(--brand)!important;color:white!important}
+
+/* V76.4 — calculator forms and feedback on paired surfaces. */
+html[data-theme] .hero :is(h1,h2,p,small,.muted){color:#fff!important}
+html[data-theme] :is(.panel,.tile) :is(label,.fieldhead,.muted,small):not(.field-error){color:var(--v76-muted)}
+html[data-theme] :is(input,select,textarea){background:var(--v76-surface);color:var(--v76-ink);border-color:#8a949c}
+html[data-theme] :is(input,textarea)::placeholder{color:var(--v76-muted);opacity:1}
+html[data-theme] :is(.field-error,.hint.error){color:var(--v764-error-ink)}
+html[data-theme] .warning{color:var(--v764-warn-ink);background:var(--v764-warn-surface)}
+html[data-theme] button:not(.primary){color:var(--v76-ink);background:var(--v76-surface);border-color:#8a949c}
+html[data-theme] button:disabled{opacity:1;color:var(--v764-disabled-ink)!important;background:var(--v764-disabled-bg)!important;border-color:#9da4ac!important}
+html[data-theme] :is(#exam-app,#gpa-app) button.danger{color:var(--v764-error-ink);background:var(--v764-error-surface);border-color:#b98589}
+html[data-theme] :is(#exam-app,#gpa-app) button[aria-pressed="true"]{color:var(--v76-accent-ink)!important;background:var(--v76-accent)!important;border-color:var(--v76-accent)!important}

@@ -16,3 +16,61 @@ html.theme-newyear .page.current :is(.v28-card,.v28-panel,.v17-card,.v17-block,.
 html .page.current :is(.v28-card,.v28-panel,.v17-card,.v17-block,.v17-list-card,.v17-empty){border-color:var(--v76-line)}
 html .page.current :is(.v28-card,.v28-panel,.v17-card,.v17-list-card){font-family:var(--v76-ui)}
 @media(max-width:640px){html #games .qlnh-context-back{max-width:100%;white-space:normal}}
+
+/* V76.4 – semantic foreground/background pairs, per existing seasonal palette.
+   No global forced text color: preserve colored banners, game cards and status meaning. */
+:root{
+ --v764-light-ink:var(--v76-ink);
+ --v764-light-muted:var(--v76-muted);
+ --v764-light-surface:var(--v76-surface);
+ --v764-dark-ink:#f8fafc;
+ --v764-dark-muted:#cbd5e1;
+ --v764-dark-surface:#111e2b;
+ --v764-error-ink:#881b24;
+ --v764-error-surface:#fff0ef;
+ --v764-warn-ink:#613810;
+ --v764-warn-surface:#fff5da;
+ --v764-ok-ink:#15563a;
+ --v764-ok-surface:#edf9ee;
+ --v764-disabled-ink:#58616b;
+ --v764-disabled-bg:#e6e8ea
+}
+/* Navigation buttons can be rendered on a dark masthead; give both colors a single owner. */
+html #ballotBack,html .qlnh-v28-public-link{
+ color:var(--v76-accent)!important;background:var(--v76-surface)!important;
+ border:1px solid var(--v76-line)!important;
+}
+html :is(#ballotBack,.qlnh-v28-public-link):hover{
+ background:var(--v76-accent)!important;color:var(--v76-accent-ink)!important;border-color:var(--v76-accent)!important
+}
+/* Neutral metadata on deliberately light surfaces, not colored organization banners. */
+html :is(#notificationCenter,#pushPrefs) .push-small,html #pushPrefs #pushStatus{
+ color:var(--v76-muted)!important
+}
+html.theme-2011 :is(#notificationCenter,#activities,#notices,#news,#pushPrefs,#ballot,#attendance) .content-page-head>p{
+ color:var(--v76-muted)!important
+}
+html :is(#notificationCenter,#activities,#notices) .loadingLine,
+html #notificationCenter .nuInboxToolbar label,
+html #notices :is(.qlnh-notices-search,.qlnh-notices-filter){color:var(--v76-muted)!important}
+html.theme-christmas #pushPrefs :is(.push-secondary,.push-plain){color:#294b3d!important;background:#f6faf4!important;border-color:#9fb8a7!important}
+html.theme-newyear #studentAuthGate .theme-login-form-block :is(p,.student-auth-note){color:#4b535c!important}
+/* Teacher tribute: pale pink surfaces need darker wine text, not legacy gold/white. */
+html.theme-2011 .siteFooter .photoCredit,
+html.theme-2011 .siteFooter .photoCredit a{color:#593044!important}
+html.theme-2011 .theme-v2-bottom span,
+html.theme-2011 :is(.theme-v2-kicker,.theme-v2-greeting,.theme-v2-rule),
+html.theme-2011 .theme-v2-anniversary small,
+html.theme-2011 .theme-auth-heading :is(.theme-auth-flower,.theme-eyebrow,h2),
+html.theme-2011 #themeAdvisorPortrait span{color:#75334d!important}
+html.theme-2011 #doan .branch-kicker,
+html.theme-2011 #doan .branch-kicker svg{color:#592139!important}
+/* Keyboard focus remains legible on both light and dark backgrounds. */
+html :is(#ballotBack,.qlnh-v28-public-link):focus-visible{outline:2px solid var(--v76-accent);outline-offset:3px;box-shadow:0 0 0 2px var(--v76-surface)}
+html.theme-2011 #drawer :is(.qlnh-v28-menu-kicker,#studentAccountName){color:#663349!important}
+/* Startup/recovery owns a solid fallback beneath its cinematic gradient. */
+html:is(.qsu-active,.qsu-exiting,.qlnh-session-pending) #qlnhStartup{
+ background-color:var(--qsu-bg,#fff9f1)!important;
+ background-image:var(--qsu-paint,none)!important;
+ color:var(--qsu-ink,#712638)!important
+}

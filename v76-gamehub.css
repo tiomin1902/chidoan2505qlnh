@@ -15,3 +15,9 @@ button:not(.primary):not(.v66-tile),textarea,input,select{background:var(--white
 @media(max-width:1000px){.v76-games-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.v76-games-grid,.v66-grid{grid-template-columns:1fr}.gamecard{flex-direction:row;min-height:0}.game-shell{padding:12px!important}.gamecard .icon{width:46px;height:46px}.v76-online-tools h1{margin:0}}
 .gamecard>div:last-child{display:flex;flex-direction:column;flex:1;align-self:stretch}.gamecard .primary{align-self:flex-start;margin-top:auto}
 :host([data-theme="newyear"]) .hero h1{font-style:italic;font-weight:500}
+
+/* V76.4 — buttons/inputs in the shadow-root have their own cascade. */
+button:not(.primary):not(.v66-tile),textarea,input,select{color:var(--ink);background:var(--white);border-color:#8a949c}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+button:disabled{opacity:1!important;color:var(--v764-disabled-ink,#58616b)!important;background:var(--v764-disabled-bg,#e6e8ea)!important;border-color:#9da4ac!important}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
