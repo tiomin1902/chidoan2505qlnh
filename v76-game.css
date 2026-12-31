@@ -1,0 +1,29 @@
+@import url('./v76-design.css?v=76.0.0');
+/* Child shell receives season tokens. The playing surface/cards retain their original colors. */
+html[data-qlnh-embedded]{color-scheme:light;background:transparent;font-family:var(--v76-ui);--ink:var(--v76-ink);--muted:var(--v76-muted);--paper:var(--v76-bg);--line:var(--v76-line);--white:var(--v76-surface);--green:var(--v76-accent);--gold:var(--v76-gold)}
+html[data-qlnh-embedded] body{min-height:0!important;background:transparent;color:var(--v76-ink);font-family:var(--v76-ui);overflow-x:hidden}
+html[data-qlnh-embedded] header{height:auto;min-height:0;background:transparent;color:var(--v76-ink);border:0;border-bottom:1px solid var(--v76-line);padding:8px 0;position:relative;justify-content:flex-end}
+html[data-qlnh-embedded] header .brand,html[data-qlnh-embedded] header .back,html[data-qlnh-embedded] #exit,html[data-qlnh-embedded] footer{display:none!important}
+html[data-qlnh-embedded] header nav,html[data-qlnh-embedded] .head-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+html[data-qlnh-embedded] main{padding:16px 0!important;max-width:none!important;margin:0!important}
+html[data-qlnh-embedded] :is(header button,header .ghost,.panel,.boardcard,.entry,dialog){background:var(--v76-surface);color:var(--v76-ink);border:1px solid var(--v76-line);border-radius:var(--v76-radius);box-shadow:var(--v76-shadow)}
+html[data-qlnh-embedded] :is(header button,header .ghost){min-height:44px;padding:8px 12px}
+html[data-qlnh-embedded] :is(.headline h1,.lobby h1,.panel h2){font-family:var(--v76-display);color:var(--v76-ink)}
+html[data-qlnh-embedded] :is(.headline,.lobby,.panel) :is(p,small,.fine,.muted){color:var(--v76-muted)}
+html[data-qlnh-embedded] .lobby :is(input,select,button:not(.primary)),html[data-qlnh-embedded] .panel :is(input,select){background:var(--v76-surface);color:var(--v76-ink);border-color:var(--v76-line)}
+html[data-qlnh-embedded] :is(.lobby,.panel) button.primary{background:var(--v76-accent);color:#fff;border-color:var(--v76-accent)}
+html[data-qlnh-embedded] :is(.lobby,.panel) button,html[data-qlnh-embedded] :is(input,select){border-radius:var(--v76-radius);font-family:var(--v76-ui)}
+html[data-qlnh-embedded][data-game="sacmau"] .lobby .hero{background:none;color:var(--v76-ink)}
+html[data-qlnh-embedded][data-game="sacmau"] .lobby .hero em{color:var(--v76-accent)}
+html[data-qlnh-embedded][data-game="sacmau"] .features span{color:var(--v76-ink);border-color:var(--v76-line);background:var(--v76-surface)}
+html[data-qlnh-embedded] .status{color:var(--v76-muted)}
+html[data-qlnh-embedded][data-game="sacmau"] #game{color:#f6f1e8}
+html[data-qlnh-embedded][data-game="sacmau"] #game .table{background:#172d39}
+@media(max-width:650px){html[data-qlnh-embedded] main{padding:10px 0!important}html[data-qlnh-embedded] header nav,html[data-qlnh-embedded] .head-actions{justify-content:flex-start}}
+/* The app shell owns the title; retain game connection/status and rule/settings controls. */
+html[data-qlnh-embedded][data-game="cangua"] .headline>div:first-child{display:none}
+html[data-qlnh-embedded][data-game="cangua"] .headline{justify-content:flex-end;margin:0 0 12px;padding:0}
+html[data-qlnh-embedded][data-game="sacmau"] .lobby label{color:var(--v76-ink)}
+html[data-qlnh-embedded][data-game="sacmau"] .lobby .or{color:var(--v76-muted)}
+html[data-qlnh-embedded][data-game="sacmau"] .lobby .eyebrow{color:var(--v76-accent)}
+html[data-qlnh-embedded][data-game="sacmau"] #intro:not(.out){background-color:#101d29}

@@ -1,0 +1,8 @@
+@import url('./v76-design.css?v=76.0.0');
+:root[data-theme]{--ink:var(--v76-ink);--muted:var(--v76-muted);--brand:var(--v76-accent);--line:var(--v76-line);--paper:var(--v76-bg);--white:var(--v76-surface)}
+html[data-theme] body{font-family:var(--v76-ui);background:transparent!important;color:var(--ink)}
+html[data-theme] :is(.panel,.tile){border-radius:var(--v76-radius)!important;border-color:var(--line)!important;box-shadow:var(--v76-shadow)!important;background:var(--white)!important}
+html[data-theme] .hero{background:var(--brand)!important;color:white!important;border-radius:var(--v76-radius)!important}
+html[data-theme] .hero h1{font-family:var(--v76-display);color:#fff!important}
+html[data-theme] :is(button,input,select,textarea){font-family:var(--v76-ui);border-radius:var(--v76-radius)!important}
+html[data-theme] .primary{background:var(--brand)!important;color:white!important}
