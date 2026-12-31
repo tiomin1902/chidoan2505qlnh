@@ -22,12 +22,13 @@ function commit(selected){
  // Apply classes and dispatch in one synchronous task, after the bundle is ready.
  classes(selected);
  committed=selected;pending=false;
- let meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=selected==='lunar'?'#8E171C':selected==='newyear'?'#F6F5F1':on?'#fffefc':teacherOn?'#F1C6D7':'#8B1425';
+ const pageColor=selected==='lunar'?'#8E171C':selected==='newyear'?'#F6F5F1':on?'#fffefc':teacherOn?'#F1C6D7':'#8B1425';
+ if(!window.QLNH_STARTUP?.active){const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=pageColor;}
  const icon=document.querySelector('link[rel=icon]');if(icon){const href=on?'./christmas-icon.svg':teacherOn?'./icon-2011-192.png':'./icon-192.png';if(icon.getAttribute('href')!==href)icon.setAttribute('href',href);icon.setAttribute('type',on?'image/svg+xml':'image/png');}
  const touch=document.querySelector('link[rel=apple-touch-icon]');if(touch){const href=teacherOn?'./icon-2011-180.png':'./icon-180.png';if(touch.getAttribute('href')!==href)touch.setAttribute('href',href);}
  const next=JSON.stringify([selected,cfg]);if(signature!==next){signature=next;window.dispatchEvent(new CustomEvent('qlnh:season',{detail:{christmas:on,theme:selected,config:cfg}}));}
  const photo=document.querySelector('#home .hero-photo img[data-qlnh-default-src]');if(photo){if(selected==='default'&&photo.parentElement.getClientRects().length){if(!photo.hasAttribute('src')){photo.style.removeProperty('display');photo.src=photo.dataset.qlnhDefaultSrc;}}else photo.removeAttribute('src');}
- root.classList.remove('qlnh-theme-preload');clearTimeout(visualDeadline);updateDiag();
+ root.classList.remove('qlnh-theme-preload');clearTimeout(visualDeadline);updateDiag();window.QLNH_STARTUP?.themeReady(selected,pageColor);
 }
 // Prepare before committing; retain the previous theme during a later switch.
 function boundedWait(work,ms){
@@ -48,7 +49,7 @@ function prepareTheme(name){
 }
 function apply(){
  if(!domReady||!configReady)return;
- const selected=resolve();if(target!==selected){target=selected;generation++;}
+ const selected=resolve();window.QLNH_STARTUP?.select(selected);if(target!==selected){target=selected;generation++;}
  const seq=generation;
  if(!bundles[selected]||prepared.has(selected)){commit(selected);return;}
  if(waiting===seq)return;
@@ -80,5 +81,6 @@ const teacherBoot=tc&&['on','off','auto'].includes(tc.mode)&&/^\d{4}-\d{2}-\d{2}
 window.QLNH_THEME2011_BOOT=teacherBoot;teacher=active(teacherBoot);
 if(manager&&readPart('manager')&&readPart('christmas'))configReady=true;
 if(['default','lunar','teacher','christmas','newyear'].includes(demo))configReady=true;
+if(configReady)window.QLNH_STARTUP?.select(resolve());
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();

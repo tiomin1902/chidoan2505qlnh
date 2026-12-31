@@ -91,7 +91,7 @@
    document.documentElement.classList.remove('qlnh-authenticated','qlnh-session-pending');
    document.documentElement.classList.add('qlnh-guest');gate.hidden=true;btn.hidden=true;
    try{localStorage.setItem(GUEST_PREF,'1');}catch(_){}
-   await loadApp(false);
+   await loadApp(false);window.QLNH_STARTUP?.appReady();
    // Guest must actually fetch public content (not merely reveal empty sections).
    // Retry once after scripts have loaded; no student token, Push SDK or private API.
    window.QLNH_ROUTE?.restore();
@@ -105,7 +105,7 @@
    document.documentElement.classList.add('qlnh-authenticated');gate.hidden=true;btn.hidden=false;
    try{localStorage.removeItem(GUEST_PREF);}catch(_){}
    const n=$('studentAccountName');if(n)n.textContent=student.name||student.mssv;
-   await loadApp(false);applyAcl();window.QLNH_P69_AUTH?.();const startupUrl=location.href,initialQuery=new URL(startupUrl).searchParams;
+   await loadApp(false);applyAcl();window.QLNH_P69_AUTH?.();window.QLNH_STARTUP?.appReady();const startupUrl=location.href,initialQuery=new URL(startupUrl).searchParams;
    v60Init().catch(()=>{});const privateReady=loadApp(true).catch(e=>console.warn('Không tải được thông báo đẩy:',e.message));
    if(typeof window.refresh==='function')void window.refresh(false,true);else if(typeof refresh==='function')void refresh(false,true);
    if(window.QLNH_ACL_HAS('news')&&typeof window.QLNH_REFRESH_NEWS==='function')void window.QLNH_REFRESH_NEWS();
