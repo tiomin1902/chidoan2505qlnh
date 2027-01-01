@@ -1,1 +1,8 @@
-{"version": "76.6.0", "name": "Instant play and calendar retirement", "scope": "web and admin frontend", "backendChanged": false, "cangua": "1.0.4", "sacmau": "1.2.0"}
+{
+  "version": "76.6.1",
+  "name": "Remove retired navigation and invalidate legacy script URLs",
+  "scope": "web and admin frontend",
+  "backendChanged": false,
+  "cangua": "1.0.4",
+  "sacmau": "1.2.0"
+}

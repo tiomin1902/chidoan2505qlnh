@@ -12,7 +12,7 @@
  const txt=x=>String(x??'');
  const types={qlnh_news_feed:'Bản tin',qlnh_notice:'Thông báo chung',qlnh_news_lop:'Lớp',
   qlnh_news_doan:'Chi đoàn',qlnh_news_hoi:'Chi hội',qlnh_activity:'Hoạt động',
-  qlnh_attendance:'Điểm danh',qlnh_reminder:'Thông báo tự động',qlnh_congress_doan:'Chi đoàn',
+  qlnh_attendance:'Điểm danh',qlnh_congress_doan:'Chi đoàn',
   qlnh_congress_hoi:'Chi hội',qlnh_election:'Bầu cử',doc:'Tài liệu',doc_batch:'Tài liệu',
   withdrawn:'Tài liệu',
   };
@@ -47,7 +47,7 @@
    local.hidden=[...server].filter(([,state])=>state==='hidden').map(([id])=>id);persist();
   }
  }catch(e){console.warn('Dùng trạng thái thông báo trên thiết bị:',e);}}
- function retired(n){let u;try{u=new URL(n.url||'',location.href)}catch{}const target=String(n.target||'').toLowerCase(),kind=String(n.kind||'').toUpperCase();return ['exam','exam_batch','exam_group','reminder','report','qlnh_reminder','calendar'].includes(target)||/^(?:V17_|V18_|V19_)?EXAM(?:_|$)|^(?:V17_)?EXAM_REPORT|^V40_(?:REMIND|DIGEST)|^REMINDER$/.test(kind)||!!(u&&(u.searchParams.has('qlnh_exam')||u.searchParams.get('v17')==='exams'||u.searchParams.get('v26')==='calendar'||['#qlnh-page-exams','#qlnh-page-calendar'].includes(u.hash)));}
+ function retired(n){let u;try{u=new URL(n.url||'',location.href)}catch{}const target=String(n.target||'').toLowerCase(),kind=String(n.kind||'').toUpperCase(),legacy=(kind+' '+target).toUpperCase();const stopped=/^EXAM(?:_|$)|(?:^|_)EXAM(?:_|$)|(?:^|_)(?:REMINDER|REMINDERS|DIGEST|CALENDAR)(?:_|$)/.test(kind)||/^(?:V57_)?(?:ACT_(?:AFTER_OPEN|CLOSE|OPEN|START)|ATT_(?:AFTER_OPEN|CLOSE|OPEN)|POLL_(?:AFTER_OPEN|CLOSE)|SURVEY_(?:AFTER_OPEN|CLOSE)|V55_ACT_(?:CYCLE|DAILY))$/.test(kind);return (!/FUND|BIRTHDAY/.test(legacy)&&stopped)|| ['exam','exam_batch','exam_group','reminder','report','qlnh_reminder','calendar'].includes(target)||/^(?:V17_|V18_|V19_)?EXAM(?:_|$)|^(?:V17_)?EXAM_REPORT|^V40_(?:REMIND|DIGEST)|^REMINDER$/.test(kind)||!!(u&&(u.searchParams.has('qlnh_exam')||u.searchParams.get('v17')==='exams'||u.searchParams.get('v26')==='calendar'||['#qlnh-page-exams','#qlnh-page-calendar'].includes(u.hash)));}
  function sorted(){return items.filter(n=>!retired(n)&&!hidden(n.id)).slice().sort((a,b)=>(Date.parse(b.time)||0)-(Date.parse(a.time)||0));}
  function dateTime(time){try{
   const d=new Date(time);if(!Number.isFinite(d.getTime()))return '';
