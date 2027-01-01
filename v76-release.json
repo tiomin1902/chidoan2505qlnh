@@ -1,8 +1,9 @@
 {
-  "version": "76.6.1",
-  "name": "Remove retired navigation and invalidate legacy script URLs",
-  "scope": "web and admin frontend",
-  "backendChanged": false,
+  "version": "77.0.0",
+  "name": "Đấu trường Tiếng Việt",
+  "scope": "new game + routes",
+  "backendChanged": true,
   "cangua": "1.0.4",
-  "sacmau": "1.2.0"
+  "sacmau": "1.2.0",
+  "tiengviet": "1.0.0"
 }

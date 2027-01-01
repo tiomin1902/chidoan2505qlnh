@@ -1,0 +1,21 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Đấu trường Tiếng Việt · 2505QLNH</title><script>
+(()=>{const q=new URLSearchParams(location.search),themes=['civic','teacher','christmas','newyear','lunar'];document.documentElement.dataset.theme=themes.includes(q.get('theme'))?q.get('theme'):'civic';if(window===parent&&!q.has('preview')){const u=new URL('../',location.href);if(/^[A-HJ-NP-Z2-9]{6}$/.test(q.get('room')||''))u.searchParams.set('room',q.get('room'));u.hash='qlnh-game-tiengviet';location.replace(u.href)}})()
+</script><link rel="stylesheet" href="style.css?v=1.0.0"></head><body>
+<main id="app">
+<section id="lobby">
+<div class="mast"><div><div class="kicker">2505QLNH · TRÒ CHƠI NGÔN NGỮ</div><h1>Đấu trường<br>Tiếng Việt<span class="dot">.</span></h1><p>Vốn từ, phản xạ và sự chính xác.</p></div><div class="letter-art" aria-hidden="true"><span>Đ</span><span>Ữ</span><span>Á</span><span>Ê</span></div></div>
+<div class="layout">
+<div class="pane"><h2>Chọn thử thách</h2><div id="modes" class="modegrid"></div></div>
+<div class="pane setup"><h2>Bắt đầu</h2><label>Tên hiển thị<input id="name" maxlength="32" placeholder="Tên hoặc nickname" autocomplete="nickname"></label><label>Hình thức<select id="play"><option value="online">Bạn bè trực tuyến</option><option value="solo">Luyện tập một mình</option><option value="bot">Đấu với máy</option></select></label><label>Số người<select id="capacity"></select></label><label>Độ khó<select id="difficulty"><option value="easy">Dễ</option><option value="normal" selected>Vừa</option><option value="hard">Khó</option></select></label><label>Số câu<select id="count"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label><label id="chainLabel">Kiểu nối từ<select id="chainStyle"><option value="race">Đua nối từ</option><option value="turn">Luân phiên</option></select></label><button class="primary wide" id="create">Tạo phòng</button><div class="divider">hoặc tham gia phòng</div><div class="join"><input id="roomcode" maxlength="6" aria-label="Mã phòng" placeholder="MÃ PHÒNG" autocomplete="off"><button id="join">Vào</button></div><p class="note" id="health">Đang kiểm tra máy chủ…</p><p class="note">Không lưu lịch sử hay bảng xếp hạng dài hạn. Tên chỉ dùng trong phòng.</p></div>
+</div>
+</section>
+<section id="waiting" hidden><div class="mast compact"><div><div class="kicker">PHÒNG CHỜ</div><h1 id="roomtitle">Mã phòng</h1><p id="roomrules"></p></div><div class="roommark">ABC</div></div><div class="pane wait"><div class="roomcode" id="roomdisplay"></div><div class="actions"><button id="copy">Sao chép mã</button><button id="share">Sao chép liên kết</button></div><div id="waitingPlayers" class="players"></div><div class="actions"><button id="ready" class="primary">Sẵn sàng</button><button id="start" class="primary" hidden>Bắt đầu</button><button id="leave">Rời phòng</button></div></div></section>
+<section id="game" hidden>
+<div class="gamehead"><div><div id="modeName" class="kicker"></div><h2 id="progress"></h2></div><div class="timer" id="clock" role="timer">—</div><div class="my-score"><small>Điểm của bạn</small><strong id="myScore">0</strong></div></div>
+<div class="track"><div id="timebar"></div></div>
+<div id="arena" class="arena"><div id="phase"></div><div id="prompt"></div><div id="controls"></div><div id="feedback"></div></div>
+<div class="pane"><h2>Người chơi</h2><div id="livePlayers" class="players"></div><div class="actions"><button id="report">Báo lỗi câu hỏi</button><button id="exitGame">Rời phòng</button></div></div>
+</section>
+<section id="result" hidden><div class="mast compact"><div><div class="kicker">KẾT QUẢ TRẬN</div><h1>Về đích<span class="dot">.</span></h1><p id="summary"></p></div><div class="roommark">✦</div></div><div class="pane"><div id="ranking"></div><div class="actions"><button id="again" class="primary">Chơi lại</button><button id="exitResult">Rời phòng</button></div></div></section>
+<div id="notice" role="status" aria-live="polite"></div>
+</main><script type="module" src="app.js?v=1.0.0"></script></body></html>
