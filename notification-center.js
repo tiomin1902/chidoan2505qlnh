@@ -14,8 +14,8 @@
   qlnh_news_doan:'Chi đoàn',qlnh_news_hoi:'Chi hội',qlnh_activity:'Hoạt động',
   qlnh_attendance:'Điểm danh',qlnh_reminder:'Thông báo tự động',qlnh_congress_doan:'Chi đoàn',
   qlnh_congress_hoi:'Chi hội',qlnh_election:'Bầu cử',doc:'Tài liệu',doc_batch:'Tài liệu',
-  withdrawn:'Tài liệu',exam:'Lịch thi',exam_batch:'Lịch thi',exam_group:'Kỳ thi',
-  reminder:'Nhắc lịch thi',report:'Phản ánh thi'};
+  withdrawn:'Tài liệu',
+  };
  const svgPaths={
   cake:'<path d="M4 13h16v8H4zM4 16q2 3 4 0t4 0 4 0 4 0M8 13V9m4 4V9m4 4V9M8 6v.5M12 6v.5M16 6v.5"/>',
   bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9M10 21h4"/>',
@@ -47,7 +47,8 @@
    local.hidden=[...server].filter(([,state])=>state==='hidden').map(([id])=>id);persist();
   }
  }catch(e){console.warn('Dùng trạng thái thông báo trên thiết bị:',e);}}
- function sorted(){return items.filter(n=>!hidden(n.id)).slice().sort((a,b)=>(Date.parse(b.time)||0)-(Date.parse(a.time)||0));}
+ function retired(n){let u;try{u=new URL(n.url||'',location.href)}catch{}const target=String(n.target||'').toLowerCase(),kind=String(n.kind||'').toUpperCase();return ['exam','exam_batch','exam_group','reminder','report','qlnh_reminder','calendar'].includes(target)||/^(?:V17_|V18_|V19_)?EXAM(?:_|$)|^(?:V17_)?EXAM_REPORT|^V40_(?:REMIND|DIGEST)|^REMINDER$/.test(kind)||!!(u&&(u.searchParams.has('qlnh_exam')||u.searchParams.get('v17')==='exams'||u.searchParams.get('v26')==='calendar'||['#qlnh-page-exams','#qlnh-page-calendar'].includes(u.hash)));}
+ function sorted(){return items.filter(n=>!retired(n)&&!hidden(n.id)).slice().sort((a,b)=>(Date.parse(b.time)||0)-(Date.parse(a.time)||0));}
  function dateTime(time){try{
   const d=new Date(time);if(!Number.isFinite(d.getTime()))return '';
   return new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'}).format(d);
@@ -63,7 +64,7 @@
    if(q.has('attendance'))return 'Mở đợt điểm danh';
    if(q.has('activity')||q.has('series'))return 'Xem hoạt động';
    if(q.has('qlnh_doc'))return 'Xem tài liệu';
-   if(q.has('qlnh_exam')||q.get('v17')==='exams')return 'Xem lịch thi';
+   
    if(q.has('fund'))return 'Xem quỹ lớp';
    if(q.has('results'))return 'Xem kết quả';
    return 'Xem nội dung liên quan';
@@ -141,7 +142,7 @@
  });
  let feedWork=null;const feedOwner=window.QLNH.authToken;function refresh(){if(feedWork)return feedWork;if(!feedOwner||feedOwner!==window.QLNH.authToken)return Promise.resolve();const work=(async()=>{try{
   const r=await window.QLNH.data('notificationFeed',{limit:100});
-  if(feedOwner!==window.QLNH.authToken)return;if(r.success&&Array.isArray(r.items)){const changed=JSON.stringify(items)!==JSON.stringify(r.items);items=r.items;const wanted=new URL(location.href).searchParams.get('v64pub');if(wanted&&document.body.dataset.currentPage==='notificationCenter'&&items.some(x=>x.id===wanted)&&expanded!==wanted){expanded=wanted;filter='all';query='';const search=document.getElementById('nuInboxSearch'),select=document.getElementById('nuInboxFilter');if(search)search.value='';if(select)select.value='all';if(!read(wanted))setRead(wanted,true);render();requestAnimationFrame(()=>{if(document.body.dataset.currentPage==='notificationCenter'&&new URL(location.href).searchParams.get('v64pub')===wanted)list.querySelector('.nuInboxItem[data-id="'+CSS.escape(wanted)+'"]')?.scrollIntoView({block:'center'});});}else if(changed||!list.children.length)render();}
+  if(feedOwner!==window.QLNH.authToken)return;if(r.success&&Array.isArray(r.items)){const changed=JSON.stringify(items)!==JSON.stringify(r.items);items=r.items.filter(n=>!retired(n));const wanted=new URL(location.href).searchParams.get('v64pub');if(wanted&&document.body.dataset.currentPage==='notificationCenter'&&items.some(x=>x.id===wanted)&&expanded!==wanted){expanded=wanted;filter='all';query='';const search=document.getElementById('nuInboxSearch'),select=document.getElementById('nuInboxFilter');if(search)search.value='';if(select)select.value='all';if(!read(wanted))setRead(wanted,true);render();requestAnimationFrame(()=>{if(document.body.dataset.currentPage==='notificationCenter'&&new URL(location.href).searchParams.get('v64pub')===wanted)list.querySelector('.nuInboxItem[data-id="'+CSS.escape(wanted)+'"]')?.scrollIntoView({block:'center'});});}else if(changed||!list.children.length)render();}
  }catch(e){if(feedOwner!==window.QLNH.authToken)return;if([401,403].includes(e.status)){items=[];render();}if(!items.length)list.textContent='Không tải được thông báo. Vui lòng kiểm tra kết nối.';}})();feedWork=work;work.finally(()=>{if(feedWork===work)feedWork=null;});return work;}
  const markAll=document.getElementById('nuMarkAll');if(markAll)markAll.onclick=()=>{
   const ids=sorted().map(x=>x.id);local.read=[...new Set([...local.read,...ids])];persist();render();

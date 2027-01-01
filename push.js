@@ -10,7 +10,7 @@
   const iosTip=document.getElementById('pushIosTip');
   const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
   const isStandalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-  const tagNames={Lop:'qlnh_news_lop',ChiDoan:'qlnh_news_doan',ChiHoi:'qlnh_news_hoi',Activity:'qlnh_activity',Reminder:'qlnh_reminder',News:'qlnh_news_feed',Notice:'qlnh_notice',CongressDoan:'qlnh_congress_doan',CongressHoi:'qlnh_congress_hoi',Election:'qlnh_election',Fund:'qlnh_fund',Attendance:'qlnh_attendance'};
+  const tagNames={Lop:'qlnh_news_lop',ChiDoan:'qlnh_news_doan',ChiHoi:'qlnh_news_hoi',Activity:'qlnh_activity',News:'qlnh_news_feed',Notice:'qlnh_notice',CongressDoan:'qlnh_congress_doan',CongressHoi:'qlnh_congress_hoi',Election:'qlnh_election',Fund:'qlnh_fund',Attendance:'qlnh_attendance'};
   let sdk=null;const PUSH_NEWS_TAG=tagNames.News,PUSH_NOTICE_TAG=tagNames.Notice;
   const LAST_SID='qlnh_push_bound_subscription_v19_1';
   const CONSENT_KEY='qlnh_push_consent_v19_1';
@@ -22,7 +22,7 @@
   function explicitDisabled(){try{return localStorage.getItem(DISABLED_KEY)==='1';}catch(_){return false;}}
 
   function message(text){if(status)status.textContent=text;}
-  function selected(){return Object.fromEntries(prefs.map(x=>[tagNames[x.dataset.pushPref],x.checked?'1':'0']));}
+  function selected(){return {...Object.fromEntries(prefs.map(x=>[tagNames[x.dataset.pushPref],x.checked?'1':'0'])),qlnh_reminder:'0'};}
   function remember(){try{localStorage.setItem('qlnh_device_push_choices',JSON.stringify(selected()));window.dispatchEvent(new Event('qlnh-prefs-changed'));}catch(e){}}
   let accountLoaded=false;
   async function restoreAccountPreferences(){

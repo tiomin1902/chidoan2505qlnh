@@ -12,8 +12,8 @@
   for(const key of ['v40-inbox','birthday'])if(q.get(key)==='1')return {page:'notificationCenter',extra:{[key]:'1'}};
   if(q.has('attendance'))return one('attendance','attendance');
   if(q.has('qlnh_doc')){const r=one('qlnh_doc','documents');if(r&&q.get('qlnh_preview')==='1')r.extra.qlnh_preview='1';return r;}
-  if(q.has('qlnh_exam'))return one('qlnh_exam','exams');
-  if(['documents','exams'].includes(q.get('v17')))return {page:q.get('v17'),extra:{v17:q.get('v17')}};
+  if(q.has('qlnh_exam')||q.get('v17')==='exams'||q.get('v26')==='calendar')return {page:'home',extra:{}};
+  if(q.get('v17')==='documents')return {page:q.get('v17'),extra:{v17:q.get('v17')}};
   if(q.has('news'))return /^TIN_[A-Z0-9_-]{6,80}$/.test(q.get('news'))?one('news','newsDetail'):null;
   for(const key of ['activity','series'])if(q.has(key))return one(key,'activities');
   for(const key of ['vote','congress','proposal','results'])if(q.has(key)){const b=q.get(key);if(!branch(b))return null;const extra={[key]:b};if(key==='results'&&validId(q.get('run')))extra.run=q.get('run');return {page:b==='ChiHoi'?'hoi':'doan',extra};}
@@ -33,7 +33,7 @@
   if(q.activity||q.series||q.vote||q.congress||q.proposal||q.results){return !!(await window.QLNH_V692_LEGACY_OPEN?.());}
   if(q.attendance&&window.QLNH_ATTENDANCE_OPEN){await window.QLNH_ATTENDANCE_OPEN(q.attendance);return true;}
   if(q.qlnh_doc&&window.QLNH_V192_OPEN_DOC){await window.QLNH_V192_OPEN_DOC(q.qlnh_doc,{preview:q.qlnh_preview==='1'});return true;}
-  if(q.qlnh_exam&&window.QLNH_V192_FOCUS_EXAM){await window.QLNH_V192_FOCUS_EXAM(q.qlnh_exam);return true;}
+
   return true;
  }
  window.QLNH_V692_RESOLVE=resolve;

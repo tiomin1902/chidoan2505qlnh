@@ -1,34 +1,13 @@
-/* LỚP 2505QLNH V17.0 – student-only exams and library. No guest fetch. */
+/* LỚP 2505QLNH V17.0 – student-only library. No guest fetch. */
 (()=>{'use strict';
  const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const authorized=()=>!window.QLNH_GUEST&&!!window.QLNH?.authToken;
  const api=(p,o)=>window.QLNH.request('/api/v17/'+p,o||{});
  const viDate=s=>window.QLNH_FORMAT_TIME(s);
- const state={exams:[],reports:[],docs:[],groups:['Học tập','Lớp','Chi đoàn','Chi hội','Nhà trường'],cat:'Tất cả',search:'',examTab:'upcoming',doc:null};
- let owner=null,examsWork=null,docsWork=null;
- function session(){const next=authorized()?window.QLNH.authToken:null;if(next!==owner){owner=next;examsWork=docsWork=null;state.exams=[];state.reports=[];state.docs=[];cancelDoc();for(const id of ['v17DocList','v17ExamsList','v17Reports','v17Upcoming','v17ReportForm'])$(id)?.replaceChildren();}return next;}
+ const state={docs:[],groups:['Học tập','Lớp','Chi đoàn','Chi hội','Nhà trường'],cat:'Tất cả',search:'',doc:null};
+ let owner=null,docsWork=null;
+ function session(){const next=authorized()?window.QLNH.authToken:null;if(next!==owner){owner=next;docsWork=null;state.docs=[];cancelDoc();for(const id of ['v17DocList'])$(id)?.replaceChildren();}return next;}
  const setStatus=(id,msg)=>{const el=$(id);if(el)el.textContent=msg;};
- function loadExams(){const key=session();if(!key||window.QLNH_ACL_HAS?.('exams')===false)return Promise.resolve();if(examsWork)return examsWork;const work=(async()=>{try{const [e,r]=await Promise.all([api('exams'),api('reports')]);if(session()!==key)return;if(e?.success!==true||r?.success!==true)throw Error(e?.message||r?.message||'Không tải được Lịch thi');state.exams=e.items||[];state.reports=r.items||[];renderExams();renderUpcoming();setStatus('v17ExamsStatus','');}catch(e){if(session()===key){if([401,403].includes(e.status)){state.exams=[];state.reports=[];renderExams();renderUpcoming();}setStatus('v17ExamsStatus',e.message||'Không tải được Lịch thi');}}})();examsWork=work;work.finally(()=>{if(examsWork===work)examsWork=null;});return work;}
- function examTime(x){return x?.personal?.shift?.start||x?.commonDate||'';}
- function badge(x){if(x.personal?.confirmed)return '<span class="v17-tag success">Đã phân ca cá nhân</span>';if(x.personal?.sbd)return '<span class="v17-tag warn">Đã có SBD · chờ ca</span>';return '<span class="v17-tag">Lịch chung · chưa xác nhận tham gia</span>';}
- function nextExams(){const now=Date.now()-86400000;return state.exams.filter(x=>!examTime(x)||!Number.isFinite(Date.parse(examTime(x)))||Date.parse(examTime(x))>now).sort((a,b)=>Number(!!b.personal?.confirmed)-Number(!!a.personal?.confirmed)||((Date.parse(examTime(a))||Infinity)-(Date.parse(examTime(b))||Infinity)));}
- function renderUpcoming(){const box=$('v17Upcoming');if(!box)return;const next=nextExams()[0];box.hidden=!authorized()||!next;if(!next)return;box.innerHTML='<div class="v17-kicker">LỊCH THI SẮP TỚI</div><h3>'+esc(next.course)+'</h3>'+badge(next)+'<p>'+esc(next.personal?.confirmed?'Ca thi của bạn: '+viDate(next.personal.shift.start):'Lịch chung: '+viDate(next.commonDate))+'</p><button type="button" data-v17-go-exams>Xem lịch thi →</button>';box.querySelector('button').onclick=()=>{if(window.QLNH_ROUTE.open('exams',{qlnh_exam:next.id})!==false)window.QLNH_V192_FOCUS_EXAM?.(next.id);};}
- function selectExams(){const now=Date.now(),list=state.exams.filter(x=>{const t=Date.parse(examTime(x));if(state.examTab==='past')return Number.isFinite(t)&&t<now-86400000;if(state.examTab==='waiting')return !x.personal?.confirmed;return !Number.isFinite(t)||t>=now-86400000;});return list;}
- function renderExams(){
- const box=$('v17ExamsList');if(!box)return;
- const list=selectExams();
- const card=x=>`<article class="v17-card" data-qlnh-exam-id="${esc(x.id)}"><div class="v17-kicker">${esc(x.type||'Kỳ thi')} · ${x.dateStatus==='official'?'Chính thức':'Dự kiến'}</div><h3>${esc(x.course)}</h3>${badge(x)}<p><strong>Lịch chung:</strong> ${viDate(x.commonDate||x.assignmentDueAt)}</p>${x.personal?.sbd?`<div class="v17-sbd">SBD <strong>${esc(x.personal.sbd)}</strong></div>`:x.personal?.revoked?.sbd?'<span class="v17-tag warn">SBD đang được đính chính</span>':''}<div class="v17-meta"><span><b>Phòng:</b> ${esc(x.personal?.revoked?.room?'Đang đính chính':x.personal?.room||'Đang cập nhật')}</span><span><b>Ca:</b> ${esc(x.personal?.revoked?.shift?'Đang đính chính':x.personal?.shift?.label||'Chưa phân ca')}</span><span><b>Giờ cá nhân:</b> ${x.personal?.confirmed?viDate(x.personal.shift.start):'Chờ phân công'}</span></div>${x.notes?`<p>${esc(x.notes)}</p>`:''}${x.reportOpen?`<button type="button" data-exam-report="${esc(x.id)}">Báo thiếu hoặc sai thông tin</button>`:''}</article>`;
- const groups=new Map(),singles=[];
- for(const x of list){if(x.groupId&&x.groupName){if(!groups.has(x.groupId))groups.set(x.groupId,{name:x.groupName,items:[]});groups.get(x.groupId).items.push(x);}else singles.push(x);}
- box.innerHTML=list.length?[...groups.values()].map(g=>`<section class="v19-student-group"><div class="v19-student-heading"><span>KỲ THI LỚN</span><h2>${esc(g.name)}</h2><p>${g.items.length} môn thi đã công bố</p></div><div class="v19-student-grid">${g.items.map(card).join('')}</div></section>`).join('')+(singles.length?`<section class="v19-student-group"><div class="v19-student-heading"><span>LỊCH THI RIÊNG</span><h2>Môn thi độc lập</h2></div><div class="v19-student-grid">${singles.map(card).join('')}</div></section>`:''):'<p class="v17-empty">Chưa có lịch thi phù hợp.</p>';
- box.querySelectorAll('[data-exam-report]').forEach(b=>b.onclick=()=>reportForm(b.dataset.examReport));
- const history=$('v17Reports');if(history){const statusLabel={new:'Chưa xử lý',verifying:'Đang xác minh',need_more:'Chờ bổ sung',resolved:'Đã giải quyết'};
- history.innerHTML=state.reports.map(r=>`<div class="v17-report"><b>${esc(r.type)} · ${esc(statusLabel[r.status]||r.status)}</b><p>${esc(r.content)}</p>${r.reply?`<p><strong>Admin:</strong> ${esc(r.reply)}</p>`:''}</div>`).join('')||'<p class="v17-muted">Chưa có phản ánh nào.</p>';}
- }
- function reportForm(examId){const root=$('v17ReportForm');if(!root)return;root.hidden=false;root.innerHTML=`<h3>Gửi phản ánh lịch thi</h3><label>Vấn đề<select id="v17ReportType"><option value="missing">Thiếu SBD / chưa có phân công</option><option value="wrong">SBD, phòng hoặc ca không chính xác</option><option value="other">Vấn đề khác</option></select></label><label>Mô tả<textarea id="v17ReportContent" rows="3" maxlength="1500" placeholder="Mô tả vấn đề..."></textarea></label><div class="v17-form-actions"><button type="button" id="v17ReportSubmit">Gửi phản ánh</button><button type="button" id="v17ReportCancel" class="v17-secondary">Đóng</button></div><p id="v17ReportNotice" role="status"></p>`;root.scrollIntoView({behavior:'smooth',block:'center'});
- $('v17ReportCancel').onclick=()=>root.hidden=true;
- $('v17ReportSubmit').onclick=async()=>{const btn=$('v17ReportSubmit');btn.disabled=true;try{await api('report',{method:'POST',data:{examId,type:$('v17ReportType').value,content:$('v17ReportContent').value}});root.hidden=true;await loadExams();}catch(e){setStatus('v17ReportNotice',e.message);}finally{btn.disabled=false;}};
- }
  function loadDocs(){const key=session();if(!key||window.QLNH_ACL_HAS?.('documents')===false)return Promise.resolve();if(docsWork)return docsWork;const work=(async()=>{try{const r=await api('docs');if(session()!==key)return;if(r?.success!==true||!Array.isArray(r.items))throw Error(r?.message||'Không tải được thư viện');const next=r.items;if(JSON.stringify(next)!==JSON.stringify(state.docs)||!$('v17DocList')?.children.length){if(state.doc){const updated=next.find(x=>x.id===state.doc.id);if(!updated||updated.version!==state.doc.version||updated.preview!==state.doc.preview||updated.download!==state.doc.download)cancelDoc();}state.docs=next;renderDocs();}setStatus('v17DocsStatus','');}catch(e){if(session()===key){if([401,403].includes(e.status)){state.docs=[];cancelDoc();renderDocs();}setStatus('v17DocsStatus',e.message||'Không tải được thư viện');}}})();docsWork=work;work.finally(()=>{if(docsWork===work)docsWork=null;});return work;}
  function renderDocs(){const groups=$('v17DocGroups'),box=$('v17DocList');if(!groups||!box)return;const cats=['Tất cả',...state.groups];groups.innerHTML=cats.map(x=>`<button type="button" data-v17-category="${esc(x)}" class="${x===state.cat?'selected':''}">${esc(x)}</button>`).join('');groups.querySelectorAll('button').forEach(b=>b.onclick=()=>{state.cat=b.dataset.v17Category;renderDocs();});
  const area=$('v17DocDetail');if(area&&box.contains(area))box.after(area);
@@ -69,17 +48,9 @@
  finally{clearTimeout(timer);if(fileRequest===controller){fileRequest=null;buttons.forEach(b=>b.disabled=false);}}}
  // One authenticated document ID from push / notification center / shared link.
  window.QLNH_V192_OPEN_DOC=(id,opts)=>openDoc(id,opts||{});
- // Focus exam after loading private schedule without disclosing another student's assignments.
- window.QLNH_V192_FOCUS_EXAM=async id=>{
-  if(!authorized())return;
-  const href=location.href;await loadExams();if(location.href!==href||document.body.dataset.currentPage!=='exams')return;const exam=state.exams.find(x=>x.id===id);if(exam){const t=Date.parse(examTime(exam));state.examTab=Number.isFinite(t)&&t<Date.now()-86400000?'past':'upcoming';document.querySelectorAll('[data-v17-examtab]').forEach(b=>b.classList.toggle('selected',b.dataset.v17Examtab===state.examTab));renderExams();}
-  const card=[...document.querySelectorAll('[data-qlnh-exam-id]')].find(x=>x.dataset.qlnhExamId===id);
-  if(card){card.scrollIntoView({behavior:'smooth',block:'center'});card.classList.add('v192-highlight');setTimeout(()=>card.classList.remove('v192-highlight'),2400);}
-  else setStatus('v17ExamsStatus','Môn thi này chưa được công bố hoặc không còn khả dụng.');
- };
- function onPage(page){if(page!=='documents'||!new URL(location.href).searchParams.has('qlnh_doc'))cancelDoc();if(!authorized())return;if(page==='exams')loadExams();if(page==='documents')loadDocs();if(page==='home')loadExams();}
+ function onPage(page){if(page!=='documents'||!new URL(location.href).searchParams.has('qlnh_doc'))cancelDoc();if(!authorized())return;if(page==='documents')loadDocs();}
  window.QLNH_V17_PAGE=onPage;window.addEventListener('pagehide',()=>cancelDoc());new MutationObserver(()=>{session();}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
- const setup=()=>{document.querySelectorAll('[data-v17-examtab]').forEach(b=>b.onclick=()=>{state.examTab=b.dataset.v17Examtab;document.querySelectorAll('[data-v17-examtab]').forEach(x=>x.classList.toggle('selected',x===b));renderExams();});$('v17DocSearch')?.addEventListener('input',e=>{state.search=e.target.value.trim();renderDocs();});};
+ const setup=()=>{$('v17DocSearch')?.addEventListener('input',e=>{state.search=e.target.value.trim();renderDocs();});};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();
- window.QLNH_V17_REFRESH=()=>{if(authorized()){const page=document.body.dataset.currentPage;if(page==='home'||page==='exams')loadExams();if(page==='documents')loadDocs();}};
+ window.QLNH_V17_REFRESH=()=>{if(authorized()){const page=document.body.dataset.currentPage;if(page==='documents')loadDocs();}};
 })();

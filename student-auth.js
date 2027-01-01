@@ -6,10 +6,10 @@
  const loginForm=$('studentLoginForm'),changeForm=$('studentPasswordForm');
  const btn=$('studentLogoutBtn');
  let token='',me=null,baseLoaded=false,privateLoaded=false,restoring=false,pendingTarget=null,aclPollBusy=false;
- const pagePerm={class:'class',doan:'doan',hoi:'hoi',activities:'activities',attendance:'attendance',ballot:'ballot',voteStandalone:'ballot',news:'news',notices:'news',newsDetail:'news',pushPrefs:'notifications',notificationCenter:'notifications',exams:'exams',documents:'documents',funds:'funds'};
+ const pagePerm={class:'class',doan:'doan',hoi:'hoi',activities:'activities',attendance:'attendance',ballot:'ballot',voteStandalone:'ballot',news:'news',notices:'news',newsDetail:'news',pushPrefs:'notifications',notificationCenter:'notifications',documents:'documents',funds:'funds'};
  window.QLNH_ACL_HAS=k=>!me||!Array.isArray(me.allowed)||me.allowed.includes(k);
  window.QLNH_ACL_PAGE=page=>!pagePerm[page]||window.QLNH_ACL_HAS(pagePerm[page]);
- function applyAcl(){for(const n of document.querySelectorAll('[data-page]')){const deny=!window.QLNH_ACL_PAGE(n.dataset.page);n.classList.toggle('qlnh-acl-hidden',deny);}for(const [id,perm] of [['homeEvents','activities'],['homeNotices','news'],['v17Upcoming','exams']]){const n=$(id);if(n)n.classList.toggle('qlnh-acl-hidden',!window.QLNH_ACL_HAS(perm));}}
+ function applyAcl(){for(const n of document.querySelectorAll('[data-page]')){const deny=!window.QLNH_ACL_PAGE(n.dataset.page);n.classList.toggle('qlnh-acl-hidden',deny);}for(const [id,perm] of [['homeEvents','activities'],['homeNotices','news']]){const n=$(id);if(n)n.classList.toggle('qlnh-acl-hidden',!window.QLNH_ACL_HAS(perm));}}
  const accessSig=x=>JSON.stringify(Array.isArray(x?.allowed)?[...x.allowed].sort():null);
  async function checkAcl(){if(!token||!me||me.mustChange||document.hidden||aclPollBusy)return;aclPollBusy=true;try{const next=(await request('/api/me')).student;if(next&&accessSig(next)!==accessSig(me)){location.reload();}}catch(e){if(e.status===401){token='';me=null;storageDrop();location.reload();}}finally{aclPollBusy=false;}}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkAcl();});setInterval(checkAcl,45000);
@@ -21,7 +21,7 @@
  function storageSet(t){try{localStorage.setItem(KEY,t)}catch(e){say('Trình duyệt đang chặn ghi nhớ, lần sau có thể phải đăng nhập lại.',true)}}
  function storageDrop(){try{localStorage.removeItem(KEY)}catch(e){}}
  const inFlightReads=new Map();
- function request(path,opts={}){const method=String(opts.method||'GET').toUpperCase(),credential=opts.credential===undefined?token:opts.credential;const read=/^\/api\/(?:me$|fund$|v17\/(?:docs|exams|reports)(?:\?|$)|eng39\/list$|v26\/data$|notification-state$|(?:guest\/)?data\?action=(?:publicData|newsList|newsDetail|notificationFeed|attendanceMine|activitySnapshot)(?:&|$))/.test(path);if(method!=='GET'){inFlightReads.clear();const work=requestRaw(path,opts);const done=()=>inFlightReads.clear();work.then(done,done);return work;}if(!read||opts.signal||opts.data!==undefined)return requestRaw(path,opts);const key=JSON.stringify([credential,path]);let work=inFlightReads.get(key);if(!work){work=requestRaw(path,opts);inFlightReads.set(key,work);const done=()=>{if(inFlightReads.get(key)===work)inFlightReads.delete(key);};work.then(done,done);}return work.then(x=>JSON.parse(JSON.stringify(x)));}
+ function request(path,opts={}){const method=String(opts.method||'GET').toUpperCase(),credential=opts.credential===undefined?token:opts.credential;const read=/^\/api\/(?:me$|fund$|v17\/(?:docs)(?:\?|$)|eng39\/list$|v26\/data$|notification-state$|(?:guest\/)?data\?action=(?:publicData|newsList|newsDetail|notificationFeed|attendanceMine|activitySnapshot)(?:&|$))/.test(path);if(method!=='GET'){inFlightReads.clear();const work=requestRaw(path,opts);const done=()=>inFlightReads.clear();work.then(done,done);return work;}if(!read||opts.signal||opts.data!==undefined)return requestRaw(path,opts);const key=JSON.stringify([credential,path]);let work=inFlightReads.get(key);if(!work){work=requestRaw(path,opts);inFlightReads.set(key,work);const done=()=>{if(inFlightReads.get(key)===work)inFlightReads.delete(key);};work.then(done,done);}return work.then(x=>JSON.parse(JSON.stringify(x)));}
  async function requestRaw(path,opts={}){
    if(!/^https:\/\//.test(API)||API.includes('REPLACE-WITH'))throw Error('Chưa cấu hình cổng đăng nhập sinh viên trong student-auth-config.js');
    const {method='GET',data,credential=token,signal}=opts;
@@ -116,7 +116,7 @@
 
  }
  function requestStudentLogin(page){
-   pendingTarget=typeof page==='string'&&['activities','attendance','pushPrefs','notificationCenter','ballot','doan','hoi','exams','documents','funds','personal69','support69','eng39','games'].includes(page)?page:'home';
+   pendingTarget=typeof page==='string'&&['activities','attendance','pushPrefs','notificationCenter','ballot','doan','hoi','documents','funds','personal69','support69','eng39','games'].includes(page)?page:'home';
    const dialog=$('guestAuthDialog');if(dialog){dialog.hidden=false;$('guestAuthConfirm')?.focus();}
  }
  window.QLNH_GUEST_REQUIRE_LOGIN=requestStudentLogin;
