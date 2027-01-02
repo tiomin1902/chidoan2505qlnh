@@ -168,6 +168,7 @@
         await OS.init({appId,serviceWorkerPath:base+'OneSignalSDKWorker.js',serviceWorkerParam:{scope:base},
           notifyButton:{enable:false},promptOptions:{slidedown:{prompts:[{type:'push',autoPrompt:false}]}}});
         sdk=OS;
+        sdk.Notifications?.addEventListener?.('foregroundWillDisplay',()=>window.dispatchEvent(new Event('qlnh:push-arrived')));
         // An already-opted-in device is existing consent. We never automatically
         // optIn() or re-prompt devices that previously opted out themselves.
         if(sdk.User?.PushSubscription?.optedIn&&!explicitDisabled()){

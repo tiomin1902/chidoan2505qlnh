@@ -140,10 +140,10 @@
  document.addEventListener('keydown',event=>{
   if(event.key==='Escape'&&menuFor){event.preventDefault();const id=menuFor;menuFor='';render();const t=[...list.querySelectorAll('.nuInboxItem')].find(x=>x.dataset.id===id)?.querySelector('.nuInboxMoreToggle');t?.focus({preventScroll:true});}
  });
- let feedWork=null;const feedOwner=window.QLNH.authToken;function refresh(){if(feedWork)return feedWork;if(!feedOwner||feedOwner!==window.QLNH.authToken)return Promise.resolve();const work=(async()=>{try{
+ let feedWork=null,refreshPending=false,lastRefresh=0,noticeTimer=null;const feedOwner=window.QLNH.authToken;function refresh(force=false){if(feedWork){if(force)refreshPending=true;return feedWork;}if(!feedOwner||feedOwner!==window.QLNH.authToken)return Promise.resolve();lastRefresh=Date.now();const work=(async()=>{try{
   const r=await window.QLNH.data('notificationFeed',{limit:100});
   if(feedOwner!==window.QLNH.authToken)return;if(r.success&&Array.isArray(r.items)){const changed=JSON.stringify(items)!==JSON.stringify(r.items);items=r.items.filter(n=>!retired(n));const wanted=new URL(location.href).searchParams.get('v64pub');if(wanted&&document.body.dataset.currentPage==='notificationCenter'&&items.some(x=>x.id===wanted)&&expanded!==wanted){expanded=wanted;filter='all';query='';const search=document.getElementById('nuInboxSearch'),select=document.getElementById('nuInboxFilter');if(search)search.value='';if(select)select.value='all';if(!read(wanted))setRead(wanted,true);render();requestAnimationFrame(()=>{if(document.body.dataset.currentPage==='notificationCenter'&&new URL(location.href).searchParams.get('v64pub')===wanted)list.querySelector('.nuInboxItem[data-id="'+CSS.escape(wanted)+'"]')?.scrollIntoView({block:'center'});});}else if(changed||!list.children.length)render();}
- }catch(e){if(feedOwner!==window.QLNH.authToken)return;if([401,403].includes(e.status)){items=[];render();}if(!items.length)list.textContent='Không tải được thông báo. Vui lòng kiểm tra kết nối.';}})();feedWork=work;work.finally(()=>{if(feedWork===work)feedWork=null;});return work;}
+ }catch(e){if(feedOwner!==window.QLNH.authToken)return;if([401,403].includes(e.status)){items=[];render();}if(!items.length)list.textContent='Không tải được thông báo. Vui lòng kiểm tra kết nối.';}})();feedWork=work;work.finally(()=>{if(feedWork===work){feedWork=null;if(refreshPending){refreshPending=false;if(!document.hidden&&navigator.onLine!==false)refresh();}}});return work;}
  const markAll=document.getElementById('nuMarkAll');if(markAll)markAll.onclick=()=>{
   const ids=sorted().map(x=>x.id);local.read=[...new Set([...local.read,...ids])];persist();render();
   for(let i=0;i<ids.length;i+=100)window.QLNH.request('/api/notification-state/batch',{method:'POST',data:{ids:ids.slice(i,i+100),state:'read'}}).catch(e=>console.warn('Chưa đồng bộ trạng thái đọc:',e));
@@ -151,7 +151,9 @@
  const prefs=document.getElementById('nuShowPrefs');if(prefs)prefs.onclick=()=>window.nav?.('pushPrefs');
  const search=document.getElementById('nuInboxSearch');if(search)search.oninput=()=>{query=search.value.trim().toLocaleLowerCase('vi');render();};
  const select=document.getElementById('nuInboxFilter');if(select)select.onchange=()=>{filter=select.value;render();};
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
- window.QLNH_INBOX_PAGE=p=>{if(p==='notificationCenter')refresh();};
- initState().then(refresh);setInterval(()=>{if(!document.hidden)refresh();},60000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&navigator.onLine!==false)refresh(true);});
+ window.addEventListener('online',()=>{if(!document.hidden)refresh(true);});
+ window.addEventListener('qlnh:push-arrived',()=>{clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>{if(!document.hidden&&navigator.onLine!==false)refresh(true);},2000);});
+ window.QLNH_INBOX_PAGE=p=>{if(p==='notificationCenter'&&navigator.onLine!==false)refresh(true);};
+ initState().then(()=>refresh());setInterval(()=>{if(!document.hidden&&navigator.onLine!==false&&Date.now()-lastRefresh>=(document.body.dataset.currentPage==='notificationCenter'?30000:60000))refresh();},5000);
 })();
