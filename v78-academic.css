@@ -1,0 +1,20 @@
+/* V78.0 Platinum Prism — isolated academic calculator frames, no scripts or CSP changes. */
+html:root{
+ --pa-bg:#f2f5fb;--pa-ink:#18263f;--pa-muted:#526079;--pa-line:#dbe3f0;--pa-accent:#3454b5;
+ --pa-button:linear-gradient(115deg,#26449a,#4165c2 45%,#6546a7);
+ --pa-metal:linear-gradient(130deg,#fff,#e9f0ff 35%,#e8e1fb 57%,#fff 80%);
+}
+html[data-theme="newyear"]{--pa-bg:#f7f5ff;--pa-ink:#262345;--pa-muted:#605a78;--pa-line:#e1dbf1;--pa-accent:#573cb1;--pa-button:linear-gradient(115deg,#4e36a7,#6e4bbd,#973d86);--pa-metal:linear-gradient(130deg,#fff,#eee4ff 45%,#fce5f0,#fff)}
+html[data-theme="lunar"]{--pa-bg:#fff9f3;--pa-ink:#48272f;--pa-muted:#77565c;--pa-line:#eedace;--pa-accent:#a12d50;--pa-button:linear-gradient(115deg,#93264e,#bd4168,#ab432f);--pa-metal:linear-gradient(130deg,#fff,#fff0e0,#f8deca,#fff)}
+html[data-theme="teacher"]{--pa-bg:#fff8fa;--pa-ink:#422b40;--pa-muted:#745b70;--pa-line:#eddbe6;--pa-accent:#963d75;--pa-button:linear-gradient(115deg,#873566,#a94e88,#7547a1);--pa-metal:linear-gradient(130deg,#fff,#f5e2ef,#f2dafa,#fff)}
+html[data-theme="christmas"]{--pa-bg:#f2faf7;--pa-ink:#193d38;--pa-muted:#506c65;--pa-line:#d3e8df;--pa-accent:#176d61;--pa-button:linear-gradient(115deg,#146757,#218874,#24698f);--pa-metal:linear-gradient(130deg,#fff,#e5f9ee,#d6ebe3,#fff)}
+html[data-theme][data-theme] body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;color:var(--pa-ink)!important;background:var(--pa-bg)!important;--ink:var(--pa-ink);--muted:var(--pa-muted);--brand:var(--pa-accent);--line:var(--pa-line);--paper:var(--pa-bg);--white:#fff}
+html[data-theme][data-theme] :is(#gpa-app,#exam-app) h1{font-family:system-ui,sans-serif!important;color:var(--pa-ink)!important;letter-spacing:-.035em!important}
+html[data-theme][data-theme] :is(.panel,.tile){background:#fff!important;border:1px solid var(--pa-line)!important;border-radius:18px!important;box-shadow:0 8px 22px #354b8310!important;color:var(--pa-ink)!important}
+html[data-theme][data-theme] .hero{background:var(--pa-metal)!important;color:var(--pa-ink)!important;box-shadow:0 8px 22px #354b8310!important;border:1px solid var(--pa-line)!important;border-radius:20px!important}
+html[data-theme][data-theme] .hero :is(h1,h2,p,small,.muted){color:var(--pa-ink)!important}
+html[data-theme][data-theme] :is(button,input,textarea,select){font-family:system-ui,sans-serif!important;border-radius:11px!important}
+html[data-theme][data-theme] :is(input,textarea,select){background:#fff!important;color:var(--pa-ink)!important;border-color:var(--pa-line)!important}
+html[data-theme][data-theme] button:not(.primary,.danger):not(:disabled){background:var(--pa-metal)!important;color:var(--pa-accent)!important;border:1px solid var(--pa-line)!important}
+html[data-theme][data-theme] button:is(.primary,[aria-pressed=true]):not(:disabled){background:var(--pa-button)!important;color:#fff!important;border:1px solid transparent!important;box-shadow:0 4px 10px #425b8e21!important}
+html[data-theme][data-theme] :is(button,input,select,textarea):focus-visible{outline:3px solid var(--pa-accent)!important;outline-offset:2px}
