@@ -80,15 +80,6 @@ html.theme-newyear .fund-personal :is(.fund-balance,.fund-personal-name){color:#
 html.theme-newyear .student-auth-card{border-top:4px solid #B5122D!important;background:#F6F5F1!important}
 html.theme-newyear .siteFooter{background:#090909!important;color:#F6F5F1!important;border-top:3px solid #B5122D!important}
 html.theme-newyear .siteFooter :is(a,small,p){color:#d1d1d4!important}
-html.theme-newyear #activities .itemCard{display:grid;grid-template-columns:clamp(64px,11vw,132px) minmax(0,1fr) minmax(160px,27%);gap:clamp(12px,2vw,30px);border:0!important;border-top:1px solid #090909!important;border-radius:0!important;background:#F6F5F1!important;box-shadow:none!important;padding:20px 0!important;align-items:start}
-html.theme-newyear #activities .eventDate{background:transparent!important;border:0!important;color:#090909!important;font:800 clamp(33px,6vw,74px)/.95 var(--ed-sans)!important;text-align:left!important;min-width:0;min-height:0;box-shadow:none!important}
-html.theme-newyear #activities .eventDate small{color:#B5122D!important;font:600 10px/1.4 var(--ed-sans)!important;letter-spacing:.1em}
-html.theme-newyear #activities .eventMain h2{font:italic 500 clamp(22px,3vw,38px)/1.16 var(--ed-serif)!important;color:#090909!important;overflow-wrap:anywhere}
-html.theme-newyear #activities .eventRegistration{background:#090909!important;color:#F6F5F1!important;border-radius:0!important;border:0!important;padding:14px!important;min-width:0}
-html.theme-newyear #activities .eventRegistration summary{color:#F6F5F1!important;font-weight:700;cursor:pointer}
-html.theme-newyear #activities .eventRegistration :is(label,p,small){color:#F6F5F1!important}
-html.theme-newyear #activities .eventRegistration input{background:#F6F5F1!important;color:#090909!important;width:100%;min-width:0}
-html.theme-newyear #activities .eventRegistration button{background:#B5122D!important;color:white!important;width:100%;min-height:44px}
 html.theme-newyear #attendance .att-session{position:relative;background:#090909!important;color:#F6F5F1!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:clamp(20px,3vw,38px)!important;margin-bottom:24px;overflow:hidden}
 html.theme-newyear #attendance .att-session :is(h2,h3){font:italic 500 clamp(24px,4vw,44px)/1.14 var(--ed-serif)!important;color:#F6F5F1!important;overflow-wrap:anywhere}
 html.theme-newyear #attendance .att-kicker{color:#A8ABB2!important;letter-spacing:.16em}

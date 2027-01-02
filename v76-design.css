@@ -3,16 +3,17 @@
 @font-face{font-family:QLNH Local;src:url('./sacmau/assets/NotoSans-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
 @font-face{font-family:QLNH Local;src:url('./sacmau/assets/NotoSans-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
 :root{--v76-bg:#f7f0e3;--v76-surface:#fffdf7;--v76-ink:#302523;--v76-muted:#70625b;--v76-line:#dfc8a6;--v76-accent:#8b1425;--v76-accent-ink:#fff;--v76-gold:#b68a47;--v76-radius:10px;--v76-shadow:0 5px 20px #3025230a;--v76-ui:"Be Vietnam Pro","QLNH Local",system-ui,sans-serif;--v76-display:Georgia,"Times New Roman",serif;--v76-gap:clamp(14px,2vw,24px)}
+html.v75,:root[data-theme="default"]{--v76-bg:#f5f8fc;--v76-surface:#ffffff;--v76-ink:#102342;--v76-muted:#475b73;--v76-line:#dce4ee;--v76-accent:#075ba8;--v76-gold:#aa7935;--v76-radius:12px;--v76-display:Georgia,serif}
 html.theme-2011,:root[data-theme="teacher"]{--v76-bg:#f8f1e7;--v76-surface:#fffdf9;--v76-ink:#3e272c;--v76-muted:#705c5c;--v76-line:#e4d5bf;--v76-accent:#9a3447;--v76-gold:#ad8549;--v76-radius:14px;--v76-display:"Playfair Display",Georgia,serif}
 html.theme-christmas,:root[data-theme="christmas"]{--v76-bg:#eef4ed;--v76-surface:#fffefa;--v76-ink:#173c2d;--v76-muted:#456355;--v76-line:#c8d9c9;--v76-accent:#265c42;--v76-gold:#b88c38;--v76-radius:14px;--v76-display:Georgia,serif}
-html.theme-newyear,:root[data-theme="newyear"]{--v76-bg:#f4f2ed;--v76-surface:#fbfaf6;--v76-ink:#17212a;--v76-muted:#555b60;--v76-line:#b8b7b0;--v76-accent:#172b40;--v76-gold:#a31c2b;--v76-radius:0px;--v76-shadow:none;--v76-display:"Playfair Display",Georgia,"Times New Roman",serif}
+html.theme-newyear,:root[data-theme="newyear"]{--v76-bg:#f4f2ed;--v76-surface:#fbfaf6;--v76-ink:#17212a;--v76-muted:#555b60;--v76-line:#b8b7b0;--v76-accent:#9f253b;--v76-gold:#a31c2b;--v76-radius:12px;--v76-shadow:0 5px 20px #3025230a;--v76-display:"Playfair Display",Georgia,"Times New Roman",serif}
 html.theme-lunar,:root[data-theme="lunar"]{--v76-bg:#fff5e5;--v76-surface:#fffdf6;--v76-ink:#4b2b24;--v76-muted:#75574a;--v76-line:#e6cfa5;--v76-accent:#8e171c;--v76-gold:#a97728;--v76-radius:12px;--v76-display:Georgia,serif}
 html #games.page.current{background:transparent!important;color:var(--v76-ink)!important}
 html #games #qlnh-gamehub-v41{display:block;width:100%;max-width:none;color:var(--v76-ink);font-family:var(--v76-ui)}
 html #games .qlnh-context-back{background:var(--v76-surface)!important;color:var(--v76-ink)!important;border:1px solid var(--v76-line)!important;border-radius:var(--v76-radius)!important;box-shadow:none!important;min-height:44px}
 html #games .qlnh-context-back:focus-visible{outline:2px solid var(--v76-accent);outline-offset:3px}
 /* Common neutral shared component surfaces; intentionally leave department banners and semantic status colors intact. */
-html.theme-newyear .page.current :is(.v28-card,.v28-panel,.v17-card,.v17-block,.v17-list-card,.v17-empty,.v17-search){border-radius:0!important;box-shadow:none!important}
+html.theme-newyear .page.current :is(.v28-card,.v28-panel,.v17-card,.v17-block,.v17-list-card,.v17-empty,.v17-search){border-radius:var(--v76-radius)!important;box-shadow:none!important}
 html .page.current :is(.v28-card,.v28-panel,.v17-card,.v17-block,.v17-list-card,.v17-empty){border-color:var(--v76-line)}
 html .page.current :is(.v28-card,.v28-panel,.v17-card,.v17-list-card){font-family:var(--v76-ui)}
 @media(max-width:640px){html #games .qlnh-context-back{max-width:100%;white-space:normal}}

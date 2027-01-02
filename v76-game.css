@@ -1,4 +1,4 @@
-@import url('./v76-design.css?v=76.4.0');
+@import url('./v76-design.css?v=77.1-ui');
 /* Child shell receives season tokens. The playing surface/cards retain their original colors. */
 html[data-qlnh-embedded]{color-scheme:light;background:transparent;font-family:var(--v76-ui);--ink:var(--v76-ink);--muted:var(--v76-muted);--paper:var(--v76-bg);--line:var(--v76-line);--white:var(--v76-surface);--green:var(--v76-accent);--gold:var(--v76-gold)}
 html[data-qlnh-embedded] body{min-height:0!important;background:transparent;color:var(--v76-ink);font-family:var(--v76-ui);overflow-x:hidden}

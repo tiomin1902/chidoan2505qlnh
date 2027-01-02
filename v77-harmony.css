@@ -1,0 +1,507 @@
+/* 2505QLNH · UI Harmony 77.1
+   One visual contract for the student portal. Seasonal covers, branch identity,
+   API, navigation, form permissions and the startup lifecycle are untouched.
+   Tokens and component sizing live here; no runtime CSS injection. */
+html.qlnh-v28-ui {
+  --v77-width:1180px;
+  --v77-gutter:clamp(14px,3vw,32px);
+  --v77-header-h:70px;
+  --v77-card-pad:clamp(16px,2.1vw,28px);
+  --v77-card-radius:14px;
+  --v77-border:var(--v76-line);
+  --v77-surface:var(--v76-surface);
+  --v77-soft:color-mix(in srgb,var(--v76-surface) 89%,var(--v76-accent) 11%);
+  --v77-ink:var(--v76-ink);
+  --v77-muted:var(--v76-muted);
+  --v77-accent:var(--v76-accent);
+  --v77-head-bg:linear-gradient(120deg,#fffaf0,#f0e3c7);
+  --v77-head-ink:#40262b;
+  --v77-head-muted:#684c49;
+  --v77-head-edge:#b68a47;
+  --v77-title-font:var(--v76-display);
+  --v77-ui:var(--v76-ui);
+  --v77-focus:var(--v77-accent);
+  --v77-shadow:0 4px 20px color-mix(in srgb,var(--v77-ink) 6%,transparent);
+}
+html.qlnh-v28-ui.v75 {
+  --v77-head-bg:linear-gradient(112deg,#071a38,#15528c);
+  --v77-head-ink:#fff;
+  --v77-head-muted:#e5edf8;
+  --v77-head-edge:#eac786;
+}
+html.qlnh-v28-ui.theme-newyear {
+  --v77-head-bg:linear-gradient(115deg,#fffefa 10%,#f6eee8 100%);
+  --v77-head-ink:#221e1d;
+  --v77-head-muted:#615650;
+  --v77-head-edge:#9f253b;
+  --v77-border:#ddd7ce;
+  --v77-accent:#9f253b;
+  --v77-card-radius:12px;
+  --v77-ink:#282422;
+}
+html.qlnh-v28-ui.theme-2011 {
+  --v77-head-bg:linear-gradient(112deg,#f9e1ea,#fff9f1);
+  --v77-head-ink:#653047;
+  --v77-head-muted:#745367;
+  --v77-head-edge:#b28091;
+}
+html.qlnh-v28-ui.theme-christmas {
+  --v77-head-bg:linear-gradient(112deg,#f3f8f1,#fffdf6);
+  --v77-head-ink:#204b38;
+  --v77-head-muted:#456355;
+  --v77-head-edge:#b88c38;
+}
+html.qlnh-v28-ui.theme-lunar {
+  --v77-head-bg:linear-gradient(108deg,#72171e,#98282b);
+  --v77-head-ink:#fff7e8;
+  --v77-head-muted:#ffe5b9;
+  --v77-head-edge:#e0ad54;
+}
+html.qlnh-v28-ui #siteMain {
+  min-width:0;
+  font-family:var(--v77-ui);
+}
+html.qlnh-v28-ui #siteMain > .page {min-width:0;scroll-margin-top:calc(var(--v77-header-h) + 12px)}
+html.qlnh-v28-ui #siteMain > .page:not(#home) > :is(.content-page-body,.organization-content,.v17-body,.news-detail-page) {
+  box-sizing:border-box;
+  width:100%;
+  max-width:var(--v77-width);
+  min-width:0;
+  margin:0 auto;
+  padding:clamp(20px,3vw,34px) var(--v77-gutter) clamp(42px,5vw,72px);
+  background:transparent;
+}
+html.qlnh-v28-ui #siteMain > .page:not(#home) > :is(.content-page-head,.v17-page-head,.page-ribbon) {
+  position:relative;
+  isolation:isolate;
+  box-sizing:border-box;
+  width:min(calc(100% - 2 * var(--v77-gutter)),calc(var(--v77-width) - 2 * var(--v77-gutter)));
+  max-width:none;
+  min-height:0;
+  margin:clamp(14px,2.6vw,28px) auto 0;
+  padding:clamp(20px,3.1vw,38px) clamp(20px,4vw,48px)!important;
+  border:1px solid var(--v77-border)!important;
+  border-inline-start:4px solid var(--v77-head-edge)!important;
+  border-radius:var(--v77-card-radius)!important;
+  background:var(--v77-head-bg)!important;
+  color:var(--v77-head-ink)!important;
+  box-shadow:none!important;
+  text-align:left;
+  overflow:hidden;
+}
+html.qlnh-v28-ui #siteMain > .page:not(#home) > :is(.content-page-head,.v17-page-head,.page-ribbon) > h1 {
+  font:700 clamp(28px,3.25vw,44px)/1.22 var(--v77-title-font)!important;
+  font-style:normal!important;
+  color:var(--v77-head-ink)!important;
+  letter-spacing:-.025em!important;
+  margin:5px 0 8px!important;
+  max-width:100%;
+  overflow-wrap:anywhere;
+  text-shadow:none!important;
+}
+html.qlnh-v28-ui #siteMain > .page:not(#home) > :is(.content-page-head,.v17-page-head,.page-ribbon) > :is(p,small,span) {
+  color:var(--v77-head-muted)!important;
+  font-family:var(--v77-ui)!important;
+  line-height:1.65;
+  max-width:85ch;
+  margin:0;
+}
+html.qlnh-v28-ui #siteMain > .page:not(#home) > :is(.content-page-head,.v17-page-head,.page-ribbon) > :is(small,span) {
+  font-size:11px!important;
+  font-weight:700;
+  letter-spacing:.065em;
+}
+/* Navigation/secondary actions remain readable on every head. */
+html.qlnh-v28-ui #siteMain > .page :is(.qlnh-context-back,.qlnh-v28-public-link,#ballotBack) {
+  color:var(--v77-accent)!important;
+  background:var(--v77-surface)!important;
+  border:1px solid var(--v77-border)!important;
+  border-radius:8px!important;
+  padding:8px 13px!important;
+  min-height:42px;
+  width:max-content;
+  max-width:100%;
+  font:650 13px/1.35 var(--v77-ui)!important;
+  box-shadow:none!important;
+}
+html.qlnh-v28-ui #siteMain > .page :is(.qlnh-context-back,.qlnh-v28-public-link,#ballotBack):hover {
+  color:white!important;background:var(--v77-accent)!important;
+}
+html.qlnh-v28-ui #siteMain > .page :is(.section-title,.panel-heading) {
+  display:flex;
+  flex-direction:row;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px 16px;
+  margin:0 0 16px;
+  padding:0 0 10px!important;
+  border:0!important;
+  border-bottom:1px solid var(--v77-border)!important;
+  background:transparent!important;
+  text-align:left;
+}
+html.qlnh-v28-ui #siteMain > .page :is(.section-title,.panel-heading) > :is(h1,h2,h3) {
+  font:700 clamp(21px,2vw,28px)/1.35 var(--v77-title-font)!important;
+  color:var(--v77-ink)!important;
+  letter-spacing:-.01em!important;
+  font-style:normal!important;
+  margin:0!important;
+  overflow-wrap:anywhere;
+}
+html.qlnh-v28-ui #siteMain > .page .section-title > span {
+  font:700 10px/1.4 var(--v77-ui)!important;color:var(--v77-accent)!important;
+  letter-spacing:.055em;
+}
+html.qlnh-v28-ui #siteMain > .page .section-title:has(>span) {
+  flex-direction:column;align-items:flex-start;gap:5px;
+}
+/* Theme-specific organization art and main cover stay intact. */
+html.qlnh-v28-ui #siteMain :is(#class,#doan,#hoi) .organization-content {display:grid;gap:18px;align-content:start}
+html.qlnh-v28-ui #siteMain :is(#class,#doan,#hoi) .organization-content .section-title {margin:10px 0 0}
+html.qlnh-v28-ui #siteMain .branch-subnav {
+  width:min(calc(100% - 2 * var(--v77-gutter)),calc(var(--v77-width) - 2 * var(--v77-gutter)));
+  margin:14px auto 0;
+  gap:6px;
+  min-width:0;
+  flex-wrap:wrap;
+}
+html.qlnh-v28-ui #siteMain .branch-subnav button {font:650 13px/1.45 var(--v77-ui)!important;min-height:44px;white-space:normal}
+html.qlnh-v28-ui #siteMain .organization-content :is(.org-intro,.branch-congress > .panel) {
+  padding:var(--v77-card-pad);background:var(--v77-surface);color:var(--v77-ink);border-color:var(--v77-border);
+  border-radius:var(--v77-card-radius);box-shadow:var(--v77-shadow);
+}
+html.qlnh-v28-ui #siteMain .organization-content .org-intro p {font:400 14px/1.75 var(--v77-ui);overflow-wrap:anywhere}
+html.qlnh-v28-ui #siteMain .organization-content .org-intro h2 {font:700 clamp(21px,2.3vw,29px)/1.3 var(--v77-title-font)!important}
+html.qlnh-v28-ui #siteMain .personnelGrid {min-width:0;gap:12px}
+html.qlnh-v28-ui #siteMain .personnelGrid > *{min-width:0;overflow-wrap:anywhere}
+
+/* Activities: full-width content instead of an isolated right-hand black sidebar.
+   Status, time and controls are one card; countdown occupies only its content. */
+html.qlnh-v28-ui #siteMain #activities .content-page-body {max-width:var(--v77-width)}
+html.qlnh-v28-ui #siteMain #activities .section-title.slim {
+  flex-direction:row;align-items:center;justify-content:flex-start;
+  margin:0 0 12px;padding:0 0 12px!important;
+  border:0!important;border-bottom:1px solid var(--v77-border)!important;
+  border-radius:0!important;background:transparent!important;
+}
+html.qlnh-v28-ui #siteMain #activities .activity-gate-toolbar {
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;
+  margin:0 0 16px;padding:0;
+}
+html.qlnh-v28-ui #siteMain #activities #activityGateRefresh {
+  background:var(--v77-surface)!important;color:var(--v77-accent)!important;
+  border:1px solid var(--v77-border)!important;border-radius:8px!important;
+  min-height:40px;min-width:0;padding:8px 13px!important;
+  font:650 12px/1.5 var(--v77-ui)!important;box-shadow:none!important;
+}
+html.qlnh-v28-ui #siteMain #activities #activityGateRefresh:hover {border-color:var(--v77-accent)!important}
+html.qlnh-v28-ui #siteMain #activities #activityGateStatus {
+  font:500 12px/1.5 var(--v77-ui);color:var(--v77-muted);overflow-wrap:anywhere;
+}
+html.qlnh-v28-ui #siteMain #activityList {
+  display:grid;grid-template-columns:minmax(0,1fr);gap:16px;
+  min-width:0;width:100%;
+}
+html.qlnh-v28-ui #siteMain #activityList > :is(.itemCard,.seriesCard) {
+  color:var(--v77-ink)!important;background:var(--v77-surface)!important;
+  border:1px solid var(--v77-border)!important;border-radius:var(--v77-card-radius)!important;
+  box-shadow:var(--v77-shadow)!important;
+  padding:var(--v77-card-pad)!important;margin:0!important;min-width:0;
+  max-width:100%;overflow:visible;text-align:left;
+}
+html.qlnh-v28-ui #siteMain #activityList > .itemCard {
+  display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px 22px;
+  align-items:start;
+}
+html.qlnh-v28-ui #siteMain #activityList .itemCard:has(>.eventDate[hidden]) {grid-template-columns:minmax(0,1fr)}
+html.qlnh-v28-ui #siteMain #activityList .itemCard:has(>.eventDate[hidden]) > :is(.eventMain,.eventSide) {grid-column:1}
+html.qlnh-v28-ui #siteMain #activityList .eventDate {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  align-self:start;gap:2px;min-width:0;min-height:0;width:100%;padding:10px 5px;
+  border:1px solid var(--v77-border)!important;background:var(--v77-soft)!important;
+  color:var(--v77-accent)!important;border-radius:10px!important;box-shadow:none!important;
+  font:700 12px/1.3 var(--v77-ui)!important;text-align:center!important;
+}
+html.qlnh-v28-ui #siteMain #activityList .eventDate[hidden] {display:none!important}
+html.qlnh-v28-ui #siteMain #activityList .eventDateLabel {font:700 10px/1.3 var(--v77-ui);letter-spacing:.025em;text-align:center;color:var(--v77-muted)}
+html.qlnh-v28-ui #siteMain #activityList .eventDay {font:750 31px/1.1 var(--v77-ui);font-variant-numeric:tabular-nums}
+html.qlnh-v28-ui #siteMain #activityList .eventDate small {font:650 10px/1.35 var(--v77-ui)!important;color:var(--v77-muted)!important;letter-spacing:0}
+html.qlnh-v28-ui #siteMain #activityList :is(.eventMain,.eventSide,.seriesChild,.seriesCollapse,.seriesForm,.eventRegistration) {min-width:0;max-width:100%}
+html.qlnh-v28-ui #siteMain #activityList .eventSide {grid-column:2;display:block;}
+html.qlnh-v28-ui #siteMain #activityList :is(.soloTop h2,.seriesCard h2) {
+  font:700 clamp(20px,2vw,27px)/1.32 var(--v77-ui)!important;
+  color:var(--v77-ink)!important;margin:9px 0 12px!important;
+  font-style:normal!important;letter-spacing:-.022em!important;overflow-wrap:anywhere;
+}
+html.qlnh-v28-ui #siteMain #activityList .seriesChildTop h3 {font:700 clamp(17px,1.5vw,21px)/1.4 var(--v77-ui)!important;color:var(--v77-ink)!important;overflow-wrap:anywhere}
+html.qlnh-v28-ui #siteMain #activityList :is(.soloTop,.seriesTop,.seriesChildTop) .tag {
+  display:inline-flex;align-items:center;gap:6px;padding:5px 9px!important;min-height:26px;
+  border:1px solid #d1dbd6!important;border-radius:999px!important;
+  background:#edf8f0!important;color:#175638!important;
+  font:650 11px/1.35 var(--v77-ui)!important;white-space:normal;
+}
+html.qlnh-v28-ui #siteMain #activityList .tag[data-gate-state=waiting] {background:#fff4d9!important;color:#795013!important;border-color:#e6d3a8!important}
+html.qlnh-v28-ui #siteMain #activityList .tag[data-gate-state=full] {background:#fff0ee!important;color:#932a34!important;border-color:#eac1c5!important}
+html.qlnh-v28-ui #siteMain #activityList .tag[data-gate-state=closed] {background:#f0f1f3!important;color:#4e5967!important;border-color:#d7dae0!important}
+html.qlnh-v28-ui #siteMain #activityList .seriesChip {color:var(--v77-accent);background:var(--v77-soft);border-radius:6px}
+html.qlnh-v28-ui #siteMain #activityList :is(.soloMeta,.seriesMeta) {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));
+  gap:10px 16px;
+  margin:0 0 14px!important;
+}
+html.qlnh-v28-ui #siteMain #activityList .metaLine {
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;
+  font:400 13px/1.55 var(--v77-ui)!important;color:var(--v77-ink)!important;
+  overflow-wrap:anywhere;
+}
+html.qlnh-v28-ui #siteMain #activityList .metaLine b {font:650 11px/1.4 var(--v77-ui)!important;color:var(--v77-muted)!important}
+html.qlnh-v28-ui #siteMain #activityList [data-gate-count] {font-weight:700;color:var(--v77-accent)}
+html.qlnh-v28-ui #siteMain #activityList [data-gate-clock] {
+  grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:12px;width:100%;margin:0 0 12px!important;padding:12px 14px!important;
+  border:1px solid var(--v77-border)!important;background:var(--v77-soft)!important;
+  border-radius:10px!important;text-align:left;min-height:0;
+}
+html.qlnh-v28-ui #siteMain #activityList [data-gate-clock] > b {
+  display:block;flex:0 1 auto;min-height:0;height:auto;margin:0;
+  font:700 11px/1.5 var(--v77-ui)!important;color:var(--v77-muted)!important;
+  letter-spacing:.04em;overflow-wrap:anywhere;
+}
+html.qlnh-v28-ui #siteMain #activityList [data-gate-clock] .countdown {
+  flex:1 1 260px;max-width:350px;min-width:0;height:auto!important;min-height:0!important;
+  width:100%;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:6px;margin:0 0 0 auto!important;align-items:center;padding:0;
+}
+html.qlnh-v28-ui #siteMain #activityList [data-gate-clock] .digit {
+  min-width:0!important;width:auto!important;max-width:100%;
+  min-height:52px;
+  display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:3px;
+  background:var(--v77-surface)!important;color:var(--v77-accent)!important;
+  padding:6px 3px!important;border:1px solid var(--v77-border)!important;border-radius:8px!important;
+  font:750 clamp(20px,2.5vw,28px)/1.05 var(--v77-ui)!important;font-variant-numeric:tabular-nums;
+  box-shadow:none!important;
+}
+html.qlnh-v28-ui #siteMain #activityList [data-gate-clock] .digit small {font:650 10px/1.15 var(--v77-ui)!important;color:var(--v77-muted)!important}
+html.qlnh-v28-ui #siteMain #activityList [data-gate-clock] .gateClockState {
+  grid-column:1/-1;text-align:right;color:var(--v77-ink);font-size:13px;font-weight:700;overflow-wrap:anywhere;
+}
+html.qlnh-v28-ui #siteMain #activityList [data-gate-clock][data-gate-state=closed],
+html.qlnh-v28-ui #siteMain #activityList [data-gate-clock][data-gate-state=full]{background:var(--v77-surface)!important}
+html.qlnh-v28-ui #siteMain #activityList .activityDescription {
+  font:400 14px/1.7 var(--v77-ui)!important;color:var(--v77-muted)!important;margin:12px 0;overflow-wrap:anywhere;
+}
+html.qlnh-v28-ui #siteMain #activityList .activityNote {font-family:var(--v77-ui);border-radius:8px}
+html.qlnh-v28-ui #siteMain #activityList .registrantDetails {
+  background:var(--v77-surface)!important;border:1px solid var(--v77-border)!important;
+  border-radius:9px!important;margin:12px 0 0!important;padding:0!important;
+  color:var(--v77-ink)!important;min-width:0;height:auto!important;max-height:none!important;
+}
+html.qlnh-v28-ui #siteMain #activityList .registrantDetails > summary {
+  list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  font:650 12px/1.4 var(--v77-ui)!important;min-height:44px;padding:10px 13px!important;
+  color:var(--v77-ink)!important;text-decoration:none!important;cursor:pointer;
+}
+html.qlnh-v28-ui #siteMain #activityList .registrantDetails > summary::-webkit-details-marker {display:none}
+html.qlnh-v28-ui #siteMain #activityList .registrantDetails > summary::after {content:'+';font:600 19px/1 var(--v77-ui);color:var(--v77-muted)}
+html.qlnh-v28-ui #siteMain #activityList .registrantDetails[open] > summary {border-bottom:1px solid var(--v77-border)}
+html.qlnh-v28-ui #siteMain #activityList .registrantDetails[open] > summary::after {content:'−'}
+html.qlnh-v28-ui #siteMain #activityList .registrantDetails > :is(p,ol) {
+  margin:0!important;padding:12px 16px!important;color:var(--v77-muted);font:400 13px/1.5 var(--v77-ui);overflow-wrap:anywhere;
+}
+html.qlnh-v28-ui #siteMain #activityList .registrantDetails > ol {padding-left:34px!important;max-height:min(300px,42vh);overflow:auto}
+html.qlnh-v28-ui #siteMain #activityList .registrantDetails li small {color:var(--v77-muted);font-size:11px}
+html.qlnh-v28-ui #siteMain #activityList .eventRegistration {
+  display:block;background:transparent!important;border:0!important;border-radius:10px!important;padding:0!important;color:var(--v77-ink)!important;
+}
+html.qlnh-v28-ui #siteMain #activityList :is(.eventRegistration,.seriesCollapse)>summary {
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  list-style:none;cursor:pointer;font:700 13px/1.35 var(--v77-ui)!important;
+  color:#fff!important;background:var(--v77-accent)!important;border:1px solid var(--v77-accent)!important;
+  border-radius:9px!important;padding:11px 14px!important;min-height:46px;
+  box-shadow:none!important;text-align:left;overflow-wrap:anywhere;
+}
+html.qlnh-v28-ui #siteMain #activityList :is(.eventRegistration,.seriesCollapse)>summary::-webkit-details-marker {display:none}
+html.qlnh-v28-ui #siteMain #activityList :is(.eventRegistration,.seriesCollapse)>summary::after {content:'+';font:600 18px/1 var(--v77-ui);flex:none}
+html.qlnh-v28-ui #siteMain #activityList :is(.eventRegistration,.seriesCollapse)[open]>summary::after {content:'−'}
+html.qlnh-v28-ui #siteMain #activityList .itemCard:not([data-gate-state=open]) .eventRegistration>summary {
+  color:var(--v77-accent)!important;background:var(--v77-surface)!important;
+  border:1px solid var(--v77-border)!important;
+}
+html.qlnh-v28-ui #siteMain #activityList :is(.eventRegistration,.seriesCollapse)[open]>summary {border-radius:9px 9px 0 0!important}
+html.qlnh-v28-ui #siteMain #activityList :is(.eventRegistration,.seriesCollapse)[open] {
+  border:1px solid var(--v77-border)!important;background:var(--v77-soft)!important;
+}
+html.qlnh-v28-ui #siteMain #activityList .regForm {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+  padding:14px!important;margin:0;min-width:0;background:transparent!important;border:0!important;
+}
+html.qlnh-v28-ui #siteMain #activityList .regForm > label {min-width:0}
+html.qlnh-v28-ui #siteMain #activityList .regForm label {
+  color:var(--v77-ink)!important;font:650 12px/1.4 var(--v77-ui)!important;
+}
+html.qlnh-v28-ui #siteMain #activityList .regForm input:not([type=checkbox]) {
+  color:var(--v77-ink)!important;background:var(--v77-surface)!important;
+  border:1px solid var(--v77-border)!important;border-radius:8px!important;
+  font:400 16px/1.5 var(--v77-ui)!important;min-height:44px;max-width:100%;min-width:0;width:100%;
+}
+html.qlnh-v28-ui #siteMain #activityList .regForm input:read-only {background:var(--v77-soft)!important}
+html.qlnh-v28-ui #siteMain #activityList .regForm > .action {
+  grid-column:1/-1;min-height:46px;width:100%;font:700 13px/1.4 var(--v77-ui)!important;
+  background:var(--v77-accent)!important;color:#fff!important;border:1px solid var(--v77-accent)!important;
+  border-radius:8px!important;box-shadow:none!important;transform:none!important;
+}
+html.qlnh-v28-ui #siteMain #activityList .regForm button:disabled {
+  color:#53606a!important;background:#e4e7e9!important;border-color:#d0d5d9!important;opacity:1!important;cursor:not-allowed;
+}
+html.qlnh-v28-ui #siteMain #activityList .regForm .seriesPicked {min-height:0;margin:0!important;color:var(--v77-muted)}
+html.qlnh-v28-ui #siteMain #activityList .seriesChild {border:1px solid var(--v77-border)!important;background:var(--v77-surface)!important;border-radius:10px}
+html.qlnh-v28-ui #siteMain #activityList .seriesTrack span {background:var(--v77-accent)}
+html.qlnh-v28-ui #siteMain #activityList .message:empty {display:none}
+html.qlnh-v28-ui #siteMain #activityList .message:not(:empty) {padding:10px 14px!important;margin:0;overflow-wrap:anywhere}
+/* Attendance uses the same light, functional card model. Status/verification colors stay semantic. */
+html.qlnh-v28-ui #siteMain #attendance #attendanceList {
+  padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;gap:14px;
+}
+html.qlnh-v28-ui #siteMain #attendance .att-session {
+  margin:0!important;min-width:0;max-width:100%;
+  padding:var(--v77-card-pad)!important;background:var(--v77-surface)!important;color:var(--v77-ink)!important;
+  border:1px solid var(--v77-border)!important;border-radius:var(--v77-card-radius)!important;box-shadow:var(--v77-shadow)!important;
+}
+html.qlnh-v28-ui #siteMain #attendance .att-session :is(h2,h3) {font:700 clamp(20px,2vw,27px)/1.35 var(--v77-ui)!important;color:var(--v77-ink)!important;overflow-wrap:anywhere}
+html.qlnh-v28-ui #siteMain #attendance .att-session :is(.att-note,.att-meta,.att-meta b,.att-meta span,.att-kicker) {color:var(--v77-muted)!important}
+html.qlnh-v28-ui #siteMain #attendance .att-session-top {border-bottom:1px solid var(--v77-border)!important;gap:10px;padding-bottom:10px!important}
+html.qlnh-v28-ui #siteMain #attendance .att-submit {background:var(--v77-soft)!important;color:var(--v77-ink)!important;border:1px solid var(--v77-border)!important;border-radius:10px!important;padding:14px!important}
+html.qlnh-v28-ui #siteMain #attendance .att-submit :is(label,small,p) {color:var(--v77-ink)!important}
+html.qlnh-v28-ui #siteMain #attendance .att-submit .att-send:not(:disabled) {background:var(--v77-accent)!important;color:white!important;border-radius:8px!important}
+html.qlnh-v28-ui #siteMain #attendance input {max-width:100%;min-width:0}
+/* Consistent list surfaces, not blanket recoloring: preserve colored notices, chips, banners,
+   fund income/expense, validation, election state and embedded game visuals. */
+html.qlnh-v28-ui #siteMain :is(#news,#home) .news-grid {gap:14px!important}
+html.qlnh-v28-ui #siteMain :is(#news,#home) .news-grid > .news-card {
+  background:var(--v77-surface)!important;border:1px solid var(--v77-border)!important;
+  border-radius:var(--v77-card-radius)!important;box-shadow:var(--v77-shadow)!important;min-width:0;overflow:hidden;
+}
+html.qlnh-v28-ui #siteMain :is(#news,#home) .news-card h3 {
+  font:700 clamp(17px,1.6vw,22px)/1.35 var(--v77-title-font)!important;
+  color:var(--v77-ink)!important;font-style:normal!important;overflow-wrap:anywhere;
+}
+html.qlnh-v28-ui #siteMain :is(#notices,#notificationCenter) :is(.qlnh-notices-toolbar,.nuInboxToolbar),
+html.qlnh-v28-ui #siteMain #news :is(.newsToolbar,.news-tabs),
+html.qlnh-v28-ui #siteMain #documents .v17-search {
+  min-width:0;max-width:100%;gap:10px;border-radius:10px!important;
+  background:var(--v77-surface)!important;border-color:var(--v77-border)!important;
+}
+html.qlnh-v28-ui #siteMain :is(#notices,#notificationCenter) :is(#qlnhNoticeList,#nuFeedList) > :not(p) {
+  background:var(--v77-surface)!important;border:1px solid var(--v77-border)!important;
+  border-radius:12px!important;min-width:0;overflow-wrap:anywhere;
+}
+html.qlnh-v28-ui #siteMain :is(#notices,#notificationCenter,#documents,#funds,#pushPrefs,#support69,#personal69,#news) :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=range]):not([type=file]),select,textarea) {
+  max-width:100%;min-width:0;min-height:44px;border-radius:8px!important;
+  font-family:var(--v77-ui)!important;font-size:16px!important;
+}
+html.qlnh-v28-ui #siteMain :is(#documents,#funds,#personal69,#support69,#pushPrefs,#eng39,#ballot) :is(.v17-card,.v17-docitem,.v17-doc-detail,.p69-panel,.p69-module,.p69-support-card,.push-panel,.fund-student-item,.eng39-card) {
+  min-width:0;max-width:100%;border-radius:var(--v77-card-radius)!important;overflow-wrap:anywhere;
+}
+html.qlnh-v28-ui #siteMain :is(#news,#documents,#funds,#notificationCenter) :is(.news-tabs,.v17-tabs,.fund-student-tabs) {
+  gap:5px;max-width:100%;flex-wrap:wrap;min-width:0;border-radius:10px!important;
+}
+html.qlnh-v28-ui #siteMain :is(#news,#documents,#funds,#notificationCenter) :is(.news-tabs,.v17-tabs,.fund-student-tabs) button {min-height:44px;white-space:normal;border-radius:8px!important}
+html.qlnh-v28-ui #siteMain #newsDetail #newsDetailBody {max-width:780px;overflow-wrap:anywhere}
+html.qlnh-v28-ui #siteMain #newsDetail #newsDetailBody h1 {
+  font:700 clamp(26px,3.6vw,42px)/1.25 var(--v77-title-font)!important;font-style:normal!important;color:var(--v77-ink)!important;overflow-wrap:anywhere;
+}
+html.qlnh-v28-ui #siteMain #newsDetail #newsDetailBody img {max-width:100%;height:auto}
+html.qlnh-v28-ui #siteMain :is(.loadingLine,.news-loading,.news-empty,.attendance-empty) {color:var(--v77-muted);font:400 14px/1.65 var(--v77-ui);overflow-wrap:anywhere}
+html.qlnh-v28-ui #siteMain :is(.page.current,.organization-content) :is(table,pre) {max-width:100%}
+html.qlnh-v28-ui #siteMain :is(.page.current) :is(.panel,.v17-card,.news-card,.org-intro):has(table) {min-width:0}
+html.qlnh-v28-ui #siteMain :is(button,summary,a,input,textarea,select):focus-visible {outline:3px solid var(--v77-focus)!important;outline-offset:2px}
+html.qlnh-v28-ui #siteMain button:disabled {cursor:not-allowed}
+html.qlnh-v28-ui #siteMain [data-activity-id],
+html.qlnh-v28-ui #siteMain [data-series-id],
+html.qlnh-v28-ui #siteMain [data-att-card] {scroll-margin-top:calc(var(--v77-header-h) + 18px)}
+
+/* Masthead: no full-screen floating music control over the activity CTA. */
+html.qlnh-v28-ui .top .headerTools {gap:5px!important;min-width:0;align-items:center}
+html.qlnh-v28-ui .top .brand {min-width:0;max-width:none}
+html.qlnh-v28-ui .top .brandCopy {min-width:0}
+html.theme-newyear.qlnh-v28-ui .top {height:var(--v77-header-h)!important;min-height:var(--v77-header-h)!important;padding:8px var(--v77-gutter)!important;border-bottom:1px solid var(--v77-border)!important;background:#f9f7f2!important}
+html.theme-newyear.qlnh-v28-ui .top .brandCopy strong {font:600 clamp(23px,2.9vw,38px)/1.13 var(--v77-title-font)!important;letter-spacing:-.045em;text-align:center}
+html.theme-newyear.qlnh-v28-ui .top .brandCopy small {font:600 9px/1.25 var(--v77-ui)!important;letter-spacing:.065em}
+html.theme-newyear.qlnh-v28-ui .top .brandSeal {flex:0 0 23px;width:23px;height:23px}
+html.theme-newyear.qlnh-v28-ui .top::before {font:700 10px/1.45 var(--v77-ui);letter-spacing:.085em}
+html.qlnh-v28-ui .top #qlnhMusicWidget.music77-docked {
+  position:static!important;inset:auto!important;width:auto!important;max-width:none!important;
+  display:flex;align-items:center;margin:0;flex:none;color:inherit;
+  --music-surface:var(--v77-surface);--music-soft:var(--v77-soft);--music-ink:var(--v77-ink);
+  --music-primary:var(--v77-accent);--music-muted:var(--v77-muted);--music-border:var(--v77-border);--music-accent:var(--v77-accent);
+}
+html.qlnh-v28-ui .top #qlnhMusicWidget.music77-docked[hidden] {display:none!important}
+html.qlnh-v28-ui .top #qlnhMusicWidget.music77-docked .music234-actions {
+  display:flex;align-items:center;flex:none;background:transparent!important;border:0!important;padding:0!important;margin:0!important;gap:0;
+}
+html.qlnh-v28-ui .top #qlnhMusicWidget.music77-docked #qlnhMusicToggle {display:none!important}
+html.qlnh-v28-ui .top #qlnhMusicWidget.music77-docked #qlnhMusicSettings {
+  display:grid!important;place-items:center!important;
+  width:44px!important;min-width:44px!important;max-width:44px!important;height:44px!important;min-height:44px!important;
+  font:700 19px/1 var(--v77-ui)!important;color:inherit!important;background:transparent!important;
+  border:1px solid color-mix(in srgb,currentColor 26%,transparent)!important;border-radius:10px!important;padding:0!important;
+}
+html.qlnh-v28-ui .top #qlnhMusicWidget.music77-docked #qlnhMusicSettings::after {content:none!important;display:none!important}
+html.qlnh-v28-ui .top #qlnhMusicWidget.music77-docked .music234-panel {
+  position:fixed;top:calc(var(--v77-header-h) + 10px + env(safe-area-inset-top));right:var(--v77-gutter);
+  width:min(340px,calc(100vw - 2 * var(--v77-gutter)));max-height:calc(100dvh - var(--v77-header-h) - 24px);
+  overflow:auto;background:var(--v77-surface)!important;color:var(--v77-ink)!important;
+  border:1px solid var(--v77-border)!important;border-radius:14px!important;
+  box-shadow:0 8px 36px #1c20232b!important;z-index:110;box-sizing:border-box;
+}
+html.qlnh-v28-ui .top #qlnhMusicWidget.music77-docked .music234-panel[hidden] {display:none!important}
+html.qlnh-v28-ui #drawer :is(.qlnh-v28-nav-item,.qlnh-v28-groupToggle) {font-family:var(--v77-ui)!important;min-height:46px;overflow-wrap:anywhere}
+html.theme-newyear.qlnh-v28-ui #drawer .drawerHeader strong {font-style:normal!important;line-height:1.25}
+html.theme-newyear.qlnh-v28-ui .siteFooter {background:#252321!important;border-top:3px solid var(--v77-accent)!important}
+html.qlnh-v28-ui .siteFooter {overflow-wrap:anywhere}
+@media (max-width:800px) {
+  html.qlnh-v28-ui {--v77-header-h:64px;--v77-gutter:14px}
+  html.qlnh-v28-ui #siteMain > .page:not(#home) > :is(.content-page-body,.organization-content,.v17-body,.news-detail-page){padding-top:18px}
+  html.qlnh-v28-ui #siteMain > .page:not(#home) > :is(.content-page-head,.v17-page-head,.page-ribbon){padding:19px 18px!important}
+  html.qlnh-v28-ui #siteMain #activityList > .itemCard {grid-template-columns:72px minmax(0,1fr);gap:10px 14px}
+  html.qlnh-v28-ui #siteMain #activityList .eventDay {font-size:27px}
+  html.qlnh-v28-ui #siteMain #activityList [data-gate-clock] .countdown {max-width:none;flex:1 1 100%}
+  html.qlnh-v28-ui #siteMain #activityList [data-gate-clock] .gateClockState {text-align:left}
+  html.qlnh-v28-ui .top #qlnhMusicWidget.music77-docked #qlnhMusicSettings {width:40px!important;max-width:40px!important;min-width:40px!important;height:42px!important;min-height:42px!important}
+}
+@media (max-width:640px) {
+  html.qlnh-v28-ui {--v77-card-radius:12px;--v77-card-pad:14px;--v77-gutter:12px}
+  html.theme-newyear.qlnh-v28-ui .top {grid-template-columns:minmax(0,1fr) auto;gap:6px}
+  html.theme-newyear.qlnh-v28-ui .top::before {display:none!important;content:none}
+  html.theme-newyear.qlnh-v28-ui .top .brand {grid-area:1/1;justify-content:flex-start;max-width:100%;text-align:left}
+  html.theme-newyear.qlnh-v28-ui .top .brandCopy {align-items:flex-start}
+  html.theme-newyear.qlnh-v28-ui .top .brandCopy strong {font-size:clamp(19px,5.5vw,26px)!important;text-align:left}
+  html.theme-newyear.qlnh-v28-ui .top .brandCopy small {font-size:8px!important;text-align:left}
+  html.theme-newyear.qlnh-v28-ui .top .headerTools {grid-area:1/2;gap:5px}
+  html.qlnh-v28-ui .top .brandCopy :is(strong,small) {white-space:normal!important;overflow-wrap:anywhere}
+  html.qlnh-v28-ui #siteMain #activityList > .itemCard {grid-template-columns:minmax(0,1fr);gap:11px}
+  html.qlnh-v28-ui #siteMain #activityList .eventDate {
+    display:flex;flex-direction:row;justify-self:start;align-items:center;width:auto;gap:6px;min-height:0;padding:5px 9px;
+  }
+  html.qlnh-v28-ui #siteMain #activityList .eventDay {font-size:16px;line-height:1}
+  html.qlnh-v28-ui #siteMain #activityList .eventDate small {font-size:11px!important}
+  html.qlnh-v28-ui #siteMain #activityList .eventSide {grid-column:1}
+  html.qlnh-v28-ui #siteMain #activityList :is(.soloMeta,.seriesMeta) {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 10px}
+  html.qlnh-v28-ui #siteMain #activityList .regForm {grid-template-columns:minmax(0,1fr)}
+  html.qlnh-v28-ui #siteMain #activityList .seriesChildTop {flex-direction:column;align-items:flex-start}
+  html.qlnh-v28-ui #siteMain #activityList .seriesChild {padding:12px}
+  html.qlnh-v28-ui #siteMain #activityList [data-gate-clock] {padding:10px!important}
+  html.qlnh-v28-ui #siteMain #activityList [data-gate-clock] .digit {min-height:48px;font-size:clamp(20px,6vw,26px)!important}
+  html.qlnh-v28-ui #siteMain #activities .activity-gate-toolbar {align-items:flex-start;flex-direction:column}
+  html.qlnh-v28-ui #siteMain > .page:not(#home) > :is(.content-page-head,.v17-page-head,.page-ribbon)>h1 {font-size:clamp(25px,7.4vw,34px)!important}
+}
+@media(max-width:360px){
+  html.qlnh-v28-ui .top {padding-inline:9px!important;gap:5px!important}
+  html.qlnh-v28-ui .top .brandSeal {display:none!important}
+  html.qlnh-v28-ui .top .brandCopy small {letter-spacing:0!important}
+  html.qlnh-v28-ui .top .headerTools {gap:2px!important}
+}
+@media(prefers-reduced-motion:reduce) {
+  html.qlnh-v28-ui #siteMain #activityList *,html.qlnh-v28-ui .top #qlnhMusicWidget * {transition:none!important;animation:none!important}
+}
